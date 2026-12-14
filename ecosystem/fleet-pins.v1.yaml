@@ -436,3 +436,15 @@ generations:
       declaration a00daec8 is one generation behind and 5f7742d two, the
       grace limit, with no consumer on it: no pin turns red. No generation
       is retired here.
+  - sha: 9e4057134888ab08408b68e9f4efa887c6589ce9
+    added_on: 2026-12-14
+    note: >-
+      Compose project-governance at 01652e36 and execution-sandbox at
+      1578e870 (#337 and #338). The manifest checker and its four imports
+      match the composed governance revision byte for byte. Workspace
+      discovery now uses the same paths as Git on Windows. The installer
+      and composed declaration agree on cargo-deny 0.22.0. This generation
+      also provides reusable-doc-commands.yml. The pre-declaration dry run
+      found 19 consumers on fb4a20fa, all within the fleet-bump class,
+      two repositories with no pin surface and no refusals. The previous
+      generation remains valid during the rollout.
