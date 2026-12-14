@@ -67,7 +67,7 @@ CARGO_DENY_VERSION = '0.22.0'
 # declares CARGO_DENY_VERSION: check-composed-toolchain.py reads both lines
 # and the composed declaration, and fails while the tolerance outlives its
 # reason (or while the composed declaration is one this installer refuses).
-CARGO_DENY_PREVIOUS_VERSION = '0.19.5'
+CARGO_DENY_PREVIOUS_VERSION = None
 CARGO_DENY_INSTALLABLE_VERSIONS = tuple(v for v in (CARGO_DENY_VERSION, CARGO_DENY_PREVIOUS_VERSION) if v is not None)
 CARGO_DENY_TRIPLE = 'x86_64-unknown-linux-musl'
 
