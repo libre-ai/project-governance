@@ -16,14 +16,13 @@ afterAll(() => {
   for (const root of roots) rmSync(root, { recursive: true, force: true });
 });
 
-function tree(files: readonly string[], symlinks: Record<string, string> = {}): string {
+function tree(files: readonly string[]): string {
   const root = mkdtempSync(join(tmpdir(), "bunfloor-discovery-"));
   roots.push(root);
   for (const file of files) {
     mkdirSync(join(root, file, ".."), { recursive: true });
     writeFileSync(join(root, file), "{}");
   }
-  for (const [link, target] of Object.entries(symlinks)) symlinkSync(target, join(root, link));
   return root;
 }
 
@@ -55,7 +54,7 @@ describe("workspaceManifestPatterns", () => {
 describe("scanManifestPatterns", () => {
   test("dot directories and symlinked members are found, as bun runs them", async () => {
     const root = tree(["packages/a/package.json", "packages/.z/package.json", "v/s/package.json"]);
-    symlinkSync("../v/s", join(root, "packages/s"));
+    symlinkSync(join(root, "v/s"), join(root, "packages/s"), "junction");
     expect(await scanManifestPatterns(root, FIXED_MANIFEST_PATTERNS)).toEqual([
       "packages/.z/package.json",
       "packages/a/package.json",
@@ -81,6 +80,21 @@ describe("trackedNestedManifests", () => {
 });
 
 describe("reconcileManifests", () => {
+  test("native glob results match Git paths and exclude dependencies on every host", async () => {
+    const tracked = "packages/one/package.json";
+    const dependency = "packages/one/node_modules/dep/package.json";
+    const root = tree([tracked, dependency]);
+    const matches = await scanManifestPatterns(root, ["packages/**/package.json"]);
+    expect(reconcileManifests([tracked], matches)).toEqual({
+      read: [tracked],
+      skippedNodeModules: [dependency],
+      tracked: 1,
+      workspaceMatched: 2,
+      untracked: 0,
+      universe: 2,
+    });
+  });
+
   test("the union of both sources is read; counters sum to the universe", () => {
     const inventory = reconcileManifests(
       ["tools/review/package.json", "packages/a/package.json", "x/node_modules/q/package.json"],

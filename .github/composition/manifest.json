@@ -106,7 +106,7 @@
     },
     "execution-sandbox": {
       "repository": "libre-ai/execution-sandbox",
-      "ref": "c5f2761e935582e2dab488ca1675e2eb6b7ad7e8",
+      "ref": "1578e8709ce583e7f6f7408405b947e97db15e32",
       "dependencies": ["project-governance", "schemas-and-contracts"],
       "check": [["bun", "run", "check"]]
     },

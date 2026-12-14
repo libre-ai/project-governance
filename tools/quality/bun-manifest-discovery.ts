@@ -25,7 +25,7 @@
  * a failure, not an omission; so is a tracked tree git cannot list.
  */
 
-import { relative } from "node:path";
+import { posix, sep } from "node:path";
 
 /** Patterns read in every repository, workspace declaration or not. */
 export const FIXED_MANIFEST_PATTERNS: readonly string[] = [
@@ -86,7 +86,9 @@ export async function scanManifestPatterns(
   for (const pattern of patterns) {
     const glob = new Bun.Glob(pattern);
     for await (const path of glob.scan({ cwd, onlyFiles: true, dot: true, followSymlinks: true })) {
-      found.add(path);
+      // Git and package scripts use "/" on every host. Convert native glob
+      // results before deduplication, preserving literal backslashes on POSIX.
+      found.add(path.split(sep).join("/"));
     }
   }
   return [...found].sort();
@@ -151,6 +153,5 @@ export function reconcileManifests(
 
 /** `..`-path from a nested manifest's directory back to the repository root. */
 export function pathToRoot(manifestPath: string): string {
-  const directory = manifestPath.replace(/\/?package\.json$/, "");
-  return relative(directory, ".") || ".";
+  return posix.relative(posix.dirname(manifestPath), ".") || ".";
 }

@@ -1272,6 +1272,22 @@ function pythonWithError(flags: string[], ...args: string[]): { code: number; er
 }
 
 describe("python guards", () => {
+  test("Git lookup admits a Nix Git bin without inheriting the caller's search path", () => {
+    const probe = `
+import os, runpy, sys
+lookup = runpy.run_path(sys.argv[1])["git_search_path"]
+store = "/nix/store/" + "a" * 32 + "-git-2.56.1/bin"
+entries = ["", ".", "/tmp/bin", store + "/../bin", store, store.replace("-git-", "-other-")]
+print(lookup(os.pathsep.join(entries)) == lookup("") + os.pathsep + store)
+`;
+    const result = runChild(
+      ["python3", "-I", "-c", probe, join(import.meta.dir, "canonicalize.py")],
+      { env: baseEnvironment },
+    );
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString().trim()).toBe("True");
+  });
+
   const verifyFile = (name: string, body: string | Buffer): string => {
     const path = join(freshDir("python"), name);
     writeFileSync(path, body);

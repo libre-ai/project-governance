@@ -9,7 +9,7 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const GATE = join(import.meta.dir, "check-bun-manifests.ts");
 const TOOLCHAIN = join(import.meta.dir, "..", "..", "toolchains", "bun.json");
@@ -84,10 +84,6 @@ function run(fixture: Fixture): { code: number | null; out: string } {
   write(root, "toolchains/bun.json", JSON.stringify(policy));
   write(root, "packages/ok/package.json", member());
   for (const [path, body] of Object.entries(fixture.tracked ?? {})) write(root, path, body);
-  for (const [link, target] of Object.entries(fixture.symlinks ?? {})) {
-    mkdirSync(dirname(join(root, link)), { recursive: true });
-    symlinkSync(target, join(root, link));
-  }
   if (fixture.git !== false) {
     const git = (...args: string[]) => {
       const proc = Bun.spawnSync(["git", ...args], { cwd: root });
@@ -98,6 +94,11 @@ function run(fixture: Fixture): { code: number | null; out: string } {
   }
   // Untracked files are written after `git add`, so the index never sees them.
   for (const [path, body] of Object.entries(fixture.untracked ?? {})) write(root, path, body);
+  for (const [link, target] of Object.entries(fixture.symlinks ?? {})) {
+    const directory = dirname(join(root, link));
+    mkdirSync(directory, { recursive: true });
+    symlinkSync(resolve(directory, target), join(root, link), "junction");
+  }
   const proc = Bun.spawnSync(["bun", GATE], { cwd: root, env: { ...process.env, NO_COLOR: "1" } });
   return { code: proc.exitCode, out: proc.stdout.toString() + proc.stderr.toString() };
 }
