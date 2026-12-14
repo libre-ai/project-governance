@@ -2,7 +2,7 @@
   "schema_version": "libre-ai.repository-index.v2",
   "source": "ecosystem/repositories.v1.yaml",
   "source_schema_version": "libre-ai.repositories.v2",
-  "source_updated_on": "2026-10-14",
+  "source_updated_on": "2026-12-14",
   "repositories": [
     {
       "repository": "libre-ai/.github",
@@ -162,6 +162,15 @@
       "role": "standalone-tool",
       "visibility": "public",
       "lifecycle": "active"
+    },
+    {
+      "repository": "libre-ai/pipeau",
+      "name": "pipeau",
+      "layer": "transverse",
+      "role": "standalone-tool",
+      "visibility": "public",
+      "lifecycle": "active",
+      "card": "project.v1.yaml"
     },
     {
       "repository": "libre-ai/product-research",
