@@ -17,7 +17,7 @@ import addFormats from "ajv-formats";
  */
 
 const schema = (await Bun.file(
-  new URL("./schemas/project.v1.schema.json", import.meta.url).pathname,
+  new URL("./schemas/project.v1.schema.json", import.meta.url),
 ).json()) as object;
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
