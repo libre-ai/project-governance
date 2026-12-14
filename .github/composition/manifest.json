@@ -3,7 +3,7 @@
   "repositories": {
     "project-governance": {
       "repository": "libre-ai/project-governance",
-      "ref": "d94081ccc5892c262ba1a0c534b8575a18c48341",
+      "ref": "01652e362a94f68bd710f1190d2036a18858adca",
       "dependencies": [],
       "check": [["bun", "run", "check"]]
     },
