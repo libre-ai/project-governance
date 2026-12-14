@@ -611,7 +611,13 @@ function main(requested: readonly string[]): number {
     symlinkSync(join(repositoryRoot, "node_modules"), join(work, "node_modules"));
     const baseline = runTests(work);
     console.log(`baseline: exit ${baseline.code}`);
-    if (baseline.code !== 0) return 1;
+    if (baseline.code !== 0) {
+      // Identify the failing probes without dumping fixture contents.
+      for (const line of baseline.output.split("\n")) {
+        if (line.startsWith("(fail)")) console.error(line);
+      }
+      return 1;
+    }
     const run = (
       label: string,
       file: string,

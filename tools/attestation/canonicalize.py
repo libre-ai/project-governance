@@ -22,6 +22,7 @@ the sites with its own pattern and requires a red test per marker.
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -60,12 +61,20 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
+def git_search_path(path):
+    # Keep the fixed search order. Nix shells can expose Git only via its
+    # immutable store entry. Never import arbitrary directories from PATH.
+    fixed = ["/usr/bin", "/bin", "/usr/local/bin", "/opt/homebrew/bin", "/run/current-system/sw/bin"]
+    nix_git = re.compile(r"/nix/store/[0-9a-z]{32}-git-[0-9]+(?:\.[0-9]+)+/bin")
+    return os.pathsep.join(fixed + [p for p in path.split(os.pathsep) if nix_git.fullmatch(p)])
+
+
 def git(directory, *args):
     # Same bounded environment as the other implementations: no ambient configuration.
     done = subprocess.run(
         ["git", "-C", directory, *args],
         capture_output=True,
-        env={"PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin", "HOME": "/", "GIT_CONFIG_GLOBAL": "/dev/null",
+        env={"PATH": git_search_path(os.environ.get("PATH", "")), "HOME": "/", "GIT_CONFIG_GLOBAL": "/dev/null",
              "GIT_CONFIG_SYSTEM": "/dev/null", "GIT_NO_REPLACE_OBJECTS": "1", "LC_ALL": "C"},
     )
     # neutralise:python-git
