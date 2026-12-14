@@ -1,5 +1,79 @@
 # Libre AI — Vision 2035 et architecture cible
 
+## Vision proposée le 14 décembre 2026 · Donner à chacun les moyens de réaliser davantage
+
+> **Réduire l’écart entre ce qu’une personne peut imaginer et ce qu’elle a
+> réellement les moyens d’accomplir.**
+
+En 2035, une personne ou une petite équipe devrait pouvoir mener à bien des
+projets qui exigeaient auparavant plusieurs spécialistes. Elle devrait pouvoir
+en vérifier les résultats, adapter les outils à ses besoins et transmettre le
+travail à quelqu’un d’autre, même si Libre AI cesse son activité.
+
+Notre mission est de rendre accessibles trois ressources souvent hors de portée.
+
+- **L’expertise.** Chercher, apprendre, comparer des options et comprendre les
+  limites d’une recommandation avant de décider quand faire appel à un spécialiste.
+- **Les moyens de production.** Créer des contenus, conduire des missions et
+  fabriquer des outils adaptés avec le temps et le budget disponibles.
+- **La maîtrise dans la durée.** Garder les données, les méthodes et les outils
+  qui ont fait leurs preuves, les améliorer et les transmettre librement dans
+  le respect des droits de chacun.
+
+### Trois manières de rendre service
+
+Une enseignante veut aider ses élèves à comprendre les échelles sur une carte.
+Elle peut **utiliser** un outil pour créer un premier exercice, **déléguer** la
+préparation de variantes à partir de ses consignes, puis **construire** un
+atelier interactif qu’un collègue saura adapter l’année suivante. Elle décide
+des contenus publiés et peut s’arrêter à chaque étape. Ce scénario illustre la
+cible. Il ne décrit pas une offre disponible.
+
+| Mode | Ce que reçoit la personne | Ce qui démontre la valeur |
+| --- | --- | --- |
+| Utiliser | Un résultat immédiatement exploitable dans ses outils habituels. | Elle termine la tâche plus facilement, à qualité comparable ou supérieure. |
+| Déléguer | Un résultat contrôlable, avec les choix à arbitrer et les limites rencontrées. | Le gain subsiste une fois comptés le cadrage, le contrôle et les corrections. |
+| Construire | Une solution adaptée qu’elle peut faire évoluer ou confier à un tiers. | Une seconde personne la modifie, la remet en service et en maîtrise le coût. |
+
+### Sept missions pour arbitrer le portefeuille
+
+Chaque investissement doit préciser ce qu’une personne pourra accomplir et
+comment le constater. Les exemples ci-dessous ouvrent des pistes de recherche.
+Ils n’engagent aucune livraison.
+
+| Mission | Résultat pour le client | Exemple d’épreuve |
+| --- | --- | --- |
+| S’informer et comprendre | Distinguer une information décisive du bruit. | Un analyste repère une contradiction avant de remettre son avis. |
+| Apprendre et progresser | Acquérir une compétence réutilisable. | Un élève réussit seul un exercice inédit après une semaine. |
+| Créer et produire | Passer d’une idée à une production utilisable. | Une association publie un support que ses bénévoles savent adapter. |
+| Organiser et décider | Choisir entre plusieurs options en connaissance de cause. | Une équipe retrouve les hypothèses qui justifieraient de revoir son choix. |
+| Déléguer et automatiser | Confier un travail sans perdre le contrôle des décisions. | Une personne reprend une mission interrompue sans répéter les actions déjà validées. |
+| Collaborer et transmettre | Assurer la continuité d’une activité. | Un successeur réalise la prochaine échéance sans l’aide de son prédécesseur. |
+| Construire et faire évoluer ses outils | Répondre à un besoin que les logiciels disponibles couvrent mal. | Une petite structure fait évoluer son application après le départ de son premier mainteneur. |
+
+### Comment reconnaître le progrès
+
+Pour chaque public étudié, documenter d’abord le projet abandonné, reporté ou
+hors budget et l’alternative disponible. Observer ensuite trois résultats à
+des moments différents. La première réalisation est-elle acceptée par son
+destinataire ? À la deuxième, que peut-on réutiliser et combien d’effort
+reste-t-il ? Six mois plus tard, une autre personne peut-elle poursuivre
+le travail avec les moyens dont elle dispose ?
+
+La fabrique sert ces trois résultats. Elle devient elle-même un produit quand
+une équipe extérieure peut s’en servir pour maintenir sa propre solution.
+[Open at Core](docs/positioning/open-at-core.md) décrit les libertés à préserver
+dans les trois modes. La [feuille de route](ROADMAP.md) précise comment choisir
+les premiers essais parmi les possibilités du catalogue.
+
+**Portée.** Cette orientation est soumise à discussion. Elle ne modifie ni les
+invariants, ni les décisions d’architecture, ni la marque publique. Le statut
+d’acceptation ci-dessous concerne le texte historique et ses amendements.
+
+---
+
+## Architecture cible de juillet 2026 et amendements
+
 **Statut :** accepted — architecture cible et migration Big Bang ; topologie amendée par ADR-0020 (activation générale, 2026-07-28)
 
 > **Lire sous les amendements (2026-11-09).** Ce document est la vision de 2026-07.
