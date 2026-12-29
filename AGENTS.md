@@ -1,5 +1,20 @@
 # Governance Canonical Agent Rules
 
+## Moratorium (owner decision, 2026-12-29) — read this first
+
+The fleet is being reduced to what is used. Until the moratorium is lifted:
+
+1. **Frozen:** no new ADR, invariant, gate, workflow, brick, project-card field or repository.
+2. **Allowed:** removing, simplifying, fixing a vulnerability, correcting a document that states something false, and work on a product that is kept.
+3. **Balance rule:** every pull request to this repository removes more lines than it adds.
+4. **Agents:** an agent opens a pull request here only to remove something.
+5. **Lifted when:** a kept product has a user other than the owner who installed it and completed its main journey.
+6. **Measure:** three figures, read monthly. Baseline of 2026-12-29: about 232,000 tracked lines (code, tests, documents), 32 workflows, 74 files under `docs/adr`.
+7. **Exception:** one path only, a written and dated decision of the owner in the pull request.
+8. **Review date:** 2027-03-31, to lift or renew.
+
+Kept repositories: `project-governance`, `.github`, `schemas-and-contracts`, `issue-reporting`, `pipeau`. Every other repository of the organization is being retired; do not start work in it.
+
 ## Authority
 
 This repository is the **governance authority** of the Libre AI constellation
