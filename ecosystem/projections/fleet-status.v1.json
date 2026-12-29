@@ -3,18 +3,6 @@
   "source": "project.v1.yaml cards at each repository's default branch",
   "rows": [
     {
-      "repository": "libre-ai/ai-model-policy",
-      "project": "ai-model-policy",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "ai-model-policy: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
       "repository": "libre-ai/issue-reporting",
       "project": "signalement",
       "kind": "product",
@@ -24,90 +12,6 @@
       "maturity": "specified",
       "confidence": "medium",
       "exposure": "spec-published",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/learning-session-facilitation",
-      "project": "learning-session-facilitation",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "learning-session-facilitation: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/personal-knowledge-workspace",
-      "project": "personal-knowledge-workspace",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "personal-knowledge-workspace: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/square-control",
-      "project": "square-control",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "Local macOS window layout tool, Rust core and Swift shell, no network.",
-      "display": "26,3 % du périmètre actuellement déclaré",
-      "maturity": "specified",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-14"
-    },
-    {
-      "repository": "libre-ai/ai-work-supervision",
-      "project": "ai-work-supervision",
-      "kind": "application",
-      "layer": "couche-2",
-      "summary": "ai-work-supervision: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/execution-continuity-evaluator",
-      "project": "execution-continuity-evaluator",
-      "kind": "satellite",
-      "layer": "couche-2",
-      "summary": "Cœur Rust sans effet pour le contrôle et les décisions authorized-execution, avec preuves de rejeu déterministe et outillage de revue.",
-      "display": "100 % du périmètre actuellement déclaré",
-      "maturity": "usable",
-      "confidence": "medium",
-      "exposure": "spec-published",
-      "last_verified_on": "2026-09-10"
-    },
-    {
-      "repository": "libre-ai/execution-sandbox",
-      "project": "execution-sandbox",
-      "kind": "satellite",
-      "layer": "couche-2",
-      "summary": "Bibliothèque candidate de confinement attesté : cœur Rust et module hôte présents, dépendances explicitement bornées, qualification Linux et admission du garde encore ouvertes.",
-      "display": "0 % du périmètre actuellement déclaré",
-      "maturity": "specified",
-      "confidence": "medium",
-      "exposure": "spec-published",
-      "last_verified_on": "2026-09-12"
-    },
-    {
-      "repository": "libre-ai/artifact-verification",
-      "project": "artifact-verification",
-      "kind": "satellite",
-      "layer": "couche-3",
-      "summary": "artifact-verification: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
       "last_verified_on": "2026-10-07"
     },
     {
@@ -121,54 +25,6 @@
       "confidence": "medium",
       "exposure": "spec-published",
       "last_verified_on": "2026-07-30"
-    },
-    {
-      "repository": "libre-ai/collaborative-data-sync",
-      "project": "collaborative-data-sync",
-      "kind": "satellite",
-      "layer": "couche-4",
-      "summary": "collaborative-data-sync: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-08"
-    },
-    {
-      "repository": "libre-ai/organization-data-lifecycle",
-      "project": "organization-data-lifecycle",
-      "kind": "satellite",
-      "layer": "couche-4",
-      "summary": "organization-data-lifecycle: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/database-policy-inspector",
-      "project": "database-policy-inspector",
-      "kind": "tool",
-      "layer": "transverse",
-      "summary": "database-policy-inspector: recovered sources with documentary integration under review.",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/pi-evidence",
-      "project": "pi-evidence",
-      "kind": "tool",
-      "layer": "transverse",
-      "summary": "Pi package and CLI for declared-check evidence and replay.",
-      "display": "50 % du périmètre actuellement déclaré",
-      "maturity": "usable",
-      "confidence": "medium",
-      "exposure": "usable-verifiable",
-      "last_verified_on": "2026-10-06"
     },
     {
       "repository": "libre-ai/pipeau",
