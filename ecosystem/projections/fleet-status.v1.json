@@ -15,6 +15,18 @@
       "last_verified_on": "2026-10-07"
     },
     {
+      "repository": "libre-ai/capability-authorization",
+      "project": "capability-authorization",
+      "kind": "satellite",
+      "layer": "couche-3",
+      "summary": "Autorisation interne Biscuit Ed25519, refus par défaut : émission, atténuation, vérification, révocation et rotation à deux clés.",
+      "display": "50 % du périmètre actuellement déclaré",
+      "maturity": "usable",
+      "confidence": "medium",
+      "exposure": "spec-published",
+      "last_verified_on": "2026-07-30"
+    },
+    {
       "repository": "libre-ai/pipeau",
       "project": "pipeau",
       "kind": "tool",

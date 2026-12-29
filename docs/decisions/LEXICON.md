@@ -43,6 +43,7 @@ compte 19 entrées.
 | `project-governance`             | `authority`                   | transverse | Contributing to Libre AI / Contribuer à Libre AI                            |
 | `schemas-and-contracts`          | `authority`                   | transverse | Libre AI Schemas And Contracts                                              |
 | `issue-reporting`                | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom public signé au §12.1 : Libre AI Signalement ; dépôt renommé au §16 |
+| `capability-authorization`       | `satellite` (`lifecycle: archived`) | couche 3 | absent du portfolio vivant ; restauré en lecture seule (§17)               |
 | `pipeau`                         | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (§17)                                         |
 | `.github`                        | `org-profile`                 | transverse | Libre AI                                                                    |
 | `product-research`               | `administrative-private`      | transverse | absent de `portfolio.v1.json` (dépôt privé hors portfolio, §13)             |
@@ -335,6 +336,8 @@ Les constats chiffrés du §1 datés du 2026-10-09 ne sont pas réécrits. Au 20
 Owner-arbitration: 2026-12-29 — décision du propriétaire, donnée en chat (« Go all ») sur la proposition de ne garder que `project-governance`, `.github`, `schemas-and-contracts`, `issue-reporting` et `pipeau`. La fusion de cette entrée vaut signature du propriétaire.
 
 Seize dépôts quittent la carte vivante (§1.1) et l'inventaire : `ai-work-supervision`, `ai-model-policy`, `organization-data-lifecycle`, `personal-knowledge-workspace`, `project-website`, `application-development-toolkit`, `artifact-verification`, `collaborative-data-sync`, `database-policy-inspector`, `execution-continuity-evaluator`, `execution-sandbox`, `learning-session-facilitation`, `square-control`, `pi-evidence`, `capability-authorization` et `pi-harness-challenger`. Toutes leurs références sont sauvegardées en bundle, restauration vérifiée, sur deux supports. Leurs noms ne sont pas réutilisés (I-04).
+
+`capability-authorization`, supprimé avec les autres, a été restauré le même jour depuis son bundle, en lecture seule : la construction Rust de ce dépôt épingle le `biscuit-auth` vendorisé qu'il porte (I-28). Il retrouve une ligne à l'inventaire, `lifecycle: archived`, jusqu'à ce que cette dépendance soit retirée.
 
 `pipeau` et `square-control` ne figuraient pas dans la table du §1.1 ; `pipeau` y entre par cette entrée, avec le rôle `standalone-tool` de l'inventaire et sans nom public dérivé. `product-research` et `libre-ai` gardent leur ligne. `ecosystem/portfolio.v1.json` nomme encore des dépôts retirés : c'est un matériau scellé, que cette entrée ne réécrit pas.
 
