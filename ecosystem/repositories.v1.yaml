@@ -10,8 +10,10 @@ authority: >
 updated_on: 2026-12-29
 # 2026-12-29, second acte : decision proprietaire en session, l'organisation est
 # ramenee a ce qui sert. Seize depots sortent de l'inventaire, sauvegardes en
-# bundle verifie sur deux supports avant leur retrait. Restent sept entrees,
-# plus `capability-authorization`, restaure en lecture seule (voir son entree).
+# bundle verifie sur deux supports avant leur retrait. Restent sept entrees.
+# `capability-authorization`, restaure un temps parce que la construction Rust
+# d'ici epinglait son `biscuit-auth` vendorise, sort a son tour : la dependance
+# passe a `biscuit-auth` 7, qui porte le correctif amont.
 # 2026-12-29 : decision proprietaire en session. Sortent de l'inventaire
 # ai-practice-workbench et information-feed-filter, archives depuis le
 # 2026-10-09 et supprimes apres sauvegarde en bundle verifie. `signalement`
@@ -71,19 +73,6 @@ repositories:
     owns:
       - incident capture, executable verification and portable projections
   # --- Briques ---------------------------------------------------------------
-  - repository: libre-ai/capability-authorization
-    # Supprime le 2026-12-29 avec quinze autres, puis restaure le meme jour
-    # depuis son bundle verifie, en lecture seule : le `[patch.crates-io]` de
-    # ce depot epingle le `biscuit-auth` vendorise qu'il porte (I-28), et la
-    # construction Rust d'ici echouait sans lui. Il reste jusqu'a ce que cette
-    # dependance soit retiree ou portee ailleurs.
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-3
-    visibility: public
-    lifecycle: archived
-    owns:
-      - deny-by-default capability authorization
   # --- Outils et profil ------------------------------------------------------
   - repository: libre-ai/pipeau
     card: project.v1.yaml

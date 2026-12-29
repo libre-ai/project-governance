@@ -1,4 +1,4 @@
-use biscuit_auth::{AuthorizerBuilder, Biscuit, KeyPair, PublicKey, datalog::RunLimits, error};
+use biscuit_auth::{AuthorizerBuilder, Biscuit, PrivateKey, PublicKey, datalog::RunLimits, error};
 use serde::Deserialize;
 use std::{
     collections::{HashMap, HashSet},
@@ -208,16 +208,18 @@ fn selected_biscuit_engine_matches_all_agent_run_vectors() {
             .expect("authz vectors must be readable"),
     )
     .expect("authz vectors must deserialize");
-    let signing_key = KeyPair::new();
+    let signing_key = PrivateKey::new();
     let active_keys = HashMap::from([(ROOT_KEY_ID, signing_key.public())]);
     let limits = RunLimits {
         max_facts: 256,
         max_iterations: 32,
         max_time: Duration::from_millis(50),
+        // biscuit-auth 7 bounds the engine by steps as well; its own default.
+        max_steps: 1000,
     };
 
     for vector in vectors.cases {
-        // biscuit-auth 6.0: consuming builders, and the authorizer is declared
+        // biscuit-auth 6.0 and later: consuming builders, and the authorizer is declared
         // on an AuthorizerBuilder then built against the verified token.
         let token = Biscuit::builder()
             .root_key_id(ROOT_KEY_ID)
@@ -259,16 +261,18 @@ fn selected_biscuit_engine_matches_all_agent_run_v2_vectors() {
             .expect("authz v2 vectors must be readable"),
     )
     .expect("authz v2 vectors must deserialize");
-    let signing_key = KeyPair::new();
+    let signing_key = PrivateKey::new();
     let active_keys = HashMap::from([(ROOT_KEY_ID, signing_key.public())]);
     let limits = RunLimits {
         max_facts: 256,
         max_iterations: 32,
         max_time: Duration::from_millis(50),
+        // biscuit-auth 7 bounds the engine by steps as well; its own default.
+        max_steps: 1000,
     };
 
     for vector in vectors.cases {
-        // biscuit-auth 6.0: consuming builders, and the authorizer is declared
+        // biscuit-auth 6.0 and later: consuming builders, and the authorizer is declared
         // on an AuthorizerBuilder then built against the verified token.
         let token = Biscuit::builder()
             .root_key_id(ROOT_KEY_ID)
@@ -297,8 +301,8 @@ fn selected_biscuit_engine_matches_all_agent_run_v2_vectors() {
 
 #[test]
 fn root_key_rotation_and_registry_outage_fail_closed() {
-    let old_key = KeyPair::new();
-    let current_key = KeyPair::new();
+    let old_key = PrivateKey::new();
+    let current_key = PrivateKey::new();
     let old_token = Biscuit::builder()
         .root_key_id(1)
         .code("user(\"old-fixture\");")
@@ -328,7 +332,7 @@ fn root_key_rotation_and_registry_outage_fail_closed() {
 
 #[test]
 fn root_block_revocation_and_store_outage_fail_closed() {
-    let signing_key = KeyPair::new();
+    let signing_key = PrivateKey::new();
     let token = Biscuit::builder()
         .root_key_id(ROOT_KEY_ID)
         .code("user(\"revocation-fixture\");")

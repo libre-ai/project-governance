@@ -13,15 +13,6 @@
       "lifecycle": "active"
     },
     {
-      "repository": "libre-ai/capability-authorization",
-      "name": "capability-authorization",
-      "layer": "couche-3",
-      "role": "satellite",
-      "visibility": "public",
-      "lifecycle": "archived",
-      "card": "project.v1.yaml"
-    },
-    {
       "repository": "libre-ai/issue-reporting",
       "name": "issue-reporting",
       "layer": "couche-1",
