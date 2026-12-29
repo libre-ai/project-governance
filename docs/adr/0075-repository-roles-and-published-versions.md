@@ -1,16 +1,16 @@
 <!-- SPDX-FileCopyrightText: 2026 Libre AI contributors -->
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 
-# ADR-0075 — Rôle unique par dépôt, dépôts constructibles seuls et liés par versions publiées
+# ADR-0075 — Dépôts constructibles seuls, rôle lu dans l'inventaire, retrait d'un dépôt sous sauvegarde
 
-- **Statut :** proposé — brouillon rédigé en session ; **à reprendre** : une revue indépendante du 2026-12-29 (commentaire de la pull request 340) relève que D4, D5, D6 et D8 touchent des invariants que l'en-tête ne nomme pas ; la fusion de la pull request qui le porte vaut signature du propriétaire (ADR-0043). Rien de ce texte n'est en vigueur avant cette fusion.
-- **Arbitrage :** Owner-arbitration: 2026-12-29 — réponse du propriétaire, en chat, à huit questions structurées à options (ADR-0022/I-24) : « Go ; suivre les reco ; appeler le repo issue-reporting (pas constat) ». Les huit options retenues sont reproduites au § Décisions.
+- **Statut :** proposé — seconde rédaction, du 2026-12-29, reprise après une revue indépendante (commentaire de la pull request 340) qui jugeait la première « à reprendre ». La fusion de la pull request qui porte cet ADR vaut signature du propriétaire (ADR-0043). Rien de ce texte n'est en vigueur avant cette fusion.
+- **Arbitrage :** Owner-arbitration: 2026-12-29 — réponses du propriétaire, en chat, à des questions structurées à options (ADR-0022/I-24) : « Go ; suivre les reco ; appeler le repo issue-reporting (pas constat) », puis, sur l'alternative « restreindre les décisions pour qu'elles respectent les invariants, ou amender ces invariants », « Le faire ». L'alternative n'ayant pas été tranchée nommément, cette rédaction retient la voie qui ne modifie aucun invariant ; le propriétaire peut demander l'autre.
 - **Date de rédaction :** 2026-12-29
-- **Portée :** l'appartenance d'un dépôt à l'organisation, le classement des dépôts, le mécanisme de dépendance entre dépôts, le sort des dépôts sans consommateur et des dépôts archivés, le critère de maintien d'un contrôle de flotte.
-- **Étend :** ADR-0020 §2.1 (dépendances entre dépôts épinglées) et ADR-0038 (privé d'abord).
-- **Amende, à instruire avant fusion :** ADR-0020 D2 (le hub archivé devient supprimable sous condition, D6 ci-dessous) ; le classement porté par `ecosystem/portfolio.v1.json` (`group`) et par les fiches `project.v1.yaml` (`kind`, `layer`), remplacé par D3.
-- **Invariants :** aucun invariant n'est modifié par ce brouillon. Les invariants touchés (I-04 pour le renommage, I-05 et I-16 pour la publication de paquets) sont à instruire par la revue à rôles séparés que toute modification de doctrine exige.
-- **N'autorise pas :** suppression de dépôt, changement de visibilité, publication de paquet, modification d'un contrôle protégé. Chacun de ces actes garde sa propre autorisation.
+- **Portée :** le mécanisme de dépendance entre dépôts, l'appartenance d'un dépôt à l'organisation, la lecture de son rôle, le sort d'un dépôt sans consommateur, le retrait d'un dépôt, le recensement des contrôles de flotte.
+- **Amende :** ADR-0020 §2.1 — une dépendance entre dépôts désigne de préférence une version publiée ; la référence git épinglée par SHA reste admise (D1). ADR-0042 §7, acte 3 — pour les deux dépôts qu'il archivait, « lisible et restaurable » se lit désormais sur une sauvegarde et non sur GitHub (D5).
+- **N'amende pas :** ADR-0020 D2 (le hub archivé reste en place, D6) ; ADR-0038 (privé d'abord) ; ADR-0039 (dépôt administratif privé).
+- **Invariants :** aucun invariant n'est modifié. S'appliquent et bornent ce texte : I-02 (topologie multi-repository, inchangée) ; I-14 (les couches restent : D3 ne touche pas `layer`) ; I-23 (récupérabilité prouvée : D5, D6) ; I-26 (le contrôle de flotte des advisories reste dû sur tout dépôt vivant : D4) ; I-31 (`product-research`, exception nominative : D2) ; I-21, I-36 et I-37 (garde-fous exigés par invariant, hors du champ de D8).
+- **N'autorise pas :** suppression de dépôt, changement de visibilité, publication de paquet, retrait ou affaiblissement d'un contrôle. Chacun de ces actes garde sa propre autorisation.
 
 ## Contexte
 
@@ -26,52 +26,74 @@ Mesures prises le 2026-12-29 sur les branches servies, après `git fetch` de cha
 
 ### D1 — Les dépôts restent séparés ; chacun se construit seul
 
-Un dépôt s'installe et passe ses contrôles depuis un clone neuf, sans autre dépôt à côté de lui. Aucune dépendance `file:` ou `path` ne sort du dépôt. Une dépendance entre dépôts désigne une version publiée ou, à défaut, une référence git épinglée (ADR-0020 §2.1, §2.5).
+Un dépôt s'installe et passe ses contrôles depuis un clone neuf, sans autre dépôt à côté de lui. Aucune dépendance `file:` ou `path`, section `overrides` comprise, ne sort du dépôt. Une dépendance entre dépôts désigne une version publiée ou, à défaut, une référence git épinglée (ADR-0020 §2.1, §2.5).
+
+- **Mesure :** le nombre d'entrées de manifeste qui désignent un dossier voisin, compté sur les branches servies. Il est de 90 au 2026-12-29 ; la cible est 0.
+- **Vérification :** dans un worktree isolé, `bun install --frozen-lockfile` réussit. Un contrôle de flotte qui refuse une entrée `file:` sortant du dépôt est à écrire ; tant qu'il n'existe pas, D1 est une cible et non une règle tenue.
+- **Échéance :** aucune n'est fixée. La publication de paquets est reportée jusqu'à ce qu'un tiers en ait besoin (décision du propriétaire du 2026-12-29) ; d'ici là, seuls les liens convertibles en référence git épinglée sont traités.
 
 Option écartée : un dépôt unique regroupant le socle et la doctrine. Elle supprimait les mêmes liens, mais recréait le hub démantelé par ADR-0020, élargissait le contexte que lit un agent et liait le sort de tous les paquets à une seule intégration continue.
 
-### D2 — Appartenance : un dépôt est dans l'organisation s'il est destiné à d'autres que son auteur
+### D2 — Appartenance : un dépôt de l'organisation est destiné à d'autres que son auteur
 
-Un dépôt de l'organisation accepte les règles de la flotte : licence, canal de sécurité, revue, fiche. Un dépôt qui n'est fait que pour son auteur n'a pas sa place dans l'organisation. L'organisation ne dépend jamais d'un dépôt qui lui est extérieur et personnel ; l'inverse est permis, comme pour tout tiers. L'entrée est une promotion délibérée. La sortie remplace l'archivage (D5).
+- **Critère vérifiable :** le dépôt a une entrée dans `ecosystem/repositories.v1.yaml` et une fiche `project.v1.yaml` dont le champ `statement.for` nomme un public autre que son auteur.
+- **Exceptions nommées :** `product-research`, dépôt administratif privé sans fiche (I-31, ADR-0039) ; `.github`, profil de l'organisation ; `libre-ai`, hub archivé.
+- **Sens des dépendances :** aucun dépôt de l'organisation ne dépend d'un dépôt personnel de son propriétaire ; l'inverse est permis, comme pour tout tiers.
+- **Décideur :** le propriétaire. L'entrée d'un dépôt reste l'acte que décrit ADR-0038 ; sa sortie suit D5.
 
 La visibilité est indépendante de l'appartenance : ADR-0038 s'applique inchangé. Un dépôt public ne dépend jamais d'un dépôt privé.
 
-### D3 — Un seul classement : le rôle
+### D3 — Le rôle d'un dépôt se lit à un seul endroit : l'inventaire
 
-Chaque dépôt porte un rôle, et un seul : `product` (ce qu'un utilisateur reçoit), `foundation` (brique consommée par des produits), `rules` (doctrine et contrôles communs), `standalone` (outil qui ne dépend d'aucun autre dépôt, intégration continue comprise). Les dépendances vont de `product` vers `foundation` vers `rules`, jamais dans l'autre sens. Maturité et visibilité sont des attributs, pas des classes.
+`ecosystem/repositories.v1.yaml` porte déjà un champ `role` pour chaque dépôt (`authority`, `reserved-product-home`, `reserved-application-home`, `active-application`, `satellite`, `standalone-tool`, `org-profile`, `administrative-private`, `hub`). Ce champ fait foi. Le `group` de `ecosystem/portfolio.v1.json` et le `kind` d'une fiche ne sont plus déclarés à part : ils se dérivent du rôle, ou un contrôle refuse qu'ils le contredisent. Aucun nom de rôle n'est créé. Le champ `layer` n'est pas touché (I-14).
 
-Les noms anglais de ces quatre rôles sont provisoires : le LEXICON les fixe.
+- **Sens des dépendances :** un produit (`reserved-product-home`, `reserved-application-home`, `active-application`) peut dépendre d'un `satellite` et d'une `authority` ; un `satellite` ne dépend pas d'un produit ; un `standalone-tool` ne dépend d'aucun autre dépôt pour s'installer.
+- **Vérification :** à écrire, dans le contrôle qui lit déjà l'inventaire et les fiches. La table de correspondance entre `role`, `group` et `kind` est à fixer par la pull request qui écrit ce contrôle.
 
-### D4 — Un dépôt sans consommateur est gelé
+### D4 — Un satellite sans consommateur ne reçoit plus de travail nouveau
 
-Un dépôt `foundation` qu'aucun autre dépôt n'importe est gelé : il sort de la composition et des contrôles de flotte, et il est réactivé quand un produit le demande. Deux dépôts ne sont fusionnés que sur preuve qu'ils changent ensemble.
+Un dépôt de rôle `satellite` qu'aucun autre dépôt n'importe est dit gelé : il ne reçoit plus de work package et sort des cibles de la composition. Il reste un dépôt vivant : les contrôles de flotte, dont celui des advisories (I-26), continuent d'y tourner. Il est dégelé quand un produit le demande.
 
-### D5 — Pas d'archive durable
+- **Critère :** aucun import de ses paquets dans les sources d'un autre dépôt, mesuré par analyse des imports et non par motif.
+- **Décideur :** le propriétaire, dépôt par dépôt, sur cette mesure. Aucun dépôt n'est gelé par cet ADR.
 
-Un dépôt archivé est soit une erreur, soit un dépôt à retirer. Le retrait se fait par sortie de l'organisation ou par suppression, après une sauvegarde complète (`git bundle` de toutes les références, restauration vérifiée).
+Deux dépôts ne sont fusionnés que sur preuve qu'ils changent ensemble.
 
-### D6 — Le hub archivé est conservé jusqu'à la fin de la récupération
+### D5 — Retirer un dépôt : jamais sans sauvegarde vérifiée, jamais par cet ADR
 
-`libre-ai/libre-ai` reste en place tant qu'un dépôt sert son code depuis une branche `migrate/recover-code`. Les ancres `recoverable_at` (I-23) y résolvent. Sa suppression demande un acte distinct.
+Un dépôt archivé n'a pas vocation à le rester : il est soit rendu à l'activité, soit retiré. Le retrait d'un dépôt est un acte du propriétaire, distinct de cet ADR, qui exige au préalable :
+
+1. une recherche de son nom dans `ecosystem/`, `.github/composition/`, `brand/`, `docs/security/` et `tools/` de ce dépôt, et la correction de ce qu'elle trouve ;
+2. un `git bundle` de toutes ses références, dont la restauration a été vérifiée ;
+3. deux copies de ce bundle sur deux supports distincts.
+
+**Régularisation.** `ai-practice-workbench` et `information-feed-filter` ont été supprimés le 2026-12-29, avant cette rédaction. ADR-0042 §7, acte 3, disait d'eux : « L'archivage n'est pas une suppression : un dépôt archivé reste lisible et restaurable. » La suppression contredisait cette phrase. Le présent ADR l'amende pour ces deux dépôts : ils restent restaurables depuis leur bundle, et l'import avec provenance que prévoit le même acte part de ce bundle. La condition 1 n'avait pas été remplie avant la suppression (la pull request 341 l'a rattrapée) ; la condition 3 ne l'est pas encore : les bundles existent en un seul exemplaire, sur un seul disque.
+
+### D6 — Le hub archivé reste en place
+
+`libre-ai/libre-ai` n'est pas supprimable en vertu de cet ADR. Les ancres `recoverable_at` de `ecosystem/FORGOTTEN.yaml` y résolvent (I-23). Sa suppression demanderait un ADR distinct, qui reloge d'abord ces ancres et prouve leur récupérabilité.
 
 ### D7 — Le dépôt `signalement` devient `issue-reporting`
 
-Le dépôt a été renommé sur GitHub le 2026-12-29 ; l'ancienne adresse redirige. LEXICON §16 fixe ce nom et l'inventaire le porte depuis la pull request #341. Le nom de produit « Libre AI Signalement » (LEXICON §12.1) n'est pas tranché par cet ADR.
+Le dépôt a été renommé sur GitHub le 2026-12-29 ; l'ancienne adresse redirige. LEXICON §16 fixe ce nom et l'inventaire le porte depuis la pull request 341. Le nom de produit « Libre AI Signalement » (LEXICON §12.1) n'est pas tranché par cet ADR.
 
-### D8 — Un contrôle de flotte cite une erreur qu'il a attrapée
+### D8 — Recenser les contrôles de flotte, sans en retirer aucun
 
-Un contrôle de flotte qui ne peut citer aucune erreur réelle qu'il a empêchée devient optionnel. Le recensement est à faire.
+Un recensement liste chaque contrôle de flotte avec l'invariant ou l'ADR qui l'exige, et, à défaut, une erreur réelle qu'il a empêchée depuis l'activation générale du 2026-07-28. Un contrôle exigé par un invariant reste dû, quoi que dise le recensement. Un contrôle qui n'a ni l'un ni l'autre est proposé au retrait par une pull request qui lui est propre, que le propriétaire signe ou refuse. Cet ADR ne rend aucun contrôle optionnel.
+
+Le recensement relève aussi le cas inverse, constaté le 2026-12-29 : une erreur réelle qu'aucun contrôle n'a vue. Trois exemples ouvrent la liste : les citations de ligne du modèle de menaces vers l'inventaire, décalées par un changement de l'inventaire ; le tableau du même document, qui compte un dépôt de moins que l'inventaire ; l'outil de contrôle avant publication, qui vise les chemins de l'ancien hub.
 
 ## Conséquences
 
-1. Dix paquets sont à publier pour que les dépôts qui les consomment se construisent seuls : `@libre-ai/contracts-authority`, `@libre-ai/contracts`, `@libre-ai/envelope`, `@libre-ai/web-platform`, `@libre-ai/testing`, `@libre-ai/ui`, `@libre-ai/data`, `@libre-ai/rgpd-kit`, `@libre-ai/auth-web`, `@libre-ai/policy-core-ref`. Le paquet de gouvernance se consomme par référence git épinglée : treize dépôts le font ; deux ne le font pas encore (`application-development-toolkit`, dont l'éditeur de liens `hoisted` ne pose pas le paquet là où ses scripts le cherchent, et `ai-work-supervision`, dont le changement demande un work package).
-2. `docs/LOCAL-COMPOSITION.md`, `.github/composition/` et `validate-composition.yml` perdent leur objet quand le dernier lien `file:../` a disparu. Ils restent en vigueur jusque-là.
-3. `ecosystem/portfolio.v1.json`, le schéma des fiches et le site sont à aligner sur D3 dans une même génération.
-4. Les mentions datées de `libre-ai/signalement` dans ce dépôt (registre des générations, ADR, revues) et les attestations scellées qui nomment l'ancien dépôt ne se réécrivent pas.
-5. L'import de `application-development-toolkit` vers `ai-work-supervision` contredit le sens de D3 et se corrige à la source.
+1. Dix paquets sont à publier pour que les dépôts qui les consomment se construisent seuls : `@libre-ai/contracts-authority`, `@libre-ai/contracts`, `@libre-ai/envelope`, `@libre-ai/web-platform`, `@libre-ai/testing`, `@libre-ai/ui`, `@libre-ai/data`, `@libre-ai/rgpd-kit`, `@libre-ai/auth-web`, `@libre-ai/policy-core-ref`. Le paquet de gouvernance se consomme par référence git épinglée : treize dépôts le font ; deux ne le font pas encore. Dans `application-development-toolkit`, l'outillage de gouvernance cherche son fichier de politique par rapport au dossier courant, ce que l'éditeur de liens `hoisted` de ce dépôt ne satisfait pas : la correction relève de l'outillage. Dans `ai-work-supervision`, le changement touche un manifeste imbriqué, hors de l'exemption `fleet-bump` : il demande un work package ou une classe d'exemption nouvelle.
+2. `docs/LOCAL-COMPOSITION.md`, `.github/composition/` et `validate-composition.yml` perdent leur objet quand le dernier lien vers un dossier voisin a disparu. Ils restent en vigueur jusque-là.
+3. Les trois contrôles que D1, D3 et D8 nomment sont à écrire ; aucun n'existe.
+4. Les bundles des dépôts retirés sont à copier sur un second support (D5).
+5. Les mentions datées de `libre-ai/signalement` dans ce dépôt (registre des générations, ADR, revues) et les attestations scellées qui nomment l'ancien dépôt ne se réécrivent pas.
+6. L'import de `application-development-toolkit` vers `ai-work-supervision` contredit le sens de D3 et se corrige à la source.
 
 ## Limites
 
-- Le comptage des consommateurs est une recherche par motif sur les sources ; il n'a pas la valeur d'une analyse syntaxique.
+- Le comptage des consommateurs cité au contexte est une recherche par motif sur les sources ; D4 exige mieux avant de geler un dépôt.
 - La publication de paquets n'a pas été essayée. Une dépendance git vers un paquet situé dans un sous-dossier de dépôt reste à qualifier avec Bun.
-- Ce brouillon n'a pas passé `bun run check` ni de revue à rôles séparés.
+- La revue indépendante a été faite par une session d'agent distincte de l'auteur, sans relecture humaine. Cette seconde rédaction n'a pas été revue.
