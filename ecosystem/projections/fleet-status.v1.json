@@ -15,27 +15,15 @@
       "last_verified_on": "2026-10-07"
     },
     {
-      "repository": "libre-ai/ai-practice-workbench",
-      "project": "ai-practice-workbench",
+      "repository": "libre-ai/issue-reporting",
+      "project": "signalement",
       "kind": "product",
       "layer": "couche-1",
-      "summary": "archived; its scope moved to libre-ai/personal-knowledge-workspace",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
+      "summary": "Signalement web relu, reproduction exécutable et vérification déterministe, avec projections portables vers plusieurs systèmes de travail.",
+      "display": "18,8 % du périmètre actuellement déclaré",
+      "maturity": "specified",
       "confidence": "medium",
-      "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/information-feed-filter",
-      "project": "information-feed-filter",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "archived; its scope moved to libre-ai/personal-knowledge-workspace",
-      "display": "Avancement non calculable — périmètre à clarifier",
-      "maturity": "idea",
-      "confidence": "medium",
-      "exposure": "idea",
+      "exposure": "spec-published",
       "last_verified_on": "2026-10-07"
     },
     {
@@ -60,18 +48,6 @@
       "maturity": "idea",
       "confidence": "medium",
       "exposure": "idea",
-      "last_verified_on": "2026-10-07"
-    },
-    {
-      "repository": "libre-ai/signalement",
-      "project": "signalement",
-      "kind": "product",
-      "layer": "couche-1",
-      "summary": "Signalement web relu, reproduction exécutable et vérification déterministe, avec projections portables vers plusieurs systèmes de travail.",
-      "display": "18,8 % du périmètre actuellement déclaré",
-      "maturity": "specified",
-      "confidence": "medium",
-      "exposure": "spec-published",
       "last_verified_on": "2026-10-07"
     },
     {
@@ -193,6 +169,18 @@
       "confidence": "medium",
       "exposure": "usable-verifiable",
       "last_verified_on": "2026-10-06"
+    },
+    {
+      "repository": "libre-ai/pipeau",
+      "project": "pipeau",
+      "kind": "tool",
+      "layer": "transverse",
+      "summary": "Standalone plugin and CLI (Pipeau) that audits claims in presentations, pages, documents and video transcripts.",
+      "display": "Avancement non calculable — périmètre à clarifier",
+      "maturity": "usable",
+      "confidence": "low",
+      "exposure": "spec-published",
+      "last_verified_on": "2026-12-09"
     },
     {
       "repository": "libre-ai/project-governance",

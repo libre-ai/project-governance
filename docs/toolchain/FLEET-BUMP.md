@@ -12,7 +12,7 @@ any repository where that edit set cannot be computed safely.
 ```sh
 bun tools/fleet/bump-generation.ts                    # dry run to the most recent declared generation
 bun tools/fleet/bump-generation.ts --to <sha>         # dry run to any authority commit (plan only)
-bun tools/fleet/bump-generation.ts --only libre-ai/signalement,libre-ai/carriere
+bun tools/fleet/bump-generation.ts --only libre-ai/issue-reporting,libre-ai/pi-evidence
 bun tools/fleet/bump-generation.ts --public-only      # names private repositories as excluded
 bun tools/fleet/bump-generation.ts --apply            # needs FLEET_BUMP_TOKEN and a declared target
 ```

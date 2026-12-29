@@ -3,7 +3,7 @@
 
 # Installer une composition locale
 
-Les dépendances de développement `file:` et Cargo `path` relient plusieurs dépôts. Cloner uniquement l’application puis exécuter `bun install` ne suffit pas. La liste exacte des voisins, leurs commits et l’ordre d’installation sont dans `.github/composition/manifest.json` et `prepare-composition.py` ; ne reconstruisez pas cette liste à la main.
+Les dépendances de développement `file:` et Cargo `path` relient plusieurs dépôts. Depuis le 2026-12-29, treize dépôts consomment le paquet de gouvernance par référence git épinglée et non plus par dossier voisin ; trois d’entre eux (`schemas-and-contracts`, `artifact-verification`, `collaborative-data-sync`) s’installent seuls depuis un clone neuf. Les autres liens `file:` désignent des paquets situés dans un sous-dossier de leur dépôt : ils restent en place tant que ces paquets ne sont pas publiés, et la recette ci-dessous reste nécessaire pour leurs consommateurs. Cloner uniquement l’application puis exécuter `bun install` ne suffit pas. La liste exacte des voisins, leurs commits et l’ordre d’installation sont dans `.github/composition/manifest.json` et `prepare-composition.py` ; ne reconstruisez pas cette liste à la main.
 
 Cette recette utilise les outils existants de CI. Elle prépare un **nouveau dossier** et refuse de remplacer un checkout existant. Tous les dépôts nécessaires sont présents avant l’installation ; le toolkit construit UI avant que les consommateurs en copient les exports. Les paquets conservent leurs noms, imports et versions indépendants. Rien n’est publié vers npm, Cargo ou un service de déploiement.
 

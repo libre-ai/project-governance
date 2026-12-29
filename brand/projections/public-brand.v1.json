@@ -37,10 +37,6 @@
     {
       "repository": "libre-ai/personal-knowledge-workspace",
       "publicName": "Libre AI Knowledge Workspace"
-    },
-    {
-      "repository": "libre-ai/travel-itinerary-planner",
-      "publicName": "Libre AI Travel Itinerary Planner"
     }
   ],
   "proofs": [
