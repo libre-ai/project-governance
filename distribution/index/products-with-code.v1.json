@@ -9,7 +9,7 @@
     },
     {
       "product": "P15",
-      "repository": "libre-ai/signalement",
+      "repository": "libre-ai/issue-reporting",
       "code": "apps/extension-shared"
     },
     {
