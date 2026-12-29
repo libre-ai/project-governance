@@ -41,25 +41,25 @@ moves when its file changes.
 
 The model was written with the short product names of July 2026. The
 organization was rebuilt on 2026-09-16 and its index on 2026-10-07
-(`ecosystem/repositories.v1.yaml:22-29`).
+(`ecosystem/repositories.v1.yaml:26-33`).
 
 | Name in the 2026-07-22 model | Today | Source | Attribution |
 | --- | --- | --- | --- |
 | Boussole | repository removed on 2026-09-16; no entry of the index succeeds it. A destination named `public-vote-comparison` was deleted on 2026-10-07 (`tools/quality/check-retired-repository-names.ts:55`); whether it was this product's destination is not established | `ecosystem/LEGACY-MANIFEST.yaml:59`, `:106-111` | stated (removal) |
-| Notebook | `libre-ai/personal-knowledge-workspace` | `docs/decisions/LEXICON.md:244-248`, `ecosystem/repositories.v1.yaml:88-95` | stated |
-| Practices | `libre-ai/ai-practice-workbench`, `lifecycle: archived`; its scope joined `personal-knowledge-workspace` | `docs/adr/0017-practices-cross-learner-comparison-contradiction.md:100`, `ecosystem/repositories.v1.yaml:72-79` | stated |
-| Sessions | `libre-ai/learning-session-facilitation` | description match: `docs/decisions/LEXICON.md:111` and `ecosystem/repositories.v1.yaml:87`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:195-201`) | **to be confirmed by the owner** |
-| Missions | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:62` ("human surface of agent missions, specifications and web authentication"); the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:66-75`) | **to be confirmed by the owner** |
-| Specifications (Specs) | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:62`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:202-208`) | **to be confirmed by the owner** |
-| Radar | `libre-ai/information-feed-filter`, `lifecycle: archived`; its scope joined `personal-knowledge-workspace` | description match: `docs/decisions/LEXICON.md:108` and `ecosystem/repositories.v1.yaml:103`; `docs/security/ADVISORY-WAIVER-POLICY.md:149-150` says the successor of the short-name repository is archived, without naming it | **to be confirmed by the owner** |
+| Notebook | `libre-ai/personal-knowledge-workspace` | `docs/decisions/LEXICON.md:244-248`, `ecosystem/repositories.v1.yaml:84-91` | stated |
+| Practices | no repository: `libre-ai/ai-practice-workbench`, archived on 2026-10-09, was deleted on 2026-12-29; its scope joined `personal-knowledge-workspace` | `docs/adr/0017-practices-cross-learner-comparison-contradiction.md:100`; `docs/decisions/LEXICON.md`, section 16.3 | stated |
+| Sessions | `libre-ai/learning-session-facilitation` | description match: `docs/decisions/LEXICON.md:111` and `ecosystem/repositories.v1.yaml:83`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:195-201`) | **to be confirmed by the owner** |
+| Missions | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:66` ("human surface of agent missions, specifications and web authentication"); the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:66-75`) | **to be confirmed by the owner** |
+| Specifications (Specs) | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:66`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:202-208`) | **to be confirmed by the owner** |
+| Radar | no repository: `libre-ai/information-feed-filter`, archived on 2026-10-09, was deleted on 2026-12-29; its scope joined `personal-knowledge-workspace` | description match: `docs/decisions/LEXICON.md:108`; `docs/decisions/LEXICON.md`, section 16.3; `docs/security/ADVISORY-WAIVER-POLICY.md:149-150` says the successor of the short-name repository is archived, without naming it | **to be confirmed by the owner** |
 | Polaris | the name of a method, not of a repository: [`docs/method/POLARIS.md`](../method/POLARIS.md) | `docs/decisions/LEXICON.md:106` | stated |
-| Polaris orchestrator, workers | `libre-ai/execution-continuity-evaluator` ("agent orchestration and its proof surface") and `libre-ai/execution-sandbox` ("attested execution confinement for agent workers") | description match: `ecosystem/repositories.v1.yaml:162`, `:170` | **to be confirmed by the owner** |
+| Polaris orchestrator, workers | `libre-ai/execution-continuity-evaluator` ("agent orchestration and its proof surface") and `libre-ai/execution-sandbox` ("attested execution confinement for agent workers") | description match: `ecosystem/repositories.v1.yaml:152`, `:170` | **to be confirmed by the owner** |
 | `auth-web` | `packages/auth-web` of `libre-ai/ai-work-supervision`; the brick map says that path realizes the OIDC transaction only, not the application session | `ecosystem/briques/identite.v1.yaml:17`, `:22-28` | stated |
-| Biscuit issuance, attenuation, revocation ("broker") | `libre-ai/capability-authorization` for the token and revocation code. A running broker service is not established | `ecosystem/briques/identite.v1.yaml:37`, `:90`, `ecosystem/repositories.v1.yaml:178` | stated (code), not established (service) |
-| `envelope` brick | `packages/envelope` of `libre-ai/schemas-and-contracts` | `ecosystem/briques/execution.v1.yaml:114`, `:125`; `ecosystem/repositories.v1.yaml:51` ("integrity envelope"). Issue #331 recorded this attribution as inferred | **to be confirmed by the owner** |
-| `classification` brick | `packages/classification` of this repository | `docs/adr/0041-authority-consolidation-and-capability-absorption.md:70`, `ecosystem/repositories.v1.yaml:251-253` | stated |
+| Biscuit issuance, attenuation, revocation ("broker") | `libre-ai/capability-authorization` for the token and revocation code. A running broker service is not established | `ecosystem/briques/identite.v1.yaml:37`, `:90`, `ecosystem/repositories.v1.yaml:168` | stated (code), not established (service) |
+| `envelope` brick | `packages/envelope` of `libre-ai/schemas-and-contracts` | `ecosystem/briques/execution.v1.yaml:114`, `:125`; `ecosystem/repositories.v1.yaml:55` ("integrity envelope"). Issue #331 recorded this attribution as inferred | **to be confirmed by the owner** |
+| `classification` brick | `packages/classification` of this repository | `docs/adr/0041-authority-consolidation-and-capability-absorption.md:70`, `ecosystem/repositories.v1.yaml:241-243` | stated |
 | `web-platform` | `packages/web-platform` of `libre-ai/application-development-toolkit` | `ecosystem/web-headers-allowlist.v1.yaml:20-22` | stated |
-| Collab relay, collab core | `libre-ai/collaborative-data-sync` ("collaboration core and relay") | `ecosystem/repositories.v1.yaml:139-146`, `docs/adr/0048-mls-sender-authentication-design-correction.md:10`, `ecosystem/briques/preuve.v1.yaml:190` | stated |
+| Collab relay, collab core | `libre-ai/collaborative-data-sync` ("collaboration core and relay") | `ecosystem/repositories.v1.yaml:129-136`, `docs/adr/0048-mls-sender-authentication-design-correction.md:10`, `ecosystem/briques/preuve.v1.yaml:190` | stated |
 | Review orchestrator (`tools/review`) | its recorded migration target is a short-name repository absent from the current index (`ecosystem/migration-index.v1.yaml:370-373`). The brick map names this repository and `libre-ai/execution-continuity-evaluator` for code review, with no proof target (`ecosystem/briques/fabrique.v1.yaml:223-233`) | as cited | **to be confirmed by the owner** |
 
 Existence on the forge, read on 2026-11-24 with
@@ -80,8 +80,8 @@ this repository, which the earlier model did not place.
 │ personal-knowledge-   │ ai-work-supervision,       │ execution-continuity-     │
 │ workspace             │ learning-session-          │ evaluator, execution-     │
 │ (ai-practice-         │ facilitation               │ sandbox, capability-      │
-│ workbench: archived)  │ (information-feed-filter:  │ authorization             │
-│                       │ archived)                  │                           │
+│ workbench: deleted)   │ (information-feed-filter:  │ authorization             │
+│                       │ deleted)                   │                           │
 │ local state, export   │ OIDC, opaque cookie,       │ Biscuit per mission,      │
 │ on explicit act       │ Biscuit, PostgreSQL RLS    │ envelope, classification  │
 ├───────────────────────┼────────────────────────────┼───────────────────────────┤
@@ -99,7 +99,7 @@ this repository, which the earlier model did not place.
 
 ### 1. Local-only apps
 
-- **Repositories:** `libre-ai/personal-knowledge-workspace` (active). `libre-ai/ai-practice-workbench` is archived and read-only; the product formerly called Boussole has no repository.
+- **Repositories:** `libre-ai/personal-knowledge-workspace` (active). `libre-ai/ai-practice-workbench` was archived, then deleted on 2026-12-29; the product formerly called Boussole has no repository.
 - **Data:** session drafts, AI notes, local datasets; never uploaded or persisted server-side by default.
 - **Network:** optional feature flagging to external data sources (read-only fetch), no auth token leakage.
 - **Threat surface:** client-side injection, IndexedDB exfiltration, export tampering.
@@ -157,7 +157,7 @@ this repository, which the earlier model did not place.
 - **Data:** the invariants register, the decision records, the ecosystem index, the gates and the workflows that read the other repositories of the index.
 - **Threat surface:** this model writes no threat row of its own for this surface. Three existing rows bear on it: an agent that mutates a guardrail (table "Agent fleet", third row), a compromise of the CI or of a developer account that bypasses review (U9), and the pending limitation of action permissions (U12).
 - **Key controls:** independent review and owner merge on the human-touch surface, backstopped by `tools/quality/check-review-evidence.ts`; actions pinned by commit; frozen lockfile.
-- **Limit:** the review-evidence gate checks that a pull request touching the surface names a review artefact or a dated owner-arbitration marker. It does not read the review, and cannot tell that it took place. A fleet gate reads only what its token can read: the private repository of the index is counted "unverifiable" in CI (`ecosystem/repositories.v1.yaml:14-21`).
+- **Limit:** the review-evidence gate checks that a pull request touching the surface names a review artefact or a dated owner-arbitration marker. It does not read the review, and cannot tell that it took place. A fleet gate reads only what its token can read: the private repository of the index is counted "unverifiable" in CI (`ecosystem/repositories.v1.yaml:18-25`).
 
 ## Repositories of the index, and where each stands
 
@@ -168,32 +168,30 @@ not a statement that the repository has no threat.
 
 | Repository (`libre-ai/…`) | Index line | Surface, or outside the model |
 | --- | --- | --- |
-| `project-governance` | `:32` | 7; and 5 for `packages/classification` |
-| `schemas-and-contracts` | `:43` | 5 |
-| `ai-work-supervision` | `:55` | 2 (missions and specifications: **to be confirmed by the owner**) |
-| `ai-model-policy` | `:64` | outside the model: model selection under policy (`:71`); the row "LLM provider adapter receives full mission state" concerns a provider, and no source read here ties it to this repository |
-| `ai-practice-workbench` | `:72` | 1, archived: no change can land in it |
-| `learning-session-facilitation` | `:80` | 2 (**to be confirmed by the owner**) |
-| `personal-knowledge-workspace` | `:88` | 1 |
-| `information-feed-filter` | `:96` | 2 in the 2026-07-22 model (as Radar), archived: no change can land in it |
-| `signalement` | `:104` | outside the model: incident capture (`:111`); it was created after the model and no threat row was written for it. The web-headers gate reads it (`ecosystem/web-headers-allowlist.v1.yaml:83-113`); its trust boundary, local or served, is not established here |
-| `square-control` | `:112` | outside the model: a local macOS tool declared "no network" (`:122`); no threat row was written for it, and no gate named here checks that declaration |
-| `project-website` | `:123` | outside the model: a public projection of reviewed content (`:129`); the web-headers gate reads it (`ecosystem/web-headers-allowlist.v1.yaml:45-54`); no threat row was written for a tampered projection |
-| `application-development-toolkit` | `:132` | 5 |
-| `collaborative-data-sync` | `:139` | 4 |
-| `organization-data-lifecycle` | `:147` | outside the model: data lifecycle and GDPR tooling (`:154`); the SQL-construction gate reads it (`ecosystem/sql-construction-allowlist.v1.yaml:16-40`); no threat row was written for retention or erasure |
-| `execution-continuity-evaluator` | `:155` | 3 (**to be confirmed by the owner**); candidate home of 6 |
-| `execution-sandbox` | `:163` | 3 (**to be confirmed by the owner**) |
-| `capability-authorization` | `:171` | 3, and 2 for the Biscuit of internal APIs |
-| `artifact-verification` | `:179` | outside the model: artifact integrity and content provenance (`:186`); this model names no control held by it |
-| `database-policy-inspector` | `:189` | outside the model: a PostgreSQL schema inspection gate (`:196`); whether it is the "RLS policy audit" of R2 is not established |
-| `pi-evidence` | `:197` | outside the model: evidence dossiers and signed attestations (`:204`); this model names no control held by it |
-| `pi-harness-challenger` | `:205` | outside the model: transitional, pending extraction (`:206-211`, `:217`) |
-| `.github` | `:218` | outside the model: organization profile, no runtime (`:224`) |
-| `product-research` | `:227` | outside the model: private; the fleet gates cannot read it in CI (`:14-21`) |
-| `libre-ai` | `:234` | outside the model: archived hub, "its own history only; never a living source" (`:241`) |
+| `project-governance` | `:36` | 7; and 5 for `packages/classification` |
+| `schemas-and-contracts` | `:47` | 5 |
+| `ai-work-supervision` | `:59` | 2 (missions and specifications: **to be confirmed by the owner**) |
+| `ai-model-policy` | `:68` | outside the model: model selection under policy (`:75`); the row "LLM provider adapter receives full mission state" concerns a provider, and no source read here ties it to this repository |
+| `learning-session-facilitation` | `:76` | 2 (**to be confirmed by the owner**) |
+| `personal-knowledge-workspace` | `:84` | 1 |
+| `issue-reporting` (named `signalement` until 2026-12-29) | `:92` | outside the model: incident capture (`:101`); it was created after the model and no threat row was written for it. The web-headers gate reads it (`ecosystem/web-headers-allowlist.v1.yaml:83-113`); its trust boundary, local or served, is not established here |
+| `square-control` | `:102` | outside the model: a local macOS tool declared "no network" (`:112`); no threat row was written for it, and no gate named here checks that declaration |
+| `project-website` | `:113` | outside the model: a public projection of reviewed content (`:119`); the web-headers gate reads it (`ecosystem/web-headers-allowlist.v1.yaml:45-54`); no threat row was written for a tampered projection |
+| `application-development-toolkit` | `:122` | 5 |
+| `collaborative-data-sync` | `:129` | 4 |
+| `organization-data-lifecycle` | `:137` | outside the model: data lifecycle and GDPR tooling (`:144`); the SQL-construction gate reads it (`ecosystem/sql-construction-allowlist.v1.yaml:16-40`); no threat row was written for retention or erasure |
+| `execution-continuity-evaluator` | `:145` | 3 (**to be confirmed by the owner**); candidate home of 6 |
+| `execution-sandbox` | `:153` | 3 (**to be confirmed by the owner**) |
+| `capability-authorization` | `:161` | 3, and 2 for the Biscuit of internal APIs |
+| `artifact-verification` | `:169` | outside the model: artifact integrity and content provenance (`:176`); this model names no control held by it |
+| `database-policy-inspector` | `:179` | outside the model: a PostgreSQL schema inspection gate (`:186`); whether it is the "RLS policy audit" of R2 is not established |
+| `pi-evidence` | `:187` | outside the model: evidence dossiers and signed attestations (`:194`); this model names no control held by it |
+| `pi-harness-challenger` | `:195` | outside the model: transitional, pending extraction (`:196-201`, `:207`) |
+| `.github` | `:208` | outside the model: organization profile, no runtime (`:214`) |
+| `product-research` | `:217` | outside the model: private; the fleet gates cannot read it in CI (`:18-25`) |
+| `libre-ai` | `:224` | outside the model: archived hub, "its own history only; never a living source" (`:231`) |
 
-24 entries: 12 on a surface (2 of them archived), 12 outside the model.
+22 entries in this table: 10 on a surface, 12 outside the model. The two archived repositories that stood on a surface, `ai-practice-workbench` and `information-feed-filter`, were deleted on 2026-12-29 and left the index.
 
 ---
 
