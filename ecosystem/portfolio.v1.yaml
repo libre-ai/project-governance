@@ -15,7 +15,7 @@ families:
     # The seven locked couche-1 products live in repositories.v1.yaml. New additions:
     - name: Signalement
       exposure: idea
-      repo: libre-ai/signalement # planned; ADR-0038/I-30 private-first publication
+      repo: libre-ai/issue-reporting # planned; ADR-0038/I-30 private-first publication
       note: >
         Enrolled by owner decision on 2026-09-10. The LEXICON reserves the public
         family name; private repository creation and later public exposure remain

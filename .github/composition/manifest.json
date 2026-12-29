@@ -79,19 +79,6 @@
       ],
       "check": [["bun", "run", "check"]]
     },
-    "travel-itinerary-planner": {
-      "repository": "libre-ai/travel-itinerary-planner",
-      "ref": "d3e164cf01ebaebb4d1ad9f9cd393c72994cf6ad",
-      "dependencies": [
-        "project-governance",
-        "schemas-and-contracts",
-        "ai-work-supervision",
-        "application-development-toolkit",
-        "organization-data-lifecycle",
-        "ai-model-policy"
-      ],
-      "check": [["bun", "run", "check"]]
-    },
     "collaborative-data-sync": {
       "repository": "libre-ai/collaborative-data-sync",
       "ref": "a3d90ebd80d721901b2cb0d0bbcd46897a9cd13b",
@@ -155,7 +142,6 @@
     "ai-model-policy",
     "learning-session-facilitation",
     "personal-knowledge-workspace",
-    "travel-itinerary-planner",
     "collaborative-data-sync",
     "execution-continuity-evaluator",
     "execution-sandbox",

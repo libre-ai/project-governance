@@ -39,13 +39,13 @@ briques:
     depend_de: [PAS-02, PLT-06, PLT-07]
     invariants: [I-08, I-15]
     decisions: [ADR-0042, ADR-0055, ADR-0064, ADR-0067, D94, D113]
-    depots: [libre-ai/signalement]
+    depots: [libre-ai/issue-reporting]
     origine:
       type: propre
     autonomie: modify
     preuve:
       - date: "2026-10-24"
-        cible: libre-ai/signalement@0b4842d4c8ce8425daaa1bea95bd513e8df5541e:apps/extension-shared/capture.ts
+        cible: libre-ai/issue-reporting@0b4842d4c8ce8425daaa1bea95bd513e8df5541e:apps/extension-shared/capture.ts
     charte:
       valeur: Un signalement part d'où l'on est (formulaire, courriel, extension) et arrive là où l'équipe travaille, avec un reçu que l'émetteur peut vérifier.
       pour_qui: Une organisation qui reçoit des signalements de tiers (usagers, clients, habitants) et les traite dans des outils qu'elle a déjà.

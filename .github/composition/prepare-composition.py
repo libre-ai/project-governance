@@ -10,7 +10,6 @@ ORDER = (
     "project-governance", "schemas-and-contracts", "application-development-toolkit",
     "ai-work-supervision", "organization-data-lifecycle", "ai-model-policy",
     "learning-session-facilitation", "personal-knowledge-workspace",
-    "travel-itinerary-planner",
     "collaborative-data-sync", "execution-continuity-evaluator", "execution-sandbox",
     "capability-authorization", "database-policy-inspector", "artifact-verification",
     "project-website",
@@ -26,7 +25,6 @@ DEPENDENCIES = {
     "ai-model-policy": UI,
     "learning-session-facilitation": (*UI, "organization-data-lifecycle"),
     "personal-knowledge-workspace": UI,
-    "travel-itinerary-planner": ("project-governance",),
     "collaborative-data-sync": ("project-governance",),
     "execution-continuity-evaluator": BASE,
     "execution-sandbox": BASE,
@@ -46,7 +44,6 @@ OVERRIDE_SOURCES = (
 for _target in (
     "ai-work-supervision", "ai-model-policy",
     "learning-session-facilitation", "personal-knowledge-workspace",
-    "travel-itinerary-planner",
     "project-website",
 ):
     DEPENDENCIES[_target] = tuple(name for name in OVERRIDE_SOURCES if name != _target)

@@ -7,7 +7,11 @@ authority: >
   the portfolio is the twenty observed destinations plus the four repositories
   kept outside the migration lot. The historical short-name generation is
   preserved as verified archive bundles and is no longer the public topology.
-updated_on: 2026-12-14
+updated_on: 2026-12-29
+# 2026-12-29 : decision proprietaire en session. Sortent de l'inventaire
+# ai-practice-workbench et information-feed-filter, archives depuis le
+# 2026-10-09 et supprimes apres sauvegarde en bundle verifie. `signalement`
+# devient `issue-reporting` (LEXICON §16). L'inventaire passe de 25 a 23 entrees.
 # 2026-10-09 : ai-practice-workbench et information-feed-filter passent a
 # `lifecycle: archived` (ADR-0042 §7 acte 3, decision Y16) ; check-inventory-drift
 # compare desormais lifecycle et etat archive GitHub dans les deux sens.
@@ -69,14 +73,6 @@ repositories:
     lifecycle: active
     owns:
       - model selection under explainable policy, with its byte-exact reference
-  - repository: libre-ai/ai-practice-workbench
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: archived # ADR-0042 §7 acte 3, Y16 ; perimetre rejoint personal-knowledge-workspace
-    owns:
-      - professional training for sourced AI practice
   - repository: libre-ai/learning-session-facilitation
     card: project.v1.yaml
     role: reserved-product-home
@@ -93,15 +89,9 @@ repositories:
     lifecycle: active
     owns:
       - private local-first knowledge with controlled context export
-  - repository: libre-ai/information-feed-filter
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: archived # ADR-0042 §7 acte 3, Y16 ; perimetre rejoint personal-knowledge-workspace
-    owns:
-      - explainable feed selection and portable curation
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
+    # Renomme le 2026-12-29 (anciennement `signalement`) : decision proprietaire
+    # en session (LEXICON §16) ; GitHub redirige l'ancien nom.
     card: project.v1.yaml
     role: reserved-product-home
     layer: couche-1

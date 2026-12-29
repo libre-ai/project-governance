@@ -2,7 +2,7 @@
   "schema_version": "libre-ai.repository-index.v2",
   "source": "ecosystem/repositories.v1.yaml",
   "source_schema_version": "libre-ai.repositories.v2",
-  "source_updated_on": "2026-12-14",
+  "source_updated_on": "2026-12-29",
   "repositories": [
     {
       "repository": "libre-ai/.github",
@@ -19,15 +19,6 @@
       "role": "reserved-product-home",
       "visibility": "public",
       "lifecycle": "active",
-      "card": "project.v1.yaml"
-    },
-    {
-      "repository": "libre-ai/ai-practice-workbench",
-      "name": "ai-practice-workbench",
-      "layer": "couche-1",
-      "role": "reserved-product-home",
-      "visibility": "public",
-      "lifecycle": "archived",
       "card": "project.v1.yaml"
     },
     {
@@ -102,12 +93,12 @@
       "card": "project.v1.yaml"
     },
     {
-      "repository": "libre-ai/information-feed-filter",
-      "name": "information-feed-filter",
+      "repository": "libre-ai/issue-reporting",
+      "name": "issue-reporting",
       "layer": "couche-1",
       "role": "reserved-product-home",
       "visibility": "public",
-      "lifecycle": "archived",
+      "lifecycle": "active",
       "card": "project.v1.yaml"
     },
     {
@@ -202,15 +193,6 @@
       "name": "schemas-and-contracts",
       "layer": "transverse",
       "role": "authority",
-      "visibility": "public",
-      "lifecycle": "active",
-      "card": "project.v1.yaml"
-    },
-    {
-      "repository": "libre-ai/signalement",
-      "name": "signalement",
-      "layer": "couche-1",
-      "role": "reserved-product-home",
       "visibility": "public",
       "lifecycle": "active",
       "card": "project.v1.yaml"

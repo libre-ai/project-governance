@@ -20,7 +20,7 @@ ne_fait_pas:
   - "Ne lit pas le navigateur de l'utilisateur au-delà de la page signalée."
 depend_de: []
 realisation: "projet autonome"
-depot: libre-ai/signalement
+depot: libre-ai/issue-reporting
 etiquettes:
   - "Signalement capturé"
   - "Relais vers vos outils"
