@@ -9,10 +9,3 @@
 [workspace]
 members = ["crates/ecosystem-engine"]
 resolver = "3"
-[patch.crates-io]
-# I-28: a vendored patch has a single home in the fleet, and a secondary
-# consumer pins that home by rev under the orphan-rev gate. The home moved
-# from the retired `authz-biscuit` to `capability-authorization`, which
-# carries `third_party/biscuit-auth-6.0.0` (name = "biscuit-auth", 6.0.0)
-# and patches it by path for its own build.
-biscuit-auth = { git = "https://github.com/libre-ai/capability-authorization", rev = "7ce06366663ff8b4329d0bc25f589c8ef830aef0" }

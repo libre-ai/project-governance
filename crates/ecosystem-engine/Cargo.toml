@@ -17,17 +17,12 @@ serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
 sha2 = { version = "=0.11.0", default-features = false }
 
 [dev-dependencies]
-biscuit-auth = { version = "=6.0.0", default-features = false }
-biscuit-parser = "=0.2.0"
+biscuit-auth = { version = "=7.1.0", default-features = false }
+biscuit-parser = "=0.3.0"
 wit-parser = { version = "=0.253.0", default-features = false, features = ["std"] }
 
-# The published biscuit-auth 6.0.0 archive does not compile with default
-# features off (upstream eclipse-biscuit/biscuit-rust#305); the fix (#306) is
-# merged upstream but unreleased. authz-biscuit — the couche-3 authorization
-# brick that owns the runtime qualification of this dependency — carries the
-# single vendored copy of the fleet (archive + #306, provenance and removal
-# condition in its third_party/biscuit-auth-6.0.0/PATCH.md). This dev-dep is
-# resolved to that same copy rather than to a second one, so the two crates
-# cannot drift. The rev pins the squash-merge commit of libre-ai/authz-biscuit#12
-# on main (ADR-0031 D2/D3: a full sha reachable from the home's main, checked
-# by scripts/check-patch-rev.ts).
+# biscuit-auth 7 carries the upstream fix that 6.0.0 lacked (it did not
+# compile with default features off, eclipse-biscuit/biscuit-rust#305): the
+# registry release is used as published, and no vendored copy is patched in.
+# Default features stay off: `datalog-macro` pulls an unmaintained proc-macro
+# family.
