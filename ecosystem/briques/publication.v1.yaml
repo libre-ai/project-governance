@@ -50,15 +50,12 @@ briques:
     depend_de: [PUB-02, PUB-07]
     invariants: [I-05, I-15, I-29, I-37]
     decisions: [ADR-0033, ADR-0035]
-    depots: [libre-ai/project-website]
+    depots: []
     origine:
       type: propre
     autonomie: modify
-    preuve:
-      - date: "2026-11-09"
-        cible: libre-ai/project-website@ce582756e0f2911be7fa9cf57cb8a2d34912e204:src/build-site.ts
-      - date: "2026-11-09"
-        cible: libre-ai/project-website@ce582756e0f2911be7fa9cf57cb8a2d34912e204:e2e/website.e2e.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PUB-04
     nom: Évidence publique
     role: Projette les sources d'évidence de la forge en un journal et deux flux générés, et fait échouer toute projection qui ne correspond plus à ses sources.

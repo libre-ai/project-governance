@@ -8,6 +8,9 @@ authority: >
   kept outside the migration lot. The historical short-name generation is
   preserved as verified archive bundles and is no longer the public topology.
 updated_on: 2026-12-29
+# 2026-12-29, second acte : decision proprietaire en session, l'organisation est
+# ramenee a ce qui sert. Seize depots sortent de l'inventaire, sauvegardes en
+# bundle verifie sur deux supports avant leur retrait. Restent sept entrees.
 # 2026-12-29 : decision proprietaire en session. Sortent de l'inventaire
 # ai-practice-workbench et information-feed-filter, archives depuis le
 # 2026-10-09 et supprimes apres sauvegarde en bundle verifie. `signalement`
@@ -56,39 +59,6 @@ repositories:
       - contract catalog, compatibility policy and protocol authorities
 
   # --- Produits et applications --------------------------------------------
-  - repository: libre-ai/ai-work-supervision
-    card: project.v1.yaml
-    role: reserved-application-home
-    layer: couche-2
-    visibility: public
-    lifecycle: active
-    owns:
-      - human surface of agent missions, specifications and web authentication
-      - initial Forge product home (ADR 2026-09-29 §4)
-  - repository: libre-ai/ai-model-policy
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: active
-    owns:
-      - model selection under explainable policy, with its byte-exact reference
-  - repository: libre-ai/learning-session-facilitation
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: active
-    owns:
-      - source-grounded collective learning and facilitation
-  - repository: libre-ai/personal-knowledge-workspace
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: active
-    owns:
-      - private local-first knowledge with controlled context export
   - repository: libre-ai/issue-reporting
     # Renomme le 2026-12-29 (anciennement `signalement`) : decision proprietaire
     # en session (LEXICON §16) ; GitHub redirige l'ancien nom.
@@ -99,91 +69,8 @@ repositories:
     lifecycle: active
     owns:
       - incident capture, executable verification and portable projections
-  - repository: libre-ai/square-control
-    # Declare apres la bascule publique et l'attestation I-30 fusionnee
-    # (ADR-0052 / D76 pour le nom et l'enrolement ; ADR-0038 amende par D78 ;
-    # dossier docs/reviews/square-control-bootstrap/95e1bcea42e6c20c9fc8987b65b7c55de007d2f2/).
-    card: project.v1.yaml
-    role: reserved-product-home
-    layer: couche-1
-    visibility: public
-    lifecycle: active
-    owns:
-      - local macOS window layout tool, Rust core and Swift shell, no network
-  - repository: libre-ai/project-website
-    role: active-application
-    layer: transverse
-    visibility: public
-    lifecycle: active
-    owns:
-      - public citable projection of reviewed knowledge, records and evidence
-
   # --- Briques ---------------------------------------------------------------
-  - repository: libre-ai/application-development-toolkit
-    role: satellite
-    layer: couche-4
-    visibility: public
-    lifecycle: active
-    owns:
-      - shared UI, web platform, testing and starter foundations
-  - repository: libre-ai/collaborative-data-sync
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-4
-    visibility: public
-    lifecycle: active
-    owns:
-      - collaboration core and relay
-  - repository: libre-ai/organization-data-lifecycle
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-4
-    visibility: public
-    lifecycle: active
-    owns:
-      - data lifecycle and GDPR tooling
-  - repository: libre-ai/execution-continuity-evaluator
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-2
-    visibility: public
-    lifecycle: active
-    owns:
-      - agent orchestration and its proof surface
-  - repository: libre-ai/execution-sandbox
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-2
-    visibility: public
-    lifecycle: active
-    owns:
-      - attested execution confinement for agent workers (ADR-0018)
-  - repository: libre-ai/capability-authorization
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-3
-    visibility: public
-    lifecycle: active
-    owns:
-      - deny-by-default capability authorization
-  - repository: libre-ai/artifact-verification
-    card: project.v1.yaml
-    role: satellite
-    layer: couche-3
-    visibility: public
-    lifecycle: active
-    owns:
-      - artifact integrity and content provenance
-
   # --- Outils et profil ------------------------------------------------------
-  - repository: libre-ai/database-policy-inspector
-    card: project.v1.yaml
-    role: standalone-tool
-    layer: transverse
-    visibility: public
-    lifecycle: active
-    owns:
-      - fail-closed PostgreSQL schema inspection gate
   - repository: libre-ai/pipeau
     card: project.v1.yaml
     role: standalone-tool
@@ -192,27 +79,6 @@ repositories:
     lifecycle: active
     owns:
       - claim verification against cited evidence and reproducible calculations
-  - repository: libre-ai/pi-evidence
-    card: project.v1.yaml
-    role: standalone-tool
-    layer: transverse
-    visibility: public
-    lifecycle: active
-    owns:
-      - declared-check evidence dossiers and signed attestations
-  - repository: libre-ai/pi-harness-challenger
-    # TRANSITOIRE (decision proprietaire D6, 2026-10-13) : depot declare pour que
-    # le gate de presence cesse de le voir « observable mais absent » ; son
-    # extraction vers la flotte puis sa suppression sont une decision a part.
-    # `lifecycle` reste `active` : l'enum est ferme (active | archived, ADR-0023)
-    # et un troisieme etat est interdit par construction. Sa branche servie est
-    # `fix/updater-npm-paths`, non `main` (git ls-remote --symref).
-    role: standalone-tool
-    layer: transverse
-    visibility: public
-    lifecycle: active
-    owns:
-      - transactional Pi coding-agent updater and its supply-chain license audit (transitional, pending extraction)
   - repository: libre-ai/.github
     role: org-profile
     layer: transverse

@@ -11,7 +11,7 @@ briques:
     depend_de: [GOV-01]
     invariants: [I-13, I-19]
     decisions: [ADR-0042, D52]
-    depots: [libre-ai/project-governance, libre-ai/ai-work-supervision, libre-ai/.github]
+    depots: [libre-ai/project-governance, libre-ai/.github]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -19,8 +19,6 @@ briques:
     preuve:
       - date: "2026-10-20"
         cible: tools/quality/check-issue-forms.ts
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-domain/src/coordination.rs
     preuve_produite: "L'entrée typée et sa décision de tri rendue comme événement à journaliser : promotion en mission, ou écartement avec son motif nommé."
   - id: FAB-02
     nom: Charte de brique
@@ -43,7 +41,7 @@ briques:
     depend_de: [FAB-01]
     invariants: [I-08]
     decisions: [ADR-0042, D53]
-    depots: [libre-ai/project-governance, libre-ai/ai-work-supervision]
+    depots: [libre-ai/project-governance]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -51,8 +49,6 @@ briques:
     preuve:
       - date: "2026-10-20"
         cible: tools/quality/prd-model.ts
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-domain/src/outline.rs
     preuve_produite: Le plan de tranches validé, où chaque tranche nomme ce qu'elle démontre et celles qu'elle attend.
   - id: FAB-04
     nom: Mission Work Supervision
@@ -60,14 +56,13 @@ briques:
     depend_de: [HAR-02, PRV-01]
     invariants: [I-13, I-21]
     decisions: [ADR-0042, D52, D53, D55]
-    depots: [libre-ai/ai-work-supervision]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-domain/src/model.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
     preuve_produite: "Le résultat de mission accepté : un commit, une preuve et un résumé, sans lesquels l'acceptation est refusée."
   - id: FAB-05
     nom: Oracle de parité
@@ -126,14 +121,13 @@ briques:
     depend_de: [FAB-01, FAB-04]
     invariants: [I-19]
     decisions: [ADR-0042, D53]
-    depots: [libre-ai/ai-work-supervision]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-cli/tests/b_prime_simulation.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
     preuve_produite: "La chaîne tracée d'une tranche, de l'entrée à la mission et à son résultat accepté avec sa preuve, lisible dans un journal vérifié ; à produire pour une tranche réelle, la répétition citée étant une simulation."
   - id: FAB-09
     nom: Pull request de flotte
@@ -162,16 +156,13 @@ briques:
     # écrite sur le graphe autorisé d'ADR-0034 et son cœur d'ADR-0037, natifs
     # et sans dépendance à un framework sous l'un comme sous l'autre.
     decisions: [ADR-0034, ADR-0037, ADR-0058, ADR-0063, D40, D43, D66]
-    depots: [libre-ai/execution-continuity-evaluator]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-26"
-        cible: libre-ai/execution-continuity-evaluator@02ff85617166d48b92d68fe8ed707896a03f4a81:src/authorized_execution/graph.rs
-      - date: "2026-10-26"
-        cible: libre-ai/execution-continuity-evaluator@02ff85617166d48b92d68fe8ed707896a03f4a81:tests/authorized_execution_graph.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
     preuve_produite: "La décision fermée du cœur sur un graphe et sur chaque transition ; à produire : le rejeu de l'état d'une mission de la fabrique par ce cœur."
   - id: FAB-11
     nom: Fil de mission
@@ -179,14 +170,13 @@ briques:
     depend_de: [FAB-04, PRV-01]
     invariants: [I-24]
     decisions: [ADR-0022, ADR-0042, D31]
-    depots: [libre-ai/ai-work-supervision]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-cli/src/report.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
     preuve_produite: "Le rapport de mission : brief, critères et leurs checks, résultat, écarts nommés, décisions et chronologie des entrées du journal."
   - id: FAB-12
     nom: Décisions en données
@@ -194,15 +184,13 @@ briques:
     depend_de: [GOV-01]
     invariants: [I-17, I-24]
     decisions: [ADR-0022, ADR-0060, ADR-0062, D31, D74]
-    depots: [libre-ai/project-governance, libre-ai/ai-work-supervision, libre-ai/.github]
+    depots: [libre-ai/project-governance, libre-ai/.github]
     origine:
       type: propre
     autonomie: modify
     preuve:
       - date: "2026-11-11"
         cible: tools/quality/check-review-evidence.ts
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-store/migrations/sqlite/0004_coordination.sql
     preuve_produite: "L'enregistrement daté d'une demande de décision et de sa réponse ; à produire : la liste des demandes encore ouvertes."
   - id: FAB-13
     nom: Vérificateur de la carte
@@ -226,7 +214,7 @@ briques:
     depend_de: [GOV-01, HAR-02]
     invariants: [I-17, I-32]
     decisions: [ADR-0045, ADR-0064, ADR-0068]
-    depots: [libre-ai/project-governance, libre-ai/execution-continuity-evaluator]
+    depots: [libre-ai/project-governance]
     origine:
       type: propre
     autonomie: discover

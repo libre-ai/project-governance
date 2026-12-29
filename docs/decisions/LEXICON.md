@@ -42,22 +42,8 @@ compte 19 entrées.
 | -------------------------------- | ----------------------------- | ---------- | --------------------------------------------------------------------------- |
 | `project-governance`             | `authority`                   | transverse | Contributing to Libre AI / Contribuer à Libre AI                            |
 | `schemas-and-contracts`          | `authority`                   | transverse | Libre AI Schemas And Contracts                                              |
-| `ai-work-supervision`            | `reserved-application-home`   | couche 2   | Libre AI Work Supervision                                                   |
-| `ai-model-policy`                | `reserved-product-home`       | couche 1   | Libre AI Model Policy                                                       |
-| `learning-session-facilitation`  | `reserved-product-home`       | couche 1   | Libre AI Learning Session Facilitation                                      |
-| `personal-knowledge-workspace`   | `reserved-product-home`       | couche 1   | Libre AI Knowledge Workspace (exception de marque Y15, §14.1)               |
 | `issue-reporting`                | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom public signé au §12.1 : Libre AI Signalement ; dépôt renommé au §16 |
-| `project-website`                | `active-application`          | transverse | The Libre AI website / Le site Libre AI                                     |
-| `application-development-toolkit` | `satellite`                   | couche 4   | Build a Libre AI application / Construire une application Libre AI          |
-| `collaborative-data-sync`        | `satellite`                   | couche 4   | Libre AI Collaborative Data Sync                                            |
-| `organization-data-lifecycle`    | `satellite`                   | couche 4   | Libre AI Organization Data Lifecycle                                        |
-| `execution-continuity-evaluator` | `satellite`                   | couche 2   | Libre AI Execution Continuity Evaluator                                     |
-| `execution-sandbox`              | `satellite`                   | couche 2   | Libre AI Execution Sandbox                                                  |
-| `capability-authorization`       | `satellite`                   | couche 3   | Libre AI Capability Authorization                                           |
-| `artifact-verification`          | `satellite`                   | couche 3   | Verify an artifact before integration / Vérifier un artefact avant de l'intégrer |
-| `database-policy-inspector`      | `standalone-tool`             | transverse | Database Policy Inspector                                                   |
-| `pi-evidence`                    | `standalone-tool`             | transverse | absent de `portfolio.v1.json`                                               |
-| `pi-harness-challenger`          | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (transitoire, décision propriétaire D6 du 2026-10-13) |
+| `pipeau`                         | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (§17)                                         |
 | `.github`                        | `org-profile`                 | transverse | Libre AI                                                                    |
 | `product-research`               | `administrative-private`      | transverse | absent de `portfolio.v1.json` (dépôt privé hors portfolio, §13)             |
 | `libre-ai`                       | `hub` (`lifecycle: archived`) | moyeu      | absent de `portfolio.v1.json` (archive en lecture seule)                    |
@@ -343,6 +329,14 @@ Mesurée le 2026-12-29. Une vérification de nom ne vaut pas droit d'usage : ell
 - `travel-itinerary-planner` et `carriere` : hors de l'inventaire depuis leur passage sur un compte personnel (D80) ; supprimés par leur propriétaire le 2026-12-29. La carte les portait encore ; elle ne les porte plus.
 
 Les constats chiffrés du §1 datés du 2026-10-09 ne sont pas réécrits. Au 2026-12-29, l'inventaire déclare 23 dépôts.
+
+## 17. Amendement du 2026-12-29 — l'organisation ramenée à cinq dépôts gardés
+
+Owner-arbitration: 2026-12-29 — décision du propriétaire, donnée en chat (« Go all ») sur la proposition de ne garder que `project-governance`, `.github`, `schemas-and-contracts`, `issue-reporting` et `pipeau`. La fusion de cette entrée vaut signature du propriétaire.
+
+Seize dépôts quittent la carte vivante (§1.1) et l'inventaire : `ai-work-supervision`, `ai-model-policy`, `organization-data-lifecycle`, `personal-knowledge-workspace`, `project-website`, `application-development-toolkit`, `artifact-verification`, `collaborative-data-sync`, `database-policy-inspector`, `execution-continuity-evaluator`, `execution-sandbox`, `learning-session-facilitation`, `square-control`, `pi-evidence`, `capability-authorization` et `pi-harness-challenger`. Toutes leurs références sont sauvegardées en bundle, restauration vérifiée, sur deux supports. Leurs noms ne sont pas réutilisés (I-04).
+
+`pipeau` et `square-control` ne figuraient pas dans la table du §1.1 ; `pipeau` y entre par cette entrée, avec le rôle `standalone-tool` de l'inventaire et sans nom public dérivé. `product-research` et `libre-ai` gardent leur ligne. `ecosystem/portfolio.v1.json` nomme encore des dépôts retirés : c'est un matériau scellé, que cette entrée ne réécrit pas.
 
 ## Historique — carte antérieure à ADR-0041
 

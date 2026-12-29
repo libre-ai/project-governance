@@ -210,14 +210,14 @@ class VolumeTests(unittest.TestCase):
 
 
 class CommittedManifestTests(unittest.TestCase):
-    def test_only_the_rust_inspector_composes_without_a_bun_install(self):
+    def test_every_remaining_target_composes_with_a_bun_install(self):
         prepare = module.load_prepare()
         current = module.read_manifest(HERE / "manifest.json", prepare)
         without = sorted(
             name for name in current["repositories"]
             if not any(step["cwd"] == name for step in prepare.prepare(current, name)["install"])
         )
-        self.assertEqual(without, ["database-policy-inspector"])
+        self.assertEqual(without, [])
 
     def test_the_committed_manifest_reads_and_names_the_governance_it_replays_from(self):
         prepare = module.load_prepare()

@@ -38,16 +38,7 @@ jobs:
           python3 - <<'PY'
           import os
           import re
-          targets = {
-              'project-governance', 'schemas-and-contracts', 'ai-work-supervision',
-              'application-development-toolkit', 'organization-data-lifecycle',
-              'ai-model-policy', 'learning-session-facilitation',
-              'personal-knowledge-workspace',
-              'collaborative-data-sync',
-              'execution-continuity-evaluator', 'execution-sandbox',
-              'capability-authorization', 'database-policy-inspector',
-              'artifact-verification', 'project-website',
-          }
+          targets = {'project-governance', 'schemas-and-contracts'}
           if os.environ['INPUT_TARGET'] not in targets:
               raise SystemExit('Unknown composition target')
           for key in ('INPUT_TARGET_REF', 'INPUT_TOOLING_REF'):
@@ -112,11 +103,6 @@ jobs:
           components: rustfmt, clippy, llvm-tools-preview
           targets: wasm32-unknown-unknown
 
-      - name: Install artifact coverage tool
-        if: inputs.target == 'artifact-verification'
-        shell: bash
-        run: cargo install cargo-llvm-cov --version 0.9.2 --locked
-
       - name: Install licensing checker
         shell: bash
         run: pipx install reuse==6.3.0
@@ -135,158 +121,12 @@ jobs:
             --root "$GITHUB_WORKSPACE/composition" \
             --policy "$GITHUB_WORKSPACE/tooling/toolchains/osv-scanner.json"
 
-      - name: Install frozen composition, build UI and run target root checks
+      - name: Install frozen composition and run target root checks
         shell: bash
         run: |
           python3 -B tooling/.github/composition/run-composition.py \
             --target "$INPUT_TARGET" --revision "$INPUT_TARGET_REF" \
             --root "$GITHUB_WORKSPACE/composition" --phase check
-
-      - name: Preload locked native dependencies
-        if: inputs.target == 'ai-model-policy' || inputs.target == 'personal-knowledge-workspace'
-        shell: bash
-        run: |
-          cd "$GITHUB_WORKSPACE/composition/$INPUT_TARGET"
-          cargo fetch --locked
-
-      - name: Run native product tests
-        if: inputs.target == 'ai-model-policy' || inputs.target == 'personal-knowledge-workspace'
-        shell: bash
-        run: |
-          python3 -B tooling/.github/composition/check-products.py \
-            --root "$GITHUB_WORKSPACE/composition" --target "$INPUT_TARGET" --gate native \
-            --bun "$(command -v bun)" --cargo "$(command -v cargo)" --node "$(command -v node)"
-
-      - name: Build and verify current product WASM
-        if: inputs.target == 'ai-model-policy' || inputs.target == 'personal-knowledge-workspace'
-        shell: bash
-        run: |
-          python3 -B tooling/.github/composition/check-products.py \
-            --root "$GITHUB_WORKSPACE/composition" --target "$INPUT_TARGET" --gate wasm \
-            --bun "$(command -v bun)" --cargo "$(command -v cargo)" --node "$(command -v node)"
-
-      # personal-knowledge-workspace has no browser gate since the owner retired
-      # its Notebook app and the app's browser suite (2026-11-23):
-      # check-products.py refuses e2e for it, so listing it in the two browser
-      # steps would turn its composition red, not skip it.
-      - name: Install browsers for the selected product
-        if: contains(fromJSON('["ai-work-supervision","project-website"]'), inputs.target)
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          import subprocess
-          children = {
-              'ai-work-supervision': 'packages/auth-web',
-              'project-website': '',
-          }
-          target = os.environ['INPUT_TARGET']
-          cwd = Path(os.environ['GITHUB_WORKSPACE']) / 'composition' / target / children[target]
-          subprocess.run(
-              ['bun', 'x', '--no-install', 'playwright', 'install', '--with-deps',
-               'chromium', 'firefox', 'webkit'],
-              cwd=cwd, check=True, timeout=900,
-          )
-          PY
-
-      - name: Run selected browser suite sequentially
-        if: contains(fromJSON('["ai-work-supervision","project-website"]'), inputs.target)
-        shell: bash
-        run: |
-          python3 -B tooling/.github/composition/check-products.py \
-            --root "$GITHUB_WORKSPACE/composition" --target "$INPUT_TARGET" --gate e2e \
-            --bun "$(command -v bun)" --cargo "$(command -v cargo)" --node "$(command -v node)"
-
-      - name: Install toolkit browsers
-        if: inputs.target == 'application-development-toolkit'
-        working-directory: composition/application-development-toolkit/packages/ui
-        shell: bash
-        run: bun x --no-install playwright install --with-deps chromium firefox webkit
-
-      - name: Build and exercise toolkit applications
-        if: inputs.target == 'application-development-toolkit'
-        working-directory: composition/application-development-toolkit
-        shell: bash
-        run: |
-          bun run build
-          bun run check:e2e
-
-      # A red browser suite left nothing behind: this job uploaded no artifact,
-      # so the Firefox COOP hang (F2) could only be studied by reproducing it
-      # locally. The inventory always runs and prints the volume it found, so
-      # "the suite wrote no trace" stays distinguishable from "nothing was
-      # looked at". Both steps are gated on the input validation: once it has
-      # failed, `inputs.target` is unvalidated and must not become a path.
-      - name: Inventory browser evidence
-        if: always() && steps.inputs.outcome == 'success'
-        shell: bash
-        env:
-          JOB_STATUS: ${{ job.status }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-          workspace = Path(os.environ['GITHUB_WORKSPACE'])
-          root = workspace / 'composition' / os.environ['INPUT_TARGET']
-          # Mirrors the upload globs: installed packages ship their own
-          # `test-results` fixtures, which are not evidence of this run.
-          pruned = {'node_modules', '.git'}
-          directories, traces, files, size = [], 0, 0, 0
-          if root.is_dir():
-              for current, children, names in os.walk(root):
-                  children[:] = sorted(name for name in children if name not in pruned)
-                  base = Path(current)
-                  if base.name in ('test-results', 'playwright-report'):
-                      directories.append(str(base.relative_to(workspace)))
-                  inside = any(part in ('test-results', 'playwright-report') for part in base.relative_to(root).parts)
-                  for name in names:
-                      if name.startswith('.') or not inside:
-                          continue
-                      files += 1
-                      size += (base / name).lstat().st_size
-                      traces += name == 'trace.zip'
-          summary = {
-              'schemaVersion': 'libre-ai.e2e-evidence-inventory.v1',
-              'target': os.environ['INPUT_TARGET'],
-              'runAttempt': int(os.environ['RUN_ATTEMPT']),
-              'jobStatus': os.environ['JOB_STATUS'],
-              'compositionPresent': root.is_dir(),
-              'evidenceDirectories': directories,
-              'traceArchives': traces,
-              'files': files,
-              'bytes': size,
-          }
-          text = json.dumps(summary, indent=2)
-          (workspace / 'e2e-evidence-summary.json').write_text(text + '\n', encoding='utf-8')
-          print(text)
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:
-              handle.write(
-                  f"Browser evidence: {len(directories)} directories, {traces} trace archives, "
-                  f"{files} files ({size} bytes) under composition/{summary['target']}.\n"
-              )
-          PY
-
-      # Traces hold page snapshots and network bodies of the locally spawned
-      # test servers only: this job receives no secret, and hidden files (the
-      # `.last-run.json` index, Playwright scratch directories) stay excluded by
-      # the action's default. Every `trace.zip` written by `retain-on-failure`
-      # lives under a project `test-results` output directory, which the first
-      # glob already covers.
-      - name: Upload browser evidence of a red run
-        if: (failure() || cancelled()) && steps.inputs.outcome == 'success'
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: e2e-${{ inputs.target }}-${{ github.run_attempt }}
-          path: |
-            e2e-evidence-summary.json
-            composition/${{ inputs.target }}/**/test-results/**
-            composition/${{ inputs.target }}/**/playwright-report/**
-            !composition/${{ inputs.target }}/**/node_modules/**
-          if-no-files-found: ignore
-          retention-days: 7
 
       - name: Record the validation boundary
         if: always()
@@ -294,7 +134,6 @@ jobs:
         run: |
           cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           This job validates the selected target and its pinned local source composition.
-          Root, native, WASM and browser steps report their own outcomes; a skipped step is not a passed gate.
-          Existing macOS Notebook evidence does not qualify this Linux execution.
+          The root checks of the target report their own outcome; a skipped step is not a passed gate.
           No Harness-wide coverage, deployment or package publication is claimed.
           EOF

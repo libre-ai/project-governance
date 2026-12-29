@@ -34,7 +34,7 @@ ne_fait_pas:
   - "Les liens vers notes privées ne révèlent ni titre ni extrait à un lecteur non autorisé."
 depend_de: []
 realisation: "projet autonome"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Fichiers Markdown ouverts"
   - "Lisible par les agents"

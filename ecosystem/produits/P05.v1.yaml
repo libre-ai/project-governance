@@ -21,7 +21,7 @@ ne_fait_pas:
   - "Une réponse IA ne dépasse pas le périmètre de lecture du demandeur, y compris lorsque l'index a été alimenté par un administrateur."
 depend_de: []
 realisation: "intégration"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Pages liées"
   - "Historique des versions"

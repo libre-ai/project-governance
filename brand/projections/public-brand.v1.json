@@ -23,20 +23,8 @@
   },
   "products": [
     {
-      "repository": "libre-ai/ai-work-supervision",
-      "publicName": "Libre AI Work Supervision"
-    },
-    {
-      "repository": "libre-ai/ai-model-policy",
-      "publicName": "Libre AI Model Policy"
-    },
-    {
-      "repository": "libre-ai/learning-session-facilitation",
-      "publicName": "Libre AI Learning Session Facilitation"
-    },
-    {
-      "repository": "libre-ai/personal-knowledge-workspace",
-      "publicName": "Libre AI Knowledge Workspace"
+      "repository": "libre-ai/issue-reporting",
+      "publicName": "Libre AI Signalement"
     }
   ],
   "proofs": [

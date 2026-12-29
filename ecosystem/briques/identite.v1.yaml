@@ -14,7 +14,7 @@ briques:
     depend_de: [GOV-07]
     invariants: [I-09]
     decisions: [ADR-0002, ADR-0028, D09, D16, D35]
-    depots: [libre-ai/schemas-and-contracts, libre-ai/ai-work-supervision]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -24,8 +24,6 @@ briques:
     preuve:
       - date: "2026-10-26"
         cible: libre-ai/schemas-and-contracts@ce464c211e72b902041a43bcfa009e3d33ea892d:contracts/openapi/auth.v1.yaml
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:packages/auth-web/src/oidc/transaction.ts
   - id: IDN-02
     nom: Jetons atténués
     role: Émet des jetons Biscuit Ed25519 courts, bornés à un tenant, une ressource et des opérations, que chaque délégation ne peut que restreindre.
@@ -34,18 +32,15 @@ briques:
     # ADR-0041 §4 est la source qui nomme `capability-authorization` foyer du
     # correctif `biscuit-auth` ; I-28 cite ce foyer sous son nom antérieur.
     decisions: [ADR-0002, ADR-0028, ADR-0031, ADR-0041, D09, D15, D37]
-    depots: [libre-ai/capability-authorization, libre-ai/schemas-and-contracts]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     # Dépôt de couche 3 et contrats verrouillés : toute écriture passe par la
     # revue et la fusion du propriétaire (I-17, contrôle K4).
     autonomie: discover
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/capability-authorization@a20895af599b7f9c0d02220bd9584ac012088905:src/token.rs
-      - date: "2026-10-24"
-        cible: libre-ai/capability-authorization@a20895af599b7f9c0d02220bd9584ac012088905:tests/authz.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: IDN-03
     nom: Racine par organisation
     role: Rattache chaque jeton à la racine de confiance de son organisation, avec une sous-racine par produit, de sorte qu'aucune clé ne signe pour deux organisations.
@@ -69,7 +64,7 @@ briques:
     depend_de: [IDN-02]
     invariants: [I-09, I-18]
     decisions: [ADR-0009, ADR-0018]
-    depots: [libre-ai/schemas-and-contracts, libre-ai/capability-authorization]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -87,11 +82,10 @@ briques:
     depend_de: [IDN-02, IDN-04]
     invariants: [I-09, I-18]
     decisions: [ADR-0002, ADR-0009]
-    depots: [libre-ai/capability-authorization]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: discover
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/capability-authorization@a20895af599b7f9c0d02220bd9584ac012088905:src/revocation.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []

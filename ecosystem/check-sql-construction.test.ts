@@ -285,13 +285,13 @@ describe("reviewRepository", () => {
 });
 
 describe("parseAllowlist", () => {
-  test("the committed allowlist parses, and every entry says why", async () => {
+  test("the committed allowlist parses, and is empty since the 2026-12-29 retirement", async () => {
     const text = await Bun.file(
       new URL("sql-construction-allowlist.v1.yaml", import.meta.url),
     ).text();
-    const entries = parseAllowlist(text);
-    expect(entries.length).toBeGreaterThan(0);
-    expect(entries.some((e) => e.path.endsWith("adapters/expired-selection-query.ts"))).toBe(true);
+    // Every repository that held a reviewed SQL site was retired on
+    // 2026-12-29: the committed list is empty, and it still parses.
+    expect(parseAllowlist(text)).toEqual([]);
   });
 
   test("an unknown rule, a zero count and a duplicate are refused", () => {

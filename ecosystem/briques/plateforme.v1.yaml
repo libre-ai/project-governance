@@ -12,16 +12,13 @@ briques:
     depend_de: []
     invariants: [I-06]
     decisions: [ADR-0042, ADR-0044, ADR-0057, ADR-0063, ADR-0065, D96, D97]
-    depots: [libre-ai/personal-knowledge-workspace, libre-ai/square-control]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-26"
-        cible: libre-ai/personal-knowledge-workspace@9e8dc06dfc21ef798a101ac3d0e221942798ad55:apps/desktop/tests/bridge/no-reimplementation.test.ts
-      - date: "2026-10-24"
-        cible: libre-ai/square-control@493c8dd0bfb18e230f38f8a54f71cb89256a32fc:crates/layout/tests/golden.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PLT-02
     nom: Coquilles Tauri 2 et PWA
     role: Présente le cœur d'un produit dans une coquille Tauri 2 sur macOS ou dans une PWA, sous des contrôles vérifiés par vecteur rouge et sans aucune règle métier.
@@ -32,14 +29,13 @@ briques:
     # champ `desktop_shell` du schéma de fiche et son contrôle). Ce contrôle
     # n'est pas cité en preuve : au 2026-11-11, aucune fiche lue à la racine des
     # dépôts publics actifs de l'inventaire ne déclare ce champ.
-    depots: [libre-ai/personal-knowledge-workspace, libre-ai/project-governance]
+    depots: [libre-ai/project-governance]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-26"
-        cible: libre-ai/personal-knowledge-workspace@9e8dc06dfc21ef798a101ac3d0e221942798ad55:apps/desktop/src-tauri/tests/shell_controls.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PLT-03
     nom: Canaux de distribution
     role: Achemine vers ses utilisateurs un artefact construit et signé, par des canaux nommés dont aucun ne devient la source qui fait autorité.
@@ -79,14 +75,13 @@ briques:
     # invariant relu pour cette brique ne la porte.
     invariants: []
     decisions: [ADR-0006, ADR-0042, ADR-0054, ADR-0057, ADR-0064, D90, D98]
-    depots: [libre-ai/personal-knowledge-workspace]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-26"
-        cible: libre-ai/personal-knowledge-workspace@9e8dc06dfc21ef798a101ac3d0e221942798ad55:tools/qualification/notebook-core-v2/check-resource-class.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PLT-06
     nom: Retour arrière et fin de vie
     role: Nomme le retour arrière de chaque release et sort du service un produit, un dépôt ou un contenu par gel, archivage ou éviction, sans rien détruire.
@@ -111,14 +106,13 @@ briques:
     # d'une interface (lecture du 2026-11-11).
     invariants: []
     decisions: [ADR-0001, ADR-0044, ADR-0057, D97]
-    depots: [libre-ai/personal-knowledge-workspace, libre-ai/project-governance]
+    depots: [libre-ai/project-governance]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-26"
-        cible: libre-ai/personal-knowledge-workspace@9e8dc06dfc21ef798a101ac3d0e221942798ad55:apps/desktop/e2e/accessibility.e2e.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PLT-08
     nom: Poste de pilotage signé
     role: Livre les outils de pilotage des agents comme des binaires signés, dont les imports sont comparés à une liste fermée, et les droits et les chaînes à des listes d'interdits.
@@ -133,14 +127,13 @@ briques:
     # `ai-work-supervision` porte le cockpit de la fabrique. Au 2026-11-11,
     # aucun chemin de son arbre ne nomme une signature et l'API de la forge ne
     # lui rend aucune release : il n'est pas porteur de la livraison signée.
-    depots: [libre-ai/square-control]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/square-control@493c8dd0bfb18e230f38f8a54f71cb89256a32fc:scripts/check-binary.sh
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: PLT-09
     nom: Design system EUPL
     role: Fournit au front de P02 des jetons et des composants d'interface écrits sous EUPL, comme ADR-0054 §3 le décide pour ce produit.

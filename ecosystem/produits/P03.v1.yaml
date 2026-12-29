@@ -28,7 +28,7 @@ depend_de:
   - P01
   - P02
 realisation: "intégration"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Connecté à Zotero"
   - "Références et citations"

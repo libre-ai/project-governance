@@ -39,11 +39,23 @@ class WorkflowPathTests(unittest.TestCase):
 
 
 class PreparePathTests(unittest.TestCase):
-    def test_cargo_sources_and_install_cwds_of_the_committed_manifest(self):
+    def test_the_committed_manifest_reads_no_path_inside_a_composed_repository(self):
+        # The two remaining targets declare no Cargo sibling source and no
+        # `--cwd` install step: the plan reads nothing below a checkout root.
         current = json.loads((HERE / "manifest.json").read_text())
-        found = module.prepare_paths(current, module.load_prepare())
-        self.assertIn(("schemas-and-contracts", "crates/sdk-rs"), found)
-        self.assertIn(("application-development-toolkit", "packages/ui"), found)
+        self.assertEqual(module.prepare_paths(current, module.load_prepare()), set())
+
+    def test_a_cargo_source_and_an_install_cwd_are_both_read(self):
+        class Prepare:
+            ORDER = ("consumer",)
+
+            @staticmethod
+            def prepare(manifest, target):
+                return {
+                    "cargoSources": [{"path": "provider/crates/shared"}],
+                    "install": [{"cwd": "provider", "argv": ["bun", "run", "--cwd", "packages/ui", "build"]}],
+                }
+        self.assertEqual(module.prepare_paths({}, Prepare), {("provider", "crates/shared"), ("provider", "packages/ui")})
 
 
 class CheckTests(unittest.TestCase):

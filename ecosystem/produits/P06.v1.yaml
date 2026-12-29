@@ -28,7 +28,7 @@ ne_fait_pas:
   - "Ne laisse rien fuir d'une organisation à l'autre dans les résultats, suggestions, compteurs et réponses générées."
 depend_de: []
 realisation: "intégration"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Notes, courriels, fichiers"
   - "Droits d'origine respectés"
