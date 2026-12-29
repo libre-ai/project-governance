@@ -8,7 +8,7 @@
 - **Date de rédaction :** 2026-12-29
 - **Portée :** l'appartenance d'un dépôt à l'organisation, le classement des dépôts, le mécanisme de dépendance entre dépôts, le sort des dépôts sans consommateur et des dépôts archivés, le critère de maintien d'un contrôle de flotte.
 - **Étend :** ADR-0020 §2.1 (dépendances entre dépôts épinglées) et ADR-0038 (privé d'abord).
-- **Amende, à instruire avant fusion :** ADR-0020 D2 (le hub archivé devient supprimable sous condition, D6 ci-dessous) ; LEXICON §1 et §12.1 (le dépôt `signalement` devient `issue-reporting`, D7) ; le classement porté par `ecosystem/portfolio.v1.json` (`group`) et par les fiches `project.v1.yaml` (`kind`, `layer`), remplacé par D3.
+- **Amende, à instruire avant fusion :** ADR-0020 D2 (le hub archivé devient supprimable sous condition, D6 ci-dessous) ; le classement porté par `ecosystem/portfolio.v1.json` (`group`) et par les fiches `project.v1.yaml` (`kind`, `layer`), remplacé par D3.
 - **Invariants :** aucun invariant n'est modifié par ce brouillon. Les invariants touchés (I-04 pour le renommage, I-05 et I-16 pour la publication de paquets) sont à instruire par la revue à rôles séparés que toute modification de doctrine exige.
 - **N'autorise pas :** suppression de dépôt, changement de visibilité, publication de paquet, modification d'un contrôle protégé. Chacun de ces actes garde sa propre autorisation.
 
@@ -56,7 +56,7 @@ Un dépôt archivé est soit une erreur, soit un dépôt à retirer. Le retrait 
 
 ### D7 — Le dépôt `signalement` devient `issue-reporting`
 
-Le dépôt a été renommé sur GitHub le 2026-12-29 ; l'ancienne adresse redirige. Le nom de produit « Libre AI Signalement » (LEXICON §12.1) n'est pas tranché par ce brouillon.
+Le dépôt a été renommé sur GitHub le 2026-12-29 ; l'ancienne adresse redirige. LEXICON §16 fixe ce nom et l'inventaire le porte depuis la pull request #341. Le nom de produit « Libre AI Signalement » (LEXICON §12.1) n'est pas tranché par cet ADR.
 
 ### D8 — Un contrôle de flotte cite une erreur qu'il a attrapée
 
@@ -67,7 +67,7 @@ Un contrôle de flotte qui ne peut citer aucune erreur réelle qu'il a empêché
 1. Dix paquets sont à publier, ou à consommer par référence git épinglée : `@libre-ai/governance`, `@libre-ai/contracts-authority`, `@libre-ai/contracts`, `@libre-ai/envelope`, `@libre-ai/web-platform`, `@libre-ai/testing`, `@libre-ai/ui`, `@libre-ai/data`, `@libre-ai/rgpd-kit`, `@libre-ai/auth-web`. Deux dépôts consomment déjà `@libre-ai/governance` par référence git épinglée.
 2. `docs/LOCAL-COMPOSITION.md`, `.github/composition/` et `validate-composition.yml` perdent leur objet quand le dernier lien `file:../` a disparu. Ils restent en vigueur jusque-là.
 3. `ecosystem/portfolio.v1.json`, le schéma des fiches et le site sont à aligner sur D3 dans une même génération.
-4. Le LEXICON et les 65 mentions de `libre-ai/signalement` de ce dépôt sont à aligner sur D7 ; les attestations scellées qui nomment l'ancien dépôt ne se réécrivent pas.
+4. Les mentions datées de `libre-ai/signalement` dans ce dépôt (registre des générations, ADR, revues) et les attestations scellées qui nomment l'ancien dépôt ne se réécrivent pas.
 5. L'import de `application-development-toolkit` vers `ai-work-supervision` contredit le sens de D3 et se corrige à la source.
 
 ## Limites
