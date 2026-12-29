@@ -1,7 +1,7 @@
 name: Toolchain freshness
 
 # Weekly report, read-only: a toolchain pin of this repository (Bun, the Rust
-# toolchain, cargo-deny, cargo-audit, cargo-semver-checks, cargo-llvm-cov,
+# toolchain, cargo-deny, cargo-audit, cargo-semver-checks,
 # cargo-mutants, reuse, shellcheck, osv-scanner) that is behind the latest
 # release its tool publishes. A pin only moves when someone moves it, and no
 # other gate turns red while it ages: the gates compare the copies of a pin

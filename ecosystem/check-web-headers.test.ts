@@ -437,7 +437,10 @@ describe("the allowlist", () => {
     const list = parseAllowlist(
       await Bun.file(new URL(`../${ALLOWLIST_PATH}`, import.meta.url)).text(),
     );
-    expect(list.allowances.length).toBeGreaterThan(0);
+    // The repositories that held a reviewed relaxation were retired on
+    // 2026-12-29: no allowance is left, the declared servers remain.
+    expect(list.allowances).toEqual([]);
+    expect(list.servers.length).toBeGreaterThan(0);
     for (const entry of [...list.allowances, ...list.servers]) {
       expect(entry.because.length).toBeGreaterThan(40);
     }

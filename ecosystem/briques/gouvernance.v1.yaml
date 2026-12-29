@@ -58,14 +58,13 @@ briques:
     # distinct.
     invariants: []
     decisions: [ADR-0042, ADR-0063]
-    depots: [libre-ai/ai-model-policy]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: discover
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/ai-model-policy@1069ff6153cc13dd07c588e7f4ca7073520d2ffc:crates/policy-core/src/evaluator.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: GOV-05
     nom: Registre des dépendances et tiers
     role: "Recense les dépendances et les tiers dont la flotte dépend, leur origine de distribution, les avis publiés qui les touchent et les projets évalués puis écartés."
@@ -177,30 +176,26 @@ briques:
     invariants: []
     # ADR-0025 admet la skill `rgpd-dpia`, qui renvoie au gabarit cité en preuve.
     decisions: [ADR-0025]
-    depots: [libre-ai/organization-data-lifecycle]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: discover
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/organization-data-lifecycle@6414e96aba39d24178ba33c4ec005e7754259c77:packages/rgpd-kit/src/aida-template.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: GOV-13
     nom: Rétention et effacement exécutables
     role: "Applique à chaque catégorie de données une durée de rétention exécutée par balayage et rend un reçu pour chaque suppression."
     depend_de: [GOV-07]
     invariants: [I-10]
     decisions: [ADR-0002, D17]
-    depots: [libre-ai/organization-data-lifecycle, libre-ai/schemas-and-contracts]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: discover
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/organization-data-lifecycle@6414e96aba39d24178ba33c4ec005e7754259c77:packages/data/src/retention-sweep.ts
-      - date: "2026-10-24"
-        cible: libre-ai/organization-data-lifecycle@6414e96aba39d24178ba33c4ec005e7754259c77:packages/data/src/deletion-receipt.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: GOV-14
     nom: Passation et transmission
     role: "Transforme ce qu'une session a lu, mesuré ou décidé en un écrit que la session suivante cite comme une donnée."

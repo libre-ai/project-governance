@@ -49,7 +49,7 @@ briques:
     # I-33 protège le compteur d'appels contre l'observation : voisin, non cité.
     invariants: []
     decisions: [ADR-0034, ADR-0036, ADR-0046, D40, D42]
-    depots: [libre-ai/schemas-and-contracts, libre-ai/execution-continuity-evaluator]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -58,8 +58,6 @@ briques:
     preuve:
       - date: "2026-10-26"
         cible: libre-ai/schemas-and-contracts@ce464c211e72b902041a43bcfa009e3d33ea892d:contracts/schemas/execution-plan-body.v2.schema.json
-      - date: "2026-10-26"
-        cible: libre-ai/execution-continuity-evaluator@02ff85617166d48b92d68fe8ed707896a03f4a81:src/budget.rs
   - id: PAS-04
     nom: Routeur de modèles
     role: Choisit pour chaque appel de modèle une cible parmi les seuls modèles admis, selon la classe de la donnée et sa zone, et bascule vers une cible admise de la même zone quand la première manque.

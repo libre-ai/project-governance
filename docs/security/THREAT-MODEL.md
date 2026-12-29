@@ -41,25 +41,25 @@ moves when its file changes.
 
 The model was written with the short product names of July 2026. The
 organization was rebuilt on 2026-09-16 and its index on 2026-10-07
-(`ecosystem/repositories.v1.yaml:26-33`).
+(`libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:26-33`).
 
 | Name in the 2026-07-22 model | Today | Source | Attribution |
 | --- | --- | --- | --- |
 | Boussole | repository removed on 2026-09-16; no entry of the index succeeds it. A destination named `public-vote-comparison` was deleted on 2026-10-07 (`tools/quality/check-retired-repository-names.ts:55`); whether it was this product's destination is not established | `ecosystem/LEGACY-MANIFEST.yaml:59`, `:106-111` | stated (removal) |
-| Notebook | `libre-ai/personal-knowledge-workspace` | `docs/decisions/LEXICON.md:244-248`, `ecosystem/repositories.v1.yaml:84-91` | stated |
+| Notebook | `libre-ai/personal-knowledge-workspace` | `docs/decisions/LEXICON.md:244-248`, `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:84-91` | stated |
 | Practices | no repository: `libre-ai/ai-practice-workbench`, archived on 2026-10-09, was deleted on 2026-12-29; its scope joined `personal-knowledge-workspace` | `docs/adr/0017-practices-cross-learner-comparison-contradiction.md:100`; `docs/decisions/LEXICON.md`, section 16.3 | stated |
-| Sessions | `libre-ai/learning-session-facilitation` | description match: `docs/decisions/LEXICON.md:111` and `ecosystem/repositories.v1.yaml:83`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:195-201`) | **to be confirmed by the owner** |
-| Missions | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:66` ("human surface of agent missions, specifications and web authentication"); the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:66-75`) | **to be confirmed by the owner** |
-| Specifications (Specs) | scope in `libre-ai/ai-work-supervision` | `ecosystem/repositories.v1.yaml:66`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:202-208`) | **to be confirmed by the owner** |
+| Sessions | `libre-ai/learning-session-facilitation` | description match: `docs/decisions/LEXICON.md:111` and `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:83`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:195-201`) | **to be confirmed by the owner** |
+| Missions | scope in `libre-ai/ai-work-supervision` | `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:66` ("human surface of agent missions, specifications and web authentication"); the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:66-75`) | **to be confirmed by the owner** |
+| Specifications (Specs) | scope in `libre-ai/ai-work-supervision` | `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:66`; the short-name repository was removed (`ecosystem/LEGACY-MANIFEST.yaml:202-208`) | **to be confirmed by the owner** |
 | Radar | no repository: `libre-ai/information-feed-filter`, archived on 2026-10-09, was deleted on 2026-12-29; its scope joined `personal-knowledge-workspace` | description match: `docs/decisions/LEXICON.md:108`; `docs/decisions/LEXICON.md`, section 16.3; `docs/security/ADVISORY-WAIVER-POLICY.md:149-150` says the successor of the short-name repository is archived, without naming it | **to be confirmed by the owner** |
 | Polaris | the name of a method, not of a repository: [`docs/method/POLARIS.md`](../method/POLARIS.md) | `docs/decisions/LEXICON.md:106` | stated |
-| Polaris orchestrator, workers | `libre-ai/execution-continuity-evaluator` ("agent orchestration and its proof surface") and `libre-ai/execution-sandbox` ("attested execution confinement for agent workers") | description match: `ecosystem/repositories.v1.yaml:152`, `:170` | **to be confirmed by the owner** |
+| Polaris orchestrator, workers | `libre-ai/execution-continuity-evaluator` ("agent orchestration and its proof surface") and `libre-ai/execution-sandbox` ("attested execution confinement for agent workers") | description match: `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:152`, `:170` | **to be confirmed by the owner** |
 | `auth-web` | `packages/auth-web` of `libre-ai/ai-work-supervision`; the brick map says that path realizes the OIDC transaction only, not the application session | `ecosystem/briques/identite.v1.yaml:17`, `:22-28` | stated |
-| Biscuit issuance, attenuation, revocation ("broker") | `libre-ai/capability-authorization` for the token and revocation code. A running broker service is not established | `ecosystem/briques/identite.v1.yaml:37`, `:90`, `ecosystem/repositories.v1.yaml:168` | stated (code), not established (service) |
-| `envelope` brick | `packages/envelope` of `libre-ai/schemas-and-contracts` | `ecosystem/briques/execution.v1.yaml:114`, `:125`; `ecosystem/repositories.v1.yaml:55` ("integrity envelope"). Issue #331 recorded this attribution as inferred | **to be confirmed by the owner** |
-| `classification` brick | `packages/classification` of this repository | `docs/adr/0041-authority-consolidation-and-capability-absorption.md:70`, `ecosystem/repositories.v1.yaml:241-243` | stated |
+| Biscuit issuance, attenuation, revocation ("broker") | `libre-ai/capability-authorization` for the token and revocation code. A running broker service is not established | `ecosystem/briques/identite.v1.yaml:37`, `:90`, `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:168` | stated (code), not established (service) |
+| `envelope` brick | `packages/envelope` of `libre-ai/schemas-and-contracts` | `ecosystem/briques/execution.v1.yaml:114`, `:125`; `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:55` ("integrity envelope"). Issue #331 recorded this attribution as inferred | **to be confirmed by the owner** |
+| `classification` brick | `packages/classification` of this repository | `docs/adr/0041-authority-consolidation-and-capability-absorption.md:70`, `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:241-243` | stated |
 | `web-platform` | `packages/web-platform` of `libre-ai/application-development-toolkit` | `ecosystem/web-headers-allowlist.v1.yaml:20-22` | stated |
-| Collab relay, collab core | `libre-ai/collaborative-data-sync` ("collaboration core and relay") | `ecosystem/repositories.v1.yaml:129-136`, `docs/adr/0048-mls-sender-authentication-design-correction.md:10`, `ecosystem/briques/preuve.v1.yaml:190` | stated |
+| Collab relay, collab core | `libre-ai/collaborative-data-sync` ("collaboration core and relay") | `libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:129-136`, `docs/adr/0048-mls-sender-authentication-design-correction.md:10`, `ecosystem/briques/preuve.v1.yaml:190` | stated |
 | Review orchestrator (`tools/review`) | its recorded migration target is a short-name repository absent from the current index (`ecosystem/migration-index.v1.yaml:370-373`). The brick map names this repository and `libre-ai/execution-continuity-evaluator` for code review, with no proof target (`ecosystem/briques/fabrique.v1.yaml:223-233`) | as cited | **to be confirmed by the owner** |
 
 Existence on the forge, read on 2026-11-24 with
@@ -157,16 +157,18 @@ this repository, which the earlier model did not place.
 - **Data:** the invariants register, the decision records, the ecosystem index, the gates and the workflows that read the other repositories of the index.
 - **Threat surface:** this model writes no threat row of its own for this surface. Three existing rows bear on it: an agent that mutates a guardrail (table "Agent fleet", third row), a compromise of the CI or of a developer account that bypasses review (U9), and the pending limitation of action permissions (U12).
 - **Key controls:** independent review and owner merge on the human-touch surface, backstopped by `tools/quality/check-review-evidence.ts`; actions pinned by commit; frozen lockfile.
-- **Limit:** the review-evidence gate checks that a pull request touching the surface names a review artefact or a dated owner-arbitration marker. It does not read the review, and cannot tell that it took place. A fleet gate reads only what its token can read: the private repository of the index is counted "unverifiable" in CI (`ecosystem/repositories.v1.yaml:18-25`).
+- **Limit:** the review-evidence gate checks that a pull request touching the surface names a review artefact or a dated owner-arbitration marker. It does not read the review, and cannot tell that it took place. A fleet gate reads only what its token can read: the private repository of the index is counted "unverifiable" in CI (`libre-ai/project-governance@bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d:ecosystem/repositories.v1.yaml:18-25`).
 
 ## Repositories of the index, and where each stands
+
+**State of 2026-12-29.** Sixteen repositories of this table were retired that day and left the index; seven entries remain in it. The table and the citations of this document are kept as written and read the index at commit `bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d`, the last one that carried those entries: a line number cited here is a line of that commit, not of the current file. The threat rows of a retired repository describe code that no longer runs anywhere; they are not re-examined.
 
 Every entry of `ecosystem/repositories.v1.yaml` is placed on a surface, or is
 written outside the model with the reason. "Outside the model" means that this
 document carries no threat row for the repository: it is a gap of the model,
 not a statement that the repository has no threat.
 
-| Repository (`libre-ai/…`) | Index line | Surface, or outside the model |
+| Repository (`libre-ai/…`) | Index line at `bb4e38dd32ab` | Surface, or outside the model |
 | --- | --- | --- |
 | `project-governance` | `:36` | 7; and 5 for `packages/classification` |
 | `schemas-and-contracts` | `:47` | 5 |

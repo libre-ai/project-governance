@@ -18,42 +18,10 @@ schema_version: libre-ai.web-headers-allowlist.v1
 # First measurement, 2026-10-10: 24 inventory entries (20 read, 4 exempt),
 # 926 tracked files examined, 9 web surfaces, zero raw HTML sink in any of them.
 policy_source:
-  repository: libre-ai/application-development-toolkit
+  repository: libre-ai/project-governance
   path: packages/web-platform/src/response.ts
-allowances:
-  - repository: libre-ai/project-website
-    path: tools/clever/personal.ts
-    rule: csp-header-literal
-    token: Content-Security-Policy
-    count: 1
-    because: >-
-      post-deploy smoke check (matchesSmokeContract): it reads the served HTML
-      and refuses a page that carries no Content-Security-Policy; it sets no
-      header. The served policy is the Caddyfile one, which this gate checks.
-  - repository: libre-ai/project-website
-    path: src/headers.ts
-    rule: csp-header-literal
-    token: Content-Security-Policy
-    count: 1
-    because: >-
-      bounded by the Caddyfile of the static target, which this gate holds to
-      the strict base (strictBaseViolations) and which src/caddy-headers.test.ts
-      requires identical, header by header, to this table: a weaker policy here
-      fails the site's own test before it can be served. The table is the
-      site's single header source (its ADR 0006 §2), sent by its Bun server
-      through withSecurity on every response.
+allowances: []
 servers_outside_surfaces:
-  - repository: libre-ai/collaborative-data-sync
-    path: packages/relay/src/relay-server.ts
-    because: >-
-      ciphertext-only WebSocket relay forwarding sealed CRDT frames; it serves
-      no HTML document.
-  - repository: libre-ai/personal-knowledge-workspace
-    path: tools/qualification/notebook-core-v2/serve.ts
-    because: >-
-      qualification harness started by the notebook-core-v2 Playwright
-      configurations to serve the built core and its golden vectors; never
-      deployed.
   - repository: libre-ai/project-governance
     path: tools/quality/check-no-transmission.ts
     because: >-
@@ -95,9 +63,3 @@ servers_outside_surfaces:
       synthetic capture-app fixture on 127.0.0.1:43187 for the extension
       probes; its own relaxed CSP (style-src 'unsafe-inline') applies to that
       local fixture only, never to a served application.
-  - repository: libre-ai/pi-harness-challenger
-    path: experiments/gondolin/spike.mjs
-    because: >-
-      raw TCP canary listener (node:net createServer) that counts connections
-      from a sandboxed VM to prove egress is blocked; it speaks no HTTP and
-      serves no HTML document. Transitional experiment, never deployed.

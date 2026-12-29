@@ -110,7 +110,6 @@ read for it and the source of its latest release.
 | cargo-deny | `toolchains/cargo-deny.json` (`version` and every release URL), `install-toolchains.sh`, `reusable-dependency-policy.yml` (version and archive URL), `docs/LOCAL-COMPOSITION.md` | crates.io sparse index |
 | cargo-audit | `reusable-dependency-policy.yml` (version and archive URL) | crates.io sparse index |
 | cargo-semver-checks | `reusable-api-compat.yml` (version and archive URL) | crates.io sparse index |
-| cargo-llvm-cov | `validate-composition.yml`, `docs/LOCAL-COMPOSITION.md` | crates.io sparse index |
 | cargo-mutants | `toolchains/cargo-mutants.json` (`version` and every release URL), `reusable-mutation-rust.yml` | crates.io sparse index |
 | reuse | `tools/licensing/requirements.txt`, `validate-composition.yml`, `docs/LOCAL-COMPOSITION.md` | PyPI JSON document |
 | shellcheck | `reusable-shell-lint.yml` | GitHub REST API, latest release |

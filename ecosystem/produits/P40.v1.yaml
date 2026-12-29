@@ -23,7 +23,7 @@ ne_fait_pas:
   - "Pas de permission étendue de surveillance des saisies quand l'Accessibilité suffit."
 depend_de: []
 realisation: "projet autonome"
-depot: libre-ai/square-control
+depot: null
 etiquettes:
   - "Raccourcis clavier"
   - "Plusieurs écrans"

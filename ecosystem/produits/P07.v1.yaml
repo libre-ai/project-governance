@@ -23,7 +23,7 @@ ne_fait_pas:
 depend_de:
   - P39
 realisation: "intégration"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Répétition espacée"
   - "Cartes depuis vos sources"

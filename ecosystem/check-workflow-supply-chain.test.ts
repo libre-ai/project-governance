@@ -252,10 +252,11 @@ describe("the table of forms", () => {
 });
 
 describe("tool-unversioned", () => {
-  test("the cargo install of validate-composition.yml carries its version", async () => {
+  test("a cargo install carries its version", async () => {
+    // validate-composition.yml no longer installs a crate: the line is the
+    // one it carried, judged on its own.
     const text = await read("../.github/workflows/validate-composition.yml");
     const line = "cargo install cargo-llvm-cov --version 0.9.2 --locked";
-    expect(text).toContain(`run: ${line}\n`);
     expect(reviewDefinition(text, forms).violations).toEqual([]);
     expect(codesOf(line)).toEqual([]);
     expect(codesOf("cargo install cargo-llvm-cov --locked")).toEqual(["tool-unversioned"]);

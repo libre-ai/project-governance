@@ -29,7 +29,7 @@ ne_fait_pas:
   - "Aucune synthèse ne doit citer un passage inventé ou accessible seulement à une autre organisation."
 depend_de: []
 realisation: "bibliothèque"
-depot: libre-ai/personal-knowledge-workspace
+depot: null
 etiquettes:
   - "Preuve de lecture"
   - "Dossier suivi"

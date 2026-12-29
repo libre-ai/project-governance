@@ -16,7 +16,9 @@ spec = importlib.util.spec_from_file_location("downloader", HERE / "download-adv
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
-TARGET = "execution-continuity-evaluator"
+# No remaining target of the composition reads the offline database: the
+# consumer is synthetic, and the plan the runner would emit for it is patched in.
+TARGET = "consumer-with-database"
 REVISION = "a" * 40
 LOCK = "tools/review/bun.lock"
 DATABASE = "osv-scalibr/npm/all.zip"
@@ -52,6 +54,15 @@ class DownloaderTests(unittest.TestCase):
         self.bin = self.base / "bin"
         self.bin.mkdir()
         self.database = self.target_root / ".cache" / "osv-advisory-db" / DATABASE
+        real = module.runner.load_plan
+
+        def load_plan(target, revision):
+            if target == TARGET:
+                return {"advisoryDatabase": {"lock": LOCK, "cacheDirectory": ".cache/osv-advisory-db"}}
+            return real(target, revision)
+        patcher = patch.object(module.runner, "load_plan", side_effect=load_plan)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def scanner(self, **kwargs):
         path = self.bin / "osv-scanner"

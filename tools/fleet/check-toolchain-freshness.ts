@@ -123,7 +123,6 @@ export const TOOLCHAIN_PINS: readonly ToolchainPin[] = [
       { file: COMPOSITION_WORKFLOW, pattern: /^\s+toolchain: (\S+)$/gm },
       { file: LOCAL_COMPOSITION, pattern: /rustup toolchain install (\S+) /g },
       { file: LOCAL_COMPOSITION, pattern: /rustup which --toolchain (\S+) /g },
-      { file: ".github/composition/check-products.py", pattern: /Rust (\d\S*) and wasm32/g },
     ],
     source: { kind: "rust-stable" },
   },
@@ -163,14 +162,6 @@ export const TOOLCHAIN_PINS: readonly ToolchainPin[] = [
       },
     ],
     source: { kind: "crates", name: "cargo-semver-checks" },
-  },
-  {
-    tool: "cargo-llvm-cov",
-    sites: [
-      { file: COMPOSITION_WORKFLOW, pattern: /cargo install cargo-llvm-cov --version (\S+)/g },
-      { file: LOCAL_COMPOSITION, pattern: /cargo install cargo-llvm-cov --version (\S+)/g },
-    ],
-    source: { kind: "crates", name: "cargo-llvm-cov" },
   },
   {
     tool: "cargo-mutants",

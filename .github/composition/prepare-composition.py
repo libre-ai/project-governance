@@ -6,78 +6,19 @@ from pathlib import Path
 import re
 import sys
 
-ORDER = (
-    "project-governance", "schemas-and-contracts", "application-development-toolkit",
-    "ai-work-supervision", "organization-data-lifecycle", "ai-model-policy",
-    "learning-session-facilitation", "personal-knowledge-workspace",
-    "collaborative-data-sync", "execution-continuity-evaluator", "execution-sandbox",
-    "capability-authorization", "database-policy-inspector", "artifact-verification",
-    "project-website",
-)
-BASE = ("project-governance", "schemas-and-contracts")
-UI = (*BASE, "application-development-toolkit")
+ORDER = ("project-governance", "schemas-and-contracts")
 DEPENDENCIES = {
     "project-governance": (),
     "schemas-and-contracts": ("project-governance",),
-    "ai-work-supervision": (*UI, "organization-data-lifecycle"),
-    "application-development-toolkit": (*BASE, "ai-work-supervision"),
-    "organization-data-lifecycle": UI,
-    "ai-model-policy": UI,
-    "learning-session-facilitation": (*UI, "organization-data-lifecycle"),
-    "personal-knowledge-workspace": UI,
-    "collaborative-data-sync": ("project-governance",),
-    "execution-continuity-evaluator": BASE,
-    "execution-sandbox": BASE,
-    "capability-authorization": BASE,
-    "database-policy-inspector": (),
-    "artifact-verification": BASE,
-    "project-website": UI,
 }
 
 
-# Bun resolves these local override destinations during installation even when
-# they are not runtime imports. Preserve that source-resolution closure.
-OVERRIDE_SOURCES = (
-    "project-governance", "schemas-and-contracts", "ai-work-supervision",
-    "application-development-toolkit", "organization-data-lifecycle", "ai-model-policy",
-)
-for _target in (
-    "ai-work-supervision", "ai-model-policy",
-    "learning-session-facilitation", "personal-knowledge-workspace",
-    "project-website",
-):
-    DEPENDENCIES[_target] = tuple(name for name in OVERRIDE_SOURCES if name != _target)
-
-
-# Cargo crates a target consumes from a composed sibling. The target declares
-# them as `git = <url>, rev = <composed ref>` so that Dependabot can resolve its
-# manifest on its own; the composition then substitutes the verified sibling
-# checkout for that git source (cargo source replacement), so CI still compiles
-# the exact tree it checked out. This table is static on purpose: deriving it
-# from the target's own Cargo.toml would let the target's manifest choose which
-# source the runner substitutes and measures. That bounds the substitution the
-# runner writes and the `cargo metadata` measure it takes, not the cargo calls
-# the target's own check steps make afterwards: `bun run check` is target code
-# and can pass `cargo --config`, `CARGO_*` overrides or another manifest. That
-# residual limit is stated in run-composition.py's configure_cargo_sources.
-CARGO_SIBLING_SOURCES = {
-    target: ({"package": "libre-ai-contract-types", "repository": "schemas-and-contracts", "path": "crates/sdk-rs"},)
-    for target in ("artifact-verification", "execution-continuity-evaluator", "execution-sandbox")
-}
-
-
-# Targets whose checks read an offline OSV advisory database (a ~3 minute,
-# ~200 MB network fetch). `lock` is the lockfile whose ecosystems select the
-# database, `cacheDirectory` where the target's gate reads it; both relative to
-# the target checkout. Static for the reason CARGO_SIBLING_SOURCES is: the
-# target's own files do not get to ask the runner for a download. Any other
-# target pays nothing.
-OFFLINE_ADVISORY_DATABASES = {
-    "execution-continuity-evaluator": {
-        "lock": "tools/review/bun.lock",
-        "cacheDirectory": ".cache/osv-advisory-db",
-    },
-}
+# No remaining target consumes a Cargo crate from a composed sibling, and none
+# reads an offline advisory database. The two tables stay, empty, because the
+# runner reads them: a target's own files never get to ask the runner for a
+# source substitution or a download.
+CARGO_SIBLING_SOURCES = {}
+OFFLINE_ADVISORY_DATABASES = {}
 
 
 def cargo_sources(manifest, target, selected):
@@ -98,12 +39,6 @@ def cargo_sources(manifest, target, selected):
 
 
 def checks(target):
-    if target == "database-policy-inspector":
-        return [
-            ["cargo", "fmt", "--all", "--check"],
-            ["cargo", "clippy", "--locked", "--all-targets", "--all-features", "--", "-D", "warnings"],
-            ["cargo", "test", "--locked", "--all-features"],
-        ]
     return [["bun", "run", "check"]]
 
 
@@ -160,13 +95,7 @@ def prepare(manifest, target, target_revision=None):
         checkouts.append({"repository": row["repository"], "ref": ref, "path": name})
     install = []
     for name in names:
-        if name == "database-policy-inspector":
-            continue
         install.append({"cwd": name, "argv": ["bun", "install", "--frozen-lockfile", "--ignore-scripts"]})
-        if name == "application-development-toolkit":
-            # File dependencies snapshot the package at install time. Browser
-            # exports must exist before consumers copy the UI package.
-            install.append({"cwd": name, "argv": ["bun", "run", "--cwd", "packages/ui", "build"]})
     setup = []
     return {
         "target": target,

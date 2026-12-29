@@ -30,7 +30,7 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual((root / 'keep').read_text(), 'keep')
 
     def test_plan_is_bound_to_fixed_manifest_and_exact_revision(self):
-        plan = self.m.load_plan('database-policy-inspector', 'a' * 40)
+        plan = self.m.load_plan('schemas-and-contracts', 'a' * 40)
         self.assertEqual(plan['checkouts'][-1]['ref'], 'a' * 40)
         self.assertTrue(all((x['repository'].startswith('libre-ai/') for x in plan['checkouts'])))
 
@@ -50,7 +50,7 @@ class RunnerTests(unittest.TestCase):
     def test_two_phases_validate_heads_before_install_and_stop_on_failure(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d).resolve() / 'composition'
-            plan = self.m.load_plan('database-policy-inspector', 'a' * 40)
+            plan = self.m.load_plan('schemas-and-contracts', 'a' * 40)
             calls = []
             heads = {row['path']: row['ref'] for row in plan['checkouts']}
 
@@ -65,11 +65,11 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue((root / '.composition-state.json').is_file())
             self.assertTrue(any(('fetch' in argv and argv[-1] == 'a' * 40 for argv in calls)))
             calls.clear()
-            heads['database-policy-inspector'] = 'b' * 40
+            heads['schemas-and-contracts'] = 'b' * 40
             with patch.object(self.m, 'command', side_effect=child), self.assertRaises(ValueError):
                 self.m.execute(plan, root, 'check')
             self.assertFalse(any((argv[0] in ['bun', 'cargo'] for argv in calls)))
-            heads['database-policy-inspector'] = 'a' * 40
+            heads['schemas-and-contracts'] = 'a' * 40
             calls.clear()
 
             def fail(argv, cwd, timeout, capture=False, stdin=None):
@@ -83,15 +83,15 @@ class RunnerTests(unittest.TestCase):
     def test_cli_plan_has_no_filesystem_effect(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d).resolve() / 'new'
-            result = subprocess.run([sys.executable, str(P), '--target', 'database-policy-inspector', '--revision', 'a' * 40, '--root', str(root), '--plan'], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(P), '--target', 'schemas-and-contracts', '--revision', 'a' * 40, '--root', str(root), '--plan'], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0)
-            self.assertEqual(json.loads(result.stdout)['target'], 'database-policy-inspector')
+            self.assertEqual(json.loads(result.stdout)['target'], 'schemas-and-contracts')
             self.assertFalse(root.exists())
 
     def test_tracked_mutation_during_check_refuses_success(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d).resolve() / 'composition'
-            plan = self.m.load_plan('database-policy-inspector', 'a' * 40)
+            plan = self.m.load_plan('schemas-and-contracts', 'a' * 40)
             mutated = False
             heads = {row['path']: row['ref'] for row in plan['checkouts']}
 
@@ -101,7 +101,7 @@ class RunnerTests(unittest.TestCase):
                     return subprocess.CompletedProcess(argv, 0, heads[cwd.name])
                 if argv[0] == 'git' and 'status' in argv:
                     return subprocess.CompletedProcess(argv, 0, ' M source.rs\n' if mutated else '')
-                if argv[0] == 'cargo':
+                if argv[:3] == ['bun', 'run', 'check']:
                     mutated = True
                 return subprocess.CompletedProcess(argv, 0, '')
             with patch.object(self.m, 'command', side_effect=child):
@@ -266,7 +266,9 @@ class CargoSourceTests(unittest.TestCase):
         self.assertFalse(composition.install_ran())
 
     def test_plan_fingerprint_covers_cargo_sources(self):
-        plan = self.m.load_plan('execution-sandbox', 'a' * 40)
+        plan = self.m.load_plan('schemas-and-contracts', 'a' * 40)
+        # No remaining target declares a Cargo sibling source: the row is synthetic.
+        plan['cargoSources'] = [{'package': 'sibling-crate', 'repository': 'libre-ai/project-governance', 'url': 'https://github.com/libre-ai/project-governance', 'rev': 'c' * 40, 'path': 'project-governance/crates/sibling'}]
         moved = json.loads(json.dumps(plan))
         moved['cargoSources'][0]['rev'] = 'b' * 40
         self.assertNotEqual(self.m.fingerprint(plan), self.m.fingerprint(moved))

@@ -13,7 +13,7 @@ briques:
     # appels d'outil et l'installation live : voisins, non cités.
     invariants: []
     decisions: [ADR-0018, ADR-0030, ADR-0042, D36, D52]
-    depots: [libre-ai/execution-sandbox]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -22,29 +22,23 @@ briques:
     # est refusée. Elles ne montrent pas qu'une tâche a tourné confinée : au
     # commit cité, l'exécution attestée refuse de démarrer le processus, et le
     # moteur ne borne ni le réseau ni les appels système du worker.
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/execution-sandbox@f45bb3e1a1152c0e2b2f6e4944584a5c0298c8c0:src/confinement.rs
-      - date: "2026-10-24"
-        cible: libre-ai/execution-sandbox@f45bb3e1a1152c0e2b2f6e4944584a5c0298c8c0:tests/confinement_plan_core.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: EXE-02
     nom: Hôtes maîtrisés
     role: "Fait tourner les services de la flotte sur des hôtes situés dans l'Union européenne, dont le titulaire, le type et la zone sont vérifiés par du code avant tout déploiement."
     depend_de: []
     invariants: [I-07]
     decisions: [ADR-0035, D41]
-    depots: [libre-ai/project-website]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     # I-07 et ADR-0035 : chaque release passe par un environnement choisi par le
     # propriétaire, et les identifiants d'hébergement sont des secrets d'exécution.
     autonomie: discover
-    preuve:
-      - date: "2026-11-09"
-        cible: libre-ai/project-website@ce582756e0f2911be7fa9cf57cb8a2d34912e204:tools/clever/context.ts
-      - date: "2026-11-09"
-        cible: libre-ai/project-website@ce582756e0f2911be7fa9cf57cb8a2d34912e204:tools/clever/context.test.ts
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []
   - id: EXE-03
     nom: Serveur de modèles local
     role: "Sert les modèles admis depuis le poste de l'utilisateur ou un hôte maîtrisé, de sorte qu'une inférence n'envoie par défaut aucun contenu à un tiers."
@@ -113,7 +107,7 @@ briques:
     decisions: [ADR-0009, ADR-0045, D66]
     # `schemas-and-contracts` porte l'enveloppe ; `execution-continuity-evaluator`
     # porte la spécification du service de mémoire, à l'état de brouillon.
-    depots: [libre-ai/schemas-and-contracts, libre-ai/execution-continuity-evaluator]
+    depots: [libre-ai/schemas-and-contracts]
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
@@ -131,13 +125,10 @@ briques:
     depend_de: []
     invariants: []
     decisions: [ADR-0042, D62]
-    depots: [libre-ai/ai-work-supervision]
+    depots: []
     origine:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: modify
-    preuve:
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-worktree/src/lib.rs
-      - date: "2026-10-24"
-        cible: libre-ai/ai-work-supervision@7a0afef5d702c3ad37647bf7949a3ea8385277e7:crates/work-supervision-worktree/tests/lifecycle.rs
+    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    preuve: []

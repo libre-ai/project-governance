@@ -86,10 +86,7 @@ l'élision déjà signée du préfixe « ai- ». Une seule exception nommée :
 <!-- libre-ai:brand:product-family:begin -->
 | Repository | Nom public |
 | --- | --- |
-| libre-ai/ai-work-supervision | Libre AI Work Supervision |
-| libre-ai/ai-model-policy | Libre AI Model Policy |
-| libre-ai/learning-session-facilitation | Libre AI Learning Session Facilitation |
-| libre-ai/personal-knowledge-workspace | Libre AI Knowledge Workspace |
+| libre-ai/issue-reporting | Libre AI Signalement |
 <!-- libre-ai:brand:product-family:end -->
 
 ## Sémantique visuelle
