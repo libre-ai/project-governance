@@ -43,7 +43,7 @@ jobs:
               'application-development-toolkit', 'organization-data-lifecycle',
               'ai-model-policy', 'learning-session-facilitation',
               'personal-knowledge-workspace',
-              'travel-itinerary-planner', 'collaborative-data-sync',
+              'collaborative-data-sync',
               'execution-continuity-evaluator', 'execution-sandbox',
               'capability-authorization', 'database-policy-inspector',
               'artifact-verification', 'project-website',

@@ -17,7 +17,6 @@ TARGETS = (
     "ai-model-policy",
     "learning-session-facilitation",
     "personal-knowledge-workspace",
-    "travel-itinerary-planner",
     "project-website",
 )
 GATES = ("root", "native", "wasm", "e2e")

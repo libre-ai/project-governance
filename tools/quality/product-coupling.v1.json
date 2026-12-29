@@ -23,8 +23,8 @@
     },
     {
       "name": "product-repository",
-      "regex": "(?<![A-Za-z0-9])(?:libre-ai[\\\\/]+signalement|(?:libre-ai[\\\\/]+)?(?:square[-_]control|personal[-_]knowledge[-_]workspace))(?![A-Za-z0-9])",
-      "why": "the repository of a product (field depot of ecosystem/produits) names that product; a repository whose bare name is a common word (signalement) is refused under its qualified name only"
+      "regex": "(?<![A-Za-z0-9])(?:libre-ai[\\\\/]+(?:signalement|issue[-_]reporting)|(?:libre-ai[\\\\/]+)?(?:square[-_]control|personal[-_]knowledge[-_]workspace))(?![A-Za-z0-9])",
+      "why": "the repository of a product (field depot of ecosystem/produits) names that product; a repository whose bare name is a common word or phrase (signalement, issue-reporting, the name of that repository since 2026-12-29) is refused under its qualified name only"
     }
   ]
 }

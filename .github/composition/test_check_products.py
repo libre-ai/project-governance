@@ -29,12 +29,12 @@ class ProductChecks(unittest.TestCase):
         p.mkdir(parents=True, exist_ok=True)
         return p
 
-    def test_plan_is_side_effect_free_and_has_six_roots(self):
+    def test_plan_is_side_effect_free_and_has_five_roots(self):
         result = self.call('--target', 'all', '--gate', 'root', '--plan')
         self.assertEqual(result.returncode, 0, result.stderr)
         plan = json.loads(result.stdout)
-        self.assertEqual(len(plan['steps']), 6)
-        self.assertEqual(len({x['target'] for x in plan['steps']}), 6)
+        self.assertEqual(len(plan['steps']), 5)
+        self.assertEqual(len({x['target'] for x in plan['steps']}), 5)
         self.assertTrue(all(x['argv'][1:] == ['run', 'check'] for x in plan['steps']))
         self.assertFalse(self.log.exists())
         self.assertFalse(plan['executed'])
@@ -94,7 +94,7 @@ class ProductChecks(unittest.TestCase):
         self.assertFalse(any('apps/notebook' in x['cwd'] for x in plan['steps']))
 
     def test_unsupported_gate_refuses_empty_success(self):
-        self.assertNotEqual(self.call('--target','travel-itinerary-planner','--gate','native','--plan').returncode,0)
+        self.assertNotEqual(self.call('--target','learning-session-facilitation','--gate','native','--plan').returncode,0)
 
     def test_action_incremental_default_is_removed_only_for_qualified_builds(self):
         self.directories("ai-model-policy")

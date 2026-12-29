@@ -59,37 +59,37 @@ servers_outside_surfaces:
     because: >-
       a gate, not a server: its documentation names the Bun serve call as one
       of the transmission signals it detects.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: apps/extension-shared/editor.browser-check.ts
     because: >-
       browser-check harness bound to 127.0.0.1 on an ephemeral port, serving
       the extension editor to a test browser; never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: apps/extension-shared/video.browser-check.ts
     because: >-
       browser-check harness bound to 127.0.0.1 on an ephemeral port, serving a
       video fixture to a test browser; never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: packages/draft-storage/run-browser-check.ts
     because: >-
       browser-check harness bound to 127.0.0.1 on an ephemeral port for the
       draft-storage browser test; never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: tools/browser-check/chrome.ts
     because: >-
       browser-check fixture server bound to 127.0.0.1 on an ephemeral port;
       never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: tools/browser-check/firefox-video.ts
     because: >-
       browser-check fixture server bound to 127.0.0.1 on an ephemeral port;
       never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: tools/browser-check/firefox.ts
     because: >-
       browser-check fixture and port-reservation servers bound to 127.0.0.1;
       never deployed.
-  - repository: libre-ai/signalement
+  - repository: libre-ai/issue-reporting
     path: tools/probes/serve.ts
     because: >-
       synthetic capture-app fixture on 127.0.0.1:43187 for the extension

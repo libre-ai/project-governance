@@ -493,13 +493,18 @@ const VECTORS: Record<string, { readonly match: string[]; readonly pass: string[
       "square-control",
       "SQUARE_CONTROL",
       "libre-ai/signalement",
+      "libre-ai/issue-reporting",
+      "libre-ai/issue_reporting",
       "personal-knowledge-workspace",
       "Libre-AI/Personal-Knowledge-Workspace",
     ],
-    // `signalement` alone is a common French noun ("report"): only its
-    // qualified repository name is a coupling.
+    // `signalement` alone is a common French noun ("report"), and
+    // `issue-reporting`, the name of that repository since 2026-12-29, a
+    // common phrase: only the qualified repository name is a coupling.
     pass: [
       "signalement",
+      "issue-reporting",
+      "an issue-reporting flow",
       "un signalement reçu",
       "square",
       "square-controller",

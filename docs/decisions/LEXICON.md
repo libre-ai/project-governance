@@ -44,13 +44,9 @@ compte 19 entrées.
 | `schemas-and-contracts`          | `authority`                   | transverse | Libre AI Schemas And Contracts                                              |
 | `ai-work-supervision`            | `reserved-application-home`   | couche 2   | Libre AI Work Supervision                                                   |
 | `ai-model-policy`                | `reserved-product-home`       | couche 1   | Libre AI Model Policy                                                       |
-| `ai-practice-workbench`          | `reserved-product-home`       | couche 1   | Libre AI Practice Workbench                                                 |
 | `learning-session-facilitation`  | `reserved-product-home`       | couche 1   | Libre AI Learning Session Facilitation                                      |
 | `personal-knowledge-workspace`   | `reserved-product-home`       | couche 1   | Libre AI Knowledge Workspace (exception de marque Y15, §14.1)               |
-| `information-feed-filter`        | `reserved-product-home`       | couche 1   | Libre AI Information Feed Filter                                            |
-| `travel-itinerary-planner`       | `reserved-product-home`       | couche 1   | Libre AI Travel Itinerary Planner                                           |
-| `signalement`                    | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom signé au §12.1 : Libre AI Signalement   |
-| `carriere`                       | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json`                                               |
+| `issue-reporting`                | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom public signé au §12.1 : Libre AI Signalement ; dépôt renommé au §16 |
 | `project-website`                | `active-application`          | transverse | The Libre AI website / Le site Libre AI                                     |
 | `application-development-toolkit` | `satellite`                   | couche 4   | Build a Libre AI application / Construire une application Libre AI          |
 | `collaborative-data-sync`        | `satellite`                   | couche 4   | Libre AI Collaborative Data Sync                                            |
@@ -317,6 +313,36 @@ Mesurée par l'orchestrateur le 2026-10-22, puis rejouée avant rédaction de ce
 - Registre crates.io : `curl -s -A "libre-ai-availability-check" -o /dev/null -w '%{http_code}' https://crates.io/api/v1/crates/<nom>` répond 404 pour `information-watch`, `watch-core`, `watch-domain`, `watch-fetch`, `watch-parse`, `watch-store`, `watch-api`, `watch-worker`, `watch-client`, `watch-host` et `watch-cli`. Sans en-tête User-Agent, crates.io répond 403 : la requête doit donc porter un User-Agent. Ces crates n'existent pas encore ; elles seront privées au workspace (`publish = false`, intention de conception, non vérifiée à ce jour). La vérification écarte seulement une confusion de nom sur le registre public.
 - Registre npm : `curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@libre-ai%2finformation-watch"` répond 404.
 - Collisions dans la carte : `grep -n -i "watch\|veille\|information" docs/decisions/LEXICON.md` rend, sur la base, la seule ligne `information-feed-filter` (dépôt archivé, nom distinct). Sur cette branche, le même grep rend en plus les lignes de la présente section §15 (texte et tableau 15.1, qui contiennent « information watch »). Aucune entrée de la colonne « À éviter » ne vise `watch`.
+
+## 16. Amendement du 2026-12-29 — le dépôt `signalement` devient `issue-reporting` ; quatre lignes sortent de la carte vivante
+
+Owner-arbitration: 2026-12-29 — décision du propriétaire, donnée en chat en réponse à une question structurée à options (ADR-0022/I-24) sur le nom du dépôt : « appeler le repo issue-reporting (pas constat) ». La fusion de cette entrée vaut signature du propriétaire.
+
+Cette section fixe le nouveau nom du dépôt selon la règle du §1 (un dépôt peut être renommé après une entrée de cette carte qui fixe le nouveau nom ; modèle : §14). Le renommage GitHub a été fait le même jour, avant cette entrée : l'entrée régularise l'ordre, elle ne le justifie pas.
+
+### 16.1 Nom canonique
+
+| Produit | Dépôt                      | Nom public           | Couche |
+| ------- | -------------------------- | -------------------- | ------ |
+| P15     | `libre-ai/issue-reporting` | Libre AI Signalement | 1      |
+
+Seul le nom du dépôt change. Le nom public signé au §12.1 reste « Libre AI Signalement » : cette entrée ne le tranche pas. Le nom de paquet `@libre-ai/signalement`, les schémas dont l'identifiant porte l'ancien nom et les attestations scellées qui nomment `libre-ai/signalement` ne sont pas réécrits par cette entrée.
+
+### 16.2 Vérification de disponibilité
+
+Mesurée le 2026-12-29. Une vérification de nom ne vaut pas droit d'usage : elle écarte seulement une collision connue.
+
+- Dépôt : `gh api repos/libre-ai/issue-reporting --jq .full_name` rend `libre-ai/issue-reporting` ; `gh api repos/libre-ai/signalement --jq .full_name` rend la même valeur, par redirection.
+- Registre npm : `curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/@libre-ai%2fissue-reporting"` répond 404.
+- Registre crates.io : `curl -s -A "libre-ai-availability-check" -o /dev/null -w '%{http_code}' https://crates.io/api/v1/crates/issue-reporting` répond 404.
+- Collisions dans la carte : avant cette entrée, aucune ligne de ce document ne contenait `issue-reporting`.
+
+### 16.3 Lignes retirées de la carte vivante (§1.1)
+
+- `ai-practice-workbench` et `information-feed-filter` : archivés depuis le 2026-10-09 (ADR-0042 §7 acte 3, Y16), supprimés le 2026-12-29 après sauvegarde de toutes leurs références en bundle, restauration vérifiée. Ils sortent de `ecosystem/repositories.v1.yaml` par la même pull request.
+- `travel-itinerary-planner` et `carriere` : hors de l'inventaire depuis leur passage sur un compte personnel (D80) ; supprimés par leur propriétaire le 2026-12-29. La carte les portait encore ; elle ne les porte plus.
+
+Les constats chiffrés du §1 datés du 2026-10-09 ne sont pas réécrits. Au 2026-12-29, l'inventaire déclare 23 dépôts.
 
 ## Historique — carte antérieure à ADR-0041
 
