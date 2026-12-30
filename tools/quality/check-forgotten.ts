@@ -94,6 +94,12 @@ export function findForbiddenCitations(
 /** Resolves a commit to the paths it carries, or null when the object is absent. */
 export type TreeResolver = (commit: string) => readonly string[] | null;
 
+/**
+ * Tree a resolver returns when a shallow clone cannot hold the commit: presence
+ * is unverified, not absent. A job with full history verifies it.
+ */
+export const SHALLOW_UNVERIFIED = "__shallow_unverified__";
+
 export function findWildForgetting(register: ForgottenRegister, resolve: TreeResolver): Finding[] {
   const findings: Finding[] = [];
   for (const entry of register.entries) {
@@ -108,6 +114,7 @@ export function findWildForgetting(register: ForgottenRegister, resolve: TreeRes
       });
       continue;
     }
+    if (tree.includes(SHALLOW_UNVERIFIED)) continue;
     for (const evicted of entry.evicted_paths) {
       const prefix = evicted.endsWith("/") ? evicted : `${evicted}/`;
       const carried = tree.some((path) => path === needle(evicted) || path.startsWith(prefix));
@@ -262,7 +269,12 @@ if (import.meta.main) {
 
   const resolveCommit: TreeResolver = (commit) => {
     const probe = Bun.spawnSync(["git", "cat-file", "-e", `${commit}^{commit}`]);
-    if (probe.exitCode !== 0) return null;
+    if (probe.exitCode !== 0) {
+      const shallow = Bun.spawnSync(["git", "rev-parse", "--is-shallow-repository"]);
+      if (new TextDecoder().decode(shallow.stdout).trim() !== "true") return null;
+      console.warn(`WARN: recoverable_at ${commit} is not in this shallow clone — not verified.`);
+      return [SHALLOW_UNVERIFIED];
+    }
     return new TextDecoder()
       .decode(Bun.spawnSync(["git", "ls-tree", "-r", "--name-only", commit]).stdout)
       .split("\n")

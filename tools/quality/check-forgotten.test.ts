@@ -9,6 +9,7 @@ import {
   findWildForgetting,
   parseRegister,
   REGISTER_PATH,
+  SHALLOW_UNVERIFIED,
 } from "./check-forgotten";
 import { renderGateReport } from "./gate-report";
 
@@ -87,6 +88,10 @@ describe("anti-wild-forgetting", () => {
     const findings = findWildForgetting(REGISTER, () => ["README.md"]);
     expect(findings).toHaveLength(2);
     expect(findings[0]?.detail).toContain("does not carry");
+  });
+
+  test("does not judge a commit a shallow clone cannot hold", () => {
+    expect(findWildForgetting(REGISTER, () => [SHALLOW_UNVERIFIED])).toHaveLength(0);
   });
 
   test("does not judge an absent commit held in a declared external bundle", () => {
