@@ -9,7 +9,8 @@ Entrée couverte : `third-party.runtime-clever-cloud`.
 
 **État à la rédaction.** La cible runtime de la flotte est Clever Cloud Paris/UE. `STATUS.md` écrit que
 le provisioning, les secrets, les bases, le DNS et le déploiement sont différés jusqu'à l'intégration
-globale, et `infrastructure/README.md` que la configuration est volontairement différée. Il n'y a
+globale, et `infrastructure/README.md`, retiré le 2026-12-30, écrivait que la configuration était
+volontairement différée. Il n'y a
 donc aujourd'hui ni donnée ni service à sortir de cette cible.
 
 **Question posée :** un service déployé sur la cible se relève-t-il ailleurs, avec ses données, à

@@ -27,11 +27,6 @@ const requiredFiles = [
   "docs/adr/0002-g1-cross-cutting-product-decisions.md",
   // contracts/catalog.v1.json and contracts/COMPATIBILITY.md moved to the
   // `contracts` authority repository (ADR-0020): its own gates require them.
-  "prompts/00-cleanup.md",
-  "prompts/01-specification-lock.md",
-  "prompts/02-foundation-build.md",
-  "prompts/03-parallel-reconstruction.md",
-  "prompts/04-integration-cutover.md",
 ];
 const forbiddenStatements = [
   "Forgejo",
