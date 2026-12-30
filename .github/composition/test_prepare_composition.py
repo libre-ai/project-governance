@@ -17,10 +17,10 @@ class CompositionTests(unittest.TestCase):
         self.manifest = json.loads((HERE / "manifest.json").read_text())
 
     def test_target_revision_changes_only_target(self):
-        before = module.prepare(self.manifest, "schemas-and-contracts")
-        after = module.prepare(self.manifest, "schemas-and-contracts", "a" * 40)
+        before = module.prepare(self.manifest, "project-governance")
+        after = module.prepare(self.manifest, "project-governance", "a" * 40)
         differences = [new["path"] for old, new in zip(before["checkouts"], after["checkouts"]) if old != new]
-        self.assertEqual(differences, ["schemas-and-contracts"])
+        self.assertEqual(differences, ["project-governance"])
 
     def test_rejects_unknown_target_branch_ref_and_injected_command(self):
         for target, revision in [("../secret", None), ("unknown", None), ("project-governance", "main"), ("project-governance", "$(touch bad)")]:
@@ -31,11 +31,11 @@ class CompositionTests(unittest.TestCase):
             module.prepare(self.manifest, "project-governance")
 
     def test_rejects_missing_extra_or_ambiguous_dependency(self):
-        for mutation in [lambda m: m["repositories"].pop("project-governance"), lambda m: m["repositories"]["schemas-and-contracts"]["dependencies"].append("../outside"), lambda m: m["repositories"]["schemas-and-contracts"].update(ref="main")]:
+        for mutation in [lambda m: m["repositories"].pop("project-governance"), lambda m: m["repositories"]["project-governance"]["dependencies"].append("../outside"), lambda m: m["repositories"]["project-governance"].update(ref="main")]:
             value = json.loads(json.dumps(self.manifest))
             mutation(value)
             with self.assertRaises(ValueError):
-                module.prepare(value, "schemas-and-contracts")
+                module.prepare(value, "project-governance")
 
     def test_all_targets_have_bounded_plans_and_no_recovery_paths(self):
         for target in self.manifest["repositories"]:
@@ -62,7 +62,7 @@ class CompositionTests(unittest.TestCase):
                 self.assertNotIn("..", value.split("/"))
 
     def test_cli_emits_argv_only_and_rejects_duplicate_json(self):
-        result = subprocess.run([sys.executable, str(HERE / "prepare-composition.py"), "--target", "schemas-and-contracts"], capture_output=True, text=True, check=False)
+        result = subprocess.run([sys.executable, str(HERE / "prepare-composition.py"), "--target", "project-governance"], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         plan = json.loads(result.stdout)
         self.assertEqual(plan["checks"][-1]["argv"], ["bun", "run", "check"])

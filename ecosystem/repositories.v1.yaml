@@ -47,7 +47,7 @@ repositories:
     role: authority
     layer: transverse
     visibility: public
-    lifecycle: active
+    lifecycle: archived
     owns:
       - canonical contract authorities and vectors
       - TypeScript and Rust SDK projections, integrity envelope

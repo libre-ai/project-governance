@@ -38,7 +38,7 @@ jobs:
           python3 - <<'PY'
           import os
           import re
-          targets = {'project-governance', 'schemas-and-contracts'}
+          targets = {'project-governance'}
           if os.environ['INPUT_TARGET'] not in targets:
               raise SystemExit('Unknown composition target')
           for key in ('INPUT_TARGET_REF', 'INPUT_TOOLING_REF'):

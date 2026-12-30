@@ -3,7 +3,7 @@
 
 # Installer une composition locale
 
-Depuis le 2026-12-29, la composition ne compte plus que deux cibles : `project-governance` et `schemas-and-contracts`, qui consomme le paquet de gouvernance par référence git épinglée. Les autres dépôts ont été retirés ; les passages de cette recette qui parlaient d’eux ont été retirés avec eux. La liste exacte des cibles, leurs commits et l’ordre d’installation sont dans `.github/composition/manifest.json` et `prepare-composition.py` ; ne reconstruisez pas cette liste à la main.
+La composition ne compte qu’une cible : `project-governance`. `schemas-and-contracts` est archivé et n’est plus composé. La liste exacte des cibles et leurs commits sont dans `.github/composition/manifest.json` et `prepare-composition.py`.
 
 Cette recette utilise les outils existants de CI. Elle prépare un **nouveau dossier** et refuse de remplacer un checkout existant. Tous les dépôts nécessaires sont présents avant l’installation. Les paquets conservent leurs noms, imports et versions indépendants. Rien n’est publié vers npm, Cargo ou un service de déploiement.
 
@@ -13,7 +13,7 @@ Sur un clone neuf d’un dépôt de la flotte, `bun run check` lancé seul ne me
 
 ```sh
 set -eu
-TARGET=schemas-and-contracts
+TARGET=project-governance
 TARGET_REVISION="$(git ls-remote "https://github.com/libre-ai/$TARGET.git" HEAD | cut -f1)"
 WORKSPACE="$(mktemp -d)"
 WORKSPACE="$(cd "$WORKSPACE" && pwd -P)"
@@ -38,12 +38,11 @@ python3 -B "$WORKSPACE/tooling/.github/composition/run-composition.py" \
 
 ```text
 project-governance mounted=<sha> expected=<sha> concordant
-schemas-and-contracts mounted=<sha> expected=<sha> concordant
-Composition schemas-and-contracts: 2 repositories expected, 2 mounted, 2 concordant
+Composition project-governance: 1 repositories expected, 1 mounted, 1 concordant
 receipt .composition-state.json expected=<empreinte du plan> concordant
 bun found=<révision> expected=<révision> concordant
 Toolchain: 1 expected, 1 concordant
-Composition schemas-and-contracts: READY
+Composition project-governance: READY
 ```
 
 - Verdict d’un dépôt : `concordant`, `mismatch` (une autre révision que celle du plan), `modified` (un fichier suivi a changé), `masked` (un fichier suivi porte un drapeau d’index `skip-worktree` ou `assume-unchanged` : Git ne le regarde plus, son silence ne dit rien de ce fichier), `absent`, `unreadable` (pas un checkout Git lisible à cet endroit, un dossier qui est un lien, un `.git` qui est un fichier ou un lien : il renverrait à un autre dépôt que le dossier nommé, ou un chemin que l’outil n’a pas le droit de lire : jamais annoncé `absent`). La configuration propre d’un checkout ne lance aucun programme pendant la lecture : `core.fsmonitor` y est désactivé.
@@ -56,16 +55,17 @@ Composition schemas-and-contracts: READY
 
 Quand `verify` dit `READY`, `--phase check` (section 3) admet cette racine : même reçu, mêmes SHA. Cette phase installe dans l’ordre du plan, puis exécute la commande de vérification de la cible ; ses propres prérequis (Rust, outil de licences) sont ceux de la section 2.1, que `verify` ne juge pas.
 
-Les voisins sont montés aux SHA de `manifest.json` **de l’outillage employé**. Le clone ci-dessus prend l’outillage à la tête de la branche servie de `project-governance`. Le pipeline d’un dépôt emploie, lui, la révision `tooling_ref` écrite dans son `.github/workflows/code-validation.yml` : pour reproduire exactement son verdict, placez `$WORKSPACE/tooling` à ce SHA (`git -C "$WORKSPACE/tooling" checkout --detach <tooling_ref>`). Un outillage antérieur à l’ajout de la phase `verify` la refuse.
+Le clone ci-dessus prend l’outillage à la tête de la branche servie de `project-governance`. Le pipeline emploie, lui, la révision `tooling_ref` écrite dans `.github/workflows/code-validation.yml` : pour reproduire exactement son verdict, placez `$WORKSPACE/tooling` à ce SHA (`git -C "$WORKSPACE/tooling" checkout --detach <tooling_ref>`). Un outillage antérieur à l’ajout de la phase `verify` la refuse.
+
 
 ## 1. Choisir les révisions et lire le plan
 
-Prérequis : Git, Python 3.11 ou supérieur, Bash, curl, Rustup et un accès aux dépôts GitHub publics. Les commandes suivantes s’exécutent dans le même terminal. L’exemple choisit le commit de `schemas-and-contracts` que porte le manifeste ; pour un autre travail, remplacez `TARGET` et `TARGET_REVISION` par le nom canonique et le SHA complet du commit à vérifier. N’utilisez pas un ancien commit documentaire comme preuve de présence du code.
+Prérequis : Git, Python 3.11 ou supérieur, Bash, curl, Rustup et un accès aux dépôts GitHub publics. Les commandes suivantes s’exécutent dans le même terminal. L’exemple choisit le commit de `project-governance` que porte le manifeste ; pour un autre travail, remplacez `TARGET` et `TARGET_REVISION` par le nom canonique et le SHA complet du commit à vérifier. N’utilisez pas un ancien commit documentaire comme preuve de présence du code.
 
 ```sh
 set -eu
-TARGET=schemas-and-contracts
-TARGET_REVISION=5ed1f716d0061117b4a59935b5558384612a2914
+TARGET=project-governance
+TARGET_REVISION=01652e362a94f68bd710f1190d2036a18858adca
 TOOLING_REVISION=ed87f3fa5b9285adc08e7a07a94853872cb1bb16
 WORKSPACE="$(mktemp -d)"
 WORKSPACE="$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$WORKSPACE")"
@@ -79,7 +79,7 @@ python3 "$WORKSPACE/tooling/.github/composition/run-composition.py" \
   --root "$COMPOSITION" --phase prepare --plan
 ```
 
-Les deux dernières commandes affichent le plan sans installer ni modifier les dépôts. Le SHA cible remplace uniquement la cible ; les voisins restent aux SHA du manifeste de l’outillage choisi. Conservez cette distinction lorsque vous interprétez les résultats. Pour employer une autre révision de l’outillage, choisissez explicitement son SHA après revue du manifeste et des scripts.
+Les deux dernières commandes affichent le plan sans installer ni modifier les dépôts. Le SHA cible remplace celui du manifeste. Pour employer une autre révision de l’outillage, choisissez explicitement son SHA après revue du manifeste et des scripts.
 
 ## 2. Préparer les sources et les outils
 

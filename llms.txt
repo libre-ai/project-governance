@@ -1,6 +1,6 @@
 # Libre AI
 
-> Libre AI is an open-source, sovereignty-focused software lab whose portfolio is built by AI agents under a governed, evidence-first method; no product is released yet, every claim maps to a verifiable artifact, and the method itself is the first product. Since the general activation of 2026-07-28 (ADR-0020) the constellation has two authorities — `libre-ai/project-governance` for doctrine, invariants, the ecosystem index and evidence, `libre-ai/schemas-and-contracts` for the canonical contracts (both admitted under their long names by the consolidation of 2026-10-07, ADR-0041, which retired the short-name generation) — and the former hub monorepo is retired.
+> Libre AI is an open-source, sovereignty-focused software lab whose portfolio is built by AI agents under a governed, evidence-first method; no product is released yet, every claim maps to a verifiable artifact, and the method itself is the first product. Since the general activation of 2026-07-28 (ADR-0020) the constellation was split between two authorities — `libre-ai/project-governance` for doctrine, invariants, the ecosystem index and evidence, `libre-ai/schemas-and-contracts`, now archived and read-only, for the canonical contracts (both admitted under their long names by the consolidation of 2026-10-07, ADR-0041, which retired the short-name generation) — and the former hub monorepo is retired.
 
 Working language of the repositories is French; agent-facing surfaces are in English. Documentation is CC-BY-4.0, software is EUPL-1.2 or Apache-2.0 by surface.
 
@@ -9,7 +9,7 @@ A repository's own state is never declared centrally: it lives in the `project.v
 ## Authorities
 
 - [governance](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/README.md): the governance authority — doctrine, invariants, ADRs, the LEXICON, the ecosystem index, the project-card schema and fleet aggregator, evidence and the fleet gates
-- [contracts](https://raw.githubusercontent.com/libre-ai/schemas-and-contracts/HEAD/README.md): the contract authority — canonical schemas, vectors, OpenAPI documents, the catalog and the compatibility policy
+- [contracts](https://raw.githubusercontent.com/libre-ai/schemas-and-contracts/HEAD/README.md): the contract authority, archived and read-only — canonical schemas, vectors, OpenAPI documents, the catalog and the compatibility policy
 - [Authority map](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/docs/README.md): one subject, one authority — the table locating every subject and naming what is merely explanatory, historical or evidence
 
 ## Doctrine

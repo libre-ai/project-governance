@@ -400,14 +400,14 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(lines[-1], 'Composition execution-sandbox: NOT READY')
 
     def test_real_cli_verify_on_an_unmounted_root_exits_one_with_its_counters(self):
-        # The fixed manifest, no patch: `schemas-and-contracts` composes two repositories.
+        # The fixed manifest, no patch: `project-governance` composes one repository.
         root = self.base / 'never-mounted'
-        result = subprocess.run([sys.executable, '-B', str(P), '--target', 'schemas-and-contracts',
+        result = subprocess.run([sys.executable, '-B', str(P), '--target', 'project-governance',
                                  '--revision', 'a' * 40, '--root', str(root), '--phase', 'verify'],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 1)
-        self.assertIn(f"schemas-and-contracts mounted=- expected={'a' * 40} absent", result.stdout.splitlines())
-        self.assertIn('Composition schemas-and-contracts: 2 repositories expected, 0 mounted, 0 concordant',
+        self.assertIn(f"project-governance mounted=- expected={'a' * 40} absent", result.stdout.splitlines())
+        self.assertIn('Composition project-governance: 1 repositories expected, 0 mounted, 0 concordant',
                       result.stdout.splitlines())
         self.assertFalse(root.exists())
 

@@ -45,7 +45,7 @@
       "layer": "transverse",
       "role": "authority",
       "visibility": "public",
-      "lifecycle": "active",
+      "lifecycle": "archived",
       "card": "project.v1.yaml"
     }
   ]

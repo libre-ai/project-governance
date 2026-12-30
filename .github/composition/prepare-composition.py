@@ -6,10 +6,9 @@ from pathlib import Path
 import re
 import sys
 
-ORDER = ("project-governance", "schemas-and-contracts")
+ORDER = ("project-governance",)
 DEPENDENCIES = {
     "project-governance": (),
-    "schemas-and-contracts": ("project-governance",),
 }
 
 

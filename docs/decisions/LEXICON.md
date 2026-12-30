@@ -41,7 +41,7 @@ compte 19 entrées.
 | Dépôt (`libre-ai/…`)             | Rôle (inventaire)             | Couche     | Nom public (`portfolio.v1.json`, en / fr)                                   |
 | -------------------------------- | ----------------------------- | ---------- | --------------------------------------------------------------------------- |
 | `project-governance`             | `authority`                   | transverse | Contributing to Libre AI / Contribuer à Libre AI                            |
-| `schemas-and-contracts`          | `authority`                   | transverse | Libre AI Schemas And Contracts                                              |
+| `schemas-and-contracts`          | `authority` (`lifecycle: archived`) | transverse | Libre AI Schemas And Contracts                                              |
 | `issue-reporting`                | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom public signé au §12.1 : Libre AI Signalement ; dépôt renommé au §16 |
 | `pipeau`                         | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (§17)                                         |
 | `.github`                        | `org-profile`                 | transverse | Libre AI                                                                    |

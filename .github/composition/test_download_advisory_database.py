@@ -79,7 +79,6 @@ class DownloaderTests(unittest.TestCase):
     def test_target_that_does_not_require_the_database_runs_nothing(self):
         scanner = self.scanner()
         self.assertIsNone(self.run_download(scanner, target="project-governance"))
-        self.assertIsNone(self.run_download(None, target="schemas-and-contracts"))
         self.assertFalse((self.bin / "argv").exists())
 
     def test_downloads_into_the_path_the_consumer_gate_reads(self):
