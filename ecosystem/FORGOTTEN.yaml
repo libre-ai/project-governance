@@ -8,6 +8,9 @@
 # L'oubli est une éviction, pas une destruction : le contenu reste dans l'historique du
 # dépôt à `recoverable_at`. Ce qui disparaît est le vecteur de contamination réel —
 # `grep`, `find`, la lecture opportuniste d'un agent — pas l'existence.
+# Exception : pour une entrée qui porte `external_bundle`, le commit est dans un bundle git
+# gardé hors du dépôt, qu'aucun contrôle ne lit, empreinte comprise : sa récupérabilité est
+# déclarée, pas vérifiée.
 #
 # Restaurer exige une décision propriétaire et le retrait de l'entrée correspondante.
 # `bun run check:forgotten` interdit la résurrection et la citation.
@@ -95,9 +98,10 @@ entries:
       divergences »). Corriger l'index exigerait de désarchiver le moyeu, ce que sa
       propre règle interdit. Un gate qui ne peut plus devenir vert entraîne à ignorer
       un rouge : c'est le défaut que `tools/quality/gate-report.ts` existe pour
-      empêcher, appliqué au gate lui-même. `check-hub-orphans` reste et couvre la
-      question survivante — tout chemin du moyeu a une destination, un remplacement
-      ou une éviction.
+      empêcher, appliqué au gate lui-même. `check-hub-orphans`, qui couvrait la question
+      survivante (tout chemin du moyeu a une destination, un remplacement ou une
+      éviction), a été retiré à son tour avec les autres lecteurs du moyeu : aucun
+      contrôle ne la tient.
     decided_by: owner
     decided_on: 2026-10-08
     adr: ADR-0041
