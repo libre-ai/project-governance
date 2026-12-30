@@ -7,7 +7,7 @@ Frozen: no new ADR, invariant, gate, workflow, brick, card field or repository. 
 vulnerability or a false statement, work on a kept product. Every pull request here removes more lines than it adds; an
 agent opens one only to remove. Exception: a written, dated owner decision in the pull request. Lifted when a kept product
 has a user other than the owner who installed it and completed its main journey. Review date: 2027-03-31. Baseline of
-2026-12-29: about 232,000 tracked lines, 32 workflows, 74 files under `docs/adr`.
+2026-12-29: about 279,000 tracked lines, 32 workflows, 74 files under `docs/adr`.
 
 ## Authority
 
@@ -24,7 +24,7 @@ Before acting, read `GOALS.md`, `STATUS.md`, `docs/decisions/INVARIANTS.md` and 
 `INVARIANTS.md` is exhaustive by construction: doctrine absent from it does not exist, whatever another document
 asserts. `ecosystem/FORGOTTEN.yaml` is its counterpart for content (I-23, ADR-0019); its `recoverable_at` anchors
 resolve in the hub archive (`libre-ai/libre-ai`), and `bun run check:forgotten` refuses both resurrection and
-citation. The migration index (`ecosystem/migration-index.v1.yaml`, maintained in the hub during dismantling) is the
+citation. The migration index (`ecosystem/migration-index.v1.yaml`, closed with the dismantling on 2026-07-30) is the
 functional inverse of forgetting: **migrated ≠ forgotten**.
 
 ## Stack

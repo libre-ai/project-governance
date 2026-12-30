@@ -8,8 +8,8 @@ A repository's own state is never declared centrally: it lives in the `project.v
 
 ## Authorities
 
-- [governance](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/README.md): the governance authority — doctrine, invariants, ADRs, the LEXICON, the ecosystem index, the project-card schema and fleet aggregator, evidence and the fleet gates
-- [contracts](https://raw.githubusercontent.com/libre-ai/schemas-and-contracts/HEAD/README.md): the contract authority — canonical schemas, vectors, OpenAPI documents, the catalog and the compatibility policy
+- [project-governance](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/README.md): the governance authority — doctrine, invariants, ADRs, the LEXICON, the ecosystem index, the project-card schema and fleet aggregator, evidence and the fleet gates
+- [schemas-and-contracts](https://raw.githubusercontent.com/libre-ai/schemas-and-contracts/HEAD/README.md): the contract authority — canonical schemas, vectors, OpenAPI documents, the catalog and the compatibility policy
 - [Authority map](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/docs/README.md): one subject, one authority — the table locating every subject and naming what is merely explanatory, historical or evidence
 
 ## Doctrine
@@ -29,7 +29,6 @@ A repository's own state is never declared centrally: it lives in the `project.v
 
 - [Repository inventory (YAML, authority)](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/ecosystem/repositories.v1.yaml): single source of the public topology — repositories, roles, layers, visibility, lifecycle, and the card path of each
 - [Repository index (JSON)](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/distribution/index/repositories.v1.json): deterministic projection of that inventory, one entry per repository
-- [Portfolio backlog](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/ecosystem/portfolio.v1.yaml): products and families tracked before they earn a repository; an item moves to the inventory when it has something verifiable to show
 
 ## Contracts
 
@@ -55,14 +54,13 @@ A repository's own state is never declared centrally: it lives in the `project.v
 
 ## Archive
 
-- [libre-ai/libre-ai](https://github.com/libre-ai/libre-ai): the dismantled hub, read-only since 2026-07-30. It holds its own history and the two registers below, and is never citable as a living source
+- [libre-ai/libre-ai](https://github.com/libre-ai/libre-ai): the dismantled hub, read-only since 2026-07-30. It holds its own history and is never citable as a living source
 - [Archive agent rules](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/AGENTS.md): what the archive still owns and the rules for touching it — no resurrection of a migrated path, no history rewrite
-- [Migration index](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/ecosystem/migration-index.v1.yaml): destination, first carrying commit and last verified-green commit for every path that lived in the hub — the map from a dead path to its living owner
-- [Forgetting register](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/ecosystem/FORGOTTEN.yaml): evicted content, recoverable at the recorded commits and never citable as a living source
+- [Migration index](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/ecosystem/migration-index.v1.yaml): destination, first carrying commit and last verified-green commit for every path that lived in the hub — the map from a dead path to its living owner
+- [Forgetting register](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/ecosystem/FORGOTTEN.yaml): evicted content, recoverable at the recorded commits and never citable as a living source
 
 ## Optional
 
 - [Organization profile](https://github.com/libre-ai): the human-readable story of the organization
-- [database-policy-inspector](https://github.com/libre-ai/database-policy-inspector): the organization's only public executable today — fail-closed PostgreSQL schema inspection gate, pinned releases
 - [Vision](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/vision.md): the durable vision, without current state
 - [Licensing policy](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/LICENSING.md): which licence applies to which surface, and how SPDX metadata decides

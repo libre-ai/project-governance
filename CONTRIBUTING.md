@@ -19,8 +19,8 @@ author, added with `git commit -s`. This is verified two ways:
 
 ## Merge flow
 
-Pull requests are merged with a GitHub squash merge. Because the squash
-commit is forge-generated, its message must itself carry a maintainer
+Pull requests are merged with a GitHub merge commit or a squash merge. Because
+that commit is forge-generated, its message must itself carry a maintainer
 `Signed-off-by` trailer (see above) — this is added when the merge is
 performed, not by the contributor.
 
