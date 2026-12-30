@@ -24,8 +24,8 @@ Before acting, read `GOALS.md`, `STATUS.md`, `docs/decisions/INVARIANTS.md` and 
 `INVARIANTS.md` is exhaustive by construction: doctrine absent from it does not exist, whatever another document
 asserts. `ecosystem/FORGOTTEN.yaml` is its counterpart for content (I-23, ADR-0019); its `recoverable_at` anchors
 resolve in the hub archive (`libre-ai/libre-ai`), and `bun run check:forgotten` refuses both resurrection and
-citation. The migration index (`ecosystem/migration-index.v1.yaml`, closed with the dismantling on 2026-07-30) is the
-functional inverse of forgetting: **migrated ≠ forgotten**.
+citation. The migration index (`ecosystem/migration-index.v1.yaml`, a copy of the hub's: it records the hub as
+archived, with five paths still `pending` removal) is the functional inverse of forgetting: **migrated ≠ forgotten**.
 
 ## Stack
 
