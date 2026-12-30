@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # ADR-0076 — Paliers de plateformes : web, puis bureau sur trois systèmes, puis mobile ; les cibles Apple sont tenues par l'intégration continue hébergée
 
-- **Statut :** proposé — troisième rédaction, du 2026-12-30, après deux revues indépendantes : la première jugeait le texte « à reprendre », la seconde « acceptable avec réserves » (constats repris dans le corps de la pull request 349). La fusion de la pull request qui porte cet ADR vaut signature du propriétaire (ADR-0043). Rien de ce texte n'est en vigueur avant cette fusion, et ce n'est pas l'agent qui fusionne.
+- **Statut :** proposé — troisième rédaction, du 2026-12-30, relue après deux premières revues indépendantes (« à reprendre », puis « acceptable avec réserves ») : verdict « fusionnable avec réserves », réserves levées par le commit qui porte cette ligne (constats repris dans le corps de la pull request 349). La fusion de la pull request qui porte cet ADR vaut signature du propriétaire (ADR-0043). Rien de ce texte n'est en vigueur avant cette fusion, et ce n'est pas l'agent qui fusionne.
 - **Arbitrage :** Owner-arbitration: 2026-12-30 — réponse « D7 A » du propriétaire, en chat, dans une réponse groupée à huit questions à options (« D1 A · D2 A · D3 A · D4 A · D5 A · D6 A · D7 A · D8 A »). Question D7, « Les plateformes » : « Votre doctrine dit aujourd'hui : macOS et web d'abord, le reste candidat. » Option A, recommandée et retenue : « Écrire la règle : web, puis bureau sur trois systèmes, puis mobile ; les cibles Apple sont tenues par l'intégration continue hébergée. » Option B, écartée : « Rester au palier actuel. » Phrase antérieure du propriétaire, en réponse à une recommandation de retirer Safari du périmètre d'un produit faute de matériel (date non transmise à l'agent) : « Pourquoi vouloir retirer Safari et les autres outils ou matériel Apple ? L'objectif est de pouvoir distribuer des solutions sur tous systèmes : web, Mac, Linux, Android, iPhone, etc. » Ces textes ont été transmis à l'agent pour la troisième rédaction. Ce que ces deux phrases ne tranchent pas n'est pas décidé ici et attend, dans le corps de la pull request, une décision distincte du propriétaire.
 - **Moratoire :** l'`AGENTS.md` de ce dépôt gèle tout nouvel ADR depuis le 2026-12-29, sauf décision écrite et datée du propriétaire dans la pull request. La décision ci-dessus est cette exception, pour ce seul ADR. Ce texte ne crée ni contrôle, ni workflow, ni champ de fiche, ni brique, ni dépôt, et n'en prescrit aucun à un autre dépôt.
 - **Date de rédaction :** 2026-12-30
@@ -61,13 +61,13 @@ Non mesuré, donc inféré : qu'une coquille Tauri 2 se construise effectivement
 - **Le poste.** Le propriétaire déclare, le 2026-12-30, ne disposer que d'un poste sous Linux. Ce fait n'est pas mesurable depuis ce dépôt. Sa conséquence l'est : sous la règle en vigueur, aucun produit ne peut qualifier son premier palier, puisqu'il se qualifie « par un parcours réel » (ADR-0042 §6) sur un système que le propriétaire ne peut pas essayer.
 - **La demande.** Le propriétaire, à qui il était recommandé de retirer Safari du périmètre d'un produit faute de matériel, a répondu : « Pourquoi vouloir retirer Safari et les autres outils ou matériel Apple ? L'objectif est de pouvoir distribuer des solutions sur tous systèmes : web, Mac, Linux, Android, iPhone, etc. » La question D7 lui a ensuite été posée, et il a retenu l'option A (ligne « Arbitrage »). La prémisse de cette question, « macOS et web d'abord », résume la doctrine plus qu'elle ne la cite : le web n'était promis au premier palier que pour P02.
 - **Ce qui est écrit, et jamais exécuté.** ADR-0057 §4 fait construire et contrôler la coquille macOS sur un exécuteur hébergé. Aucune exécution n'existe : `docs/method/TAURI-SHELL.md:1069-1076` dit non vérifiées la signature, Gatekeeper et la notarisation sur une coquille Tauri, et qu'aucun job macOS n'existait. Tenir une cible Apple par l'intégration continue est une règle écrite sans preuve à son actif.
-- **Les dépôts gardés.** Depuis le 2026-12-29, aucun dépôt gardé ne porte de coquille de bureau ni d'interface web de produit. Les deux produits gardés sont une extension de navigateur, qui a une cible Safari, et un exécutable en ligne de commande : D2, D3 et D4 s'appliquent à eux dès la signature.
+- **Les dépôts gardés.** Depuis le 2026-12-29, aucun dépôt gardé ne porte de coquille de bureau ni d'interface web de produit. Les deux produits gardés sont une extension de navigateur, qui a une cible Safari, et un exécutable en ligne de commande : D2 et D4 s'appliquent à eux dès la signature ; D3 vise la cible Safari de l'extension.
 
 ## Décision
 
 ### D1 — Trois paliers, dans cet ordre
 
-1. **Web.** L'interface du produit dans un navigateur, sur la lisière d'I-06. Les cibles web sont les navigateurs ; Safari en est une, au même titre que les navigateurs sur Chromium et que Firefox. Une extension de navigateur a pour cibles des navigateurs : ce sont des cibles web.
+1. **Web.** L'interface du produit dans un navigateur, sur la lisière d'I-06. Les cibles web sont les navigateurs ; Safari en est une, au même titre que les navigateurs sur Chromium et que Firefox.
 2. **Bureau.** Trois systèmes : Linux, macOS, Windows.
 3. **Mobile.** Android et iPhone.
 
@@ -87,7 +87,7 @@ La règle vaut pour tout produit et pour toute cible : Safari, macOS, iPhone, Wi
 
 ### D3 — Les cibles Apple sont tenues par l'intégration continue hébergée
 
-Les cibles Apple sont macOS, iPhone et Safari. « Tenue » veut dire : gardée dans le périmètre (D2), et, faute de machine, construite et testée sur un exécuteur macOS hébergé par la forge. Cela vaut pour toute cible Apple du périmètre d'un produit, dès que son palier est ouvert.
+Les cibles Apple sont macOS, iPhone et Safari. « Tenue » veut dire : gardée dans le périmètre (D2), et, faute de machine, construite et testée sur un exécuteur macOS hébergé par la forge. L'obligation naît à l'ouverture du palier de la cible, pour toute cible Apple du périmètre d'un produit ; le tableau ci-dessous dit à quel rythme elle se remplit.
 
 Ce qui est exigé, et quand :
 
@@ -104,7 +104,7 @@ Une cible Apple **non signée** est tenue dès que la première ligne est rempli
 
 Ce que cette tenue ne montre pas : les autorisations que le système demande à la personne (micro, capture d'écran, accessibilité, dossiers, notifications), le premier lancement d'un fichier téléchargé, le comportement sur une machine ou un téléphone réel (mémoire, son, veille, arrière-plan, appareil photo), le comportement d'un Safari réel, l'examen d'une boutique. La phrase du propriétaire ne dit pas comment Linux, Windows et Android sont tenus : cet ADR non plus.
 
-- **Critère :** pour une release candidate, une exécution verte au commit de la release dont le job tourne sur un exécuteur macOS (`gh run view <id> --json jobs`, qui donne le système de chaque job), pour chaque cible Apple d'un palier ouvert.
+- **Critère :** pour une release candidate, une exécution verte au commit de la release dont le job tourne sur un exécuteur macOS (`gh run view <id> --json jobs`, qui donne le système de chaque job), pour chaque cible Apple à laquelle D3 s'applique.
 - **Décideur :** le propriétaire, pour l'identité de signature et pour rendre une exécution requise dans le dépôt porteur.
 
 ### D4 — Tenue n'est pas qualifiée : une cible sans parcours réel est « non qualifiée »
@@ -122,7 +122,7 @@ Tant que les actes de la ligne « N'autorise pas » ne sont pas pris, une applic
 ## Conséquences
 
 - Le prochain produit ouvert qui a une surface web commence par le web.
-- La cible Safari de l'extension du produit gardé reste dans son périmètre, non qualifiée (D2, D4). Sa tenue par un exécuteur macOS (D3) est due à sa prochaine release candidate ; elle demande, dans le dépôt de ce produit, un travail que cet ADR ne fait pas.
+- La cible Safari de l'extension du produit gardé reste dans son périmètre, non qualifiée (D2, D4). Sa tenue par un exécuteur macOS suit D3 ; elle demande, dans le dépôt de ce produit, un travail que cet ADR ne fait pas.
 - Au palier bureau, Linux est la seule cible que le propriétaire peut essayer lui-même aujourd'hui. macOS y sera tenue par l'intégration continue et non qualifiée.
 - ADR-0057 §3, non modifié, exige pour P04 une série mesurée « sur la même machine de mesure », un Mac. Avec un seul poste Linux, P04 ne peut pas sortir de sa qualification ; cet ADR ne lève pas cette exigence.
 - La ligne D90 du registre appelle « macOS réel » une coquille construite et lancée sur un exécuteur : sous D4, ce n'est pas un parcours réel. La ligne n'est pas réécrite ; elle se lit ainsi.
@@ -166,7 +166,7 @@ Décision du propriétaire du 2026-12-30, en chat ; la question, ses deux option
 5. « tenues » se lit « gardées dans le périmètre, et construites et testées au moins pour chaque release candidate » (D2, D3) ;
 6. P40 est le seul produit exclu de D1.
 
-Deux rédactions ont été relues par une session distincte de leur auteur. Cette troisième rédaction n'a pas été relue.
+Les trois rédactions ont été relues par une session distincte de leur auteur. La correction qui lève les réserves de la troisième n'a pas été relue.
 
 ## Vérification
 
