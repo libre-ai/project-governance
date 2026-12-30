@@ -1,6 +1,6 @@
 # Corpus et rapports de `pi-harness-challenger` — copie de preuve
 
-Copie, à l'octet, du corpus de cas et des rapports d'exécution du dépôt `pi-harness-challenger`. La brique `EXP-10` les cite comme preuve. Le dépôt d'origine est archivé sur décision du propriétaire du 2026-12-30 (D8) : la preuve est tenue ici pour ne plus dépendre de lui.
+Copie, à l'octet, du corpus de cas et des rapports d'exécution du dépôt `pi-harness-challenger`. La brique `EXP-10` les cite comme preuve. Le dépôt d'origine existe et n'est pas archivé ; la révision copiée est `f66ead87dc0324f2c6758597d3c72f9f920ba68f`. La preuve est tenue ici pour ne pas dépendre de lui.
 
 Comme le reste de `distribution/evidence/`, ce dossier prouve, il ne décide pas.
 
