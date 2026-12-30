@@ -18,4 +18,4 @@ jobs:
     uses: libre-ai/project-governance/.github/workflows/reusable-context-hygiene.yml@<sha>
 ```
 
-L'état antérieur du dépôt est sous l'étiquette git `avant-table-rase`.
+L'état antérieur du dépôt est au commit [`5775f687e1d51c54180cbcda539edcc8d7414eae`](https://github.com/libre-ai/project-governance/tree/5775f687e1d51c54180cbcda539edcc8d7414eae).
