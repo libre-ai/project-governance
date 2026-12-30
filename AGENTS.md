@@ -1,13 +1,9 @@
 # Governance Canonical Agent Rules
 
-## Moratorium (owner decision, 2026-12-29) — read this first
+## Every addition has a caller (ADR-0077)
 
-Kept: `project-governance`, `.github`, `schemas-and-contracts`, `issue-reporting`, `pipeau`; every other repository is retired.
-Frozen: no new ADR, invariant, gate, workflow, brick, card field or repository. Allowed: removing, simplifying, fixing a
-vulnerability or a false statement, work on a kept product. Every pull request here removes more lines than it adds; an
-agent opens one only to remove. Exception: a written, dated owner decision in the pull request. Lifted when a kept product
-has a user other than the owner who installed it and completed its main journey. Review date: 2027-03-31. Baseline of
-2026-12-29: about 232,000 tracked lines, 32 workflows, 74 files under `docs/adr`.
+Every addition (tool, check, workflow, brick, document in force) has a named caller or reader, stated in its pull
+request, or it does not go in. The addition and its own test are neither.
 
 ## Authority
 
