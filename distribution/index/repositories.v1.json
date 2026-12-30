@@ -31,14 +31,6 @@
       "card": "project.v1.yaml"
     },
     {
-      "repository": "libre-ai/product-research",
-      "name": "product-research",
-      "layer": "transverse",
-      "role": "administrative-private",
-      "visibility": "private",
-      "lifecycle": "active"
-    },
-    {
       "repository": "libre-ai/project-governance",
       "name": "project-governance",
       "layer": "transverse",

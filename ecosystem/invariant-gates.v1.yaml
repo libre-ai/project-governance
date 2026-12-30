@@ -72,8 +72,6 @@ entries:
     gates: []
   - invariant: I-30
     gates: []
-  - invariant: I-31
-    gates: []
   - invariant: I-32
     gates: []
   - invariant: I-33

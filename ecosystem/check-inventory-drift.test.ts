@@ -134,7 +134,7 @@ describe("reconcileInventory — lifecycle against the archived state", () => {
   });
 
   // The state below — a private repository declared archived — cannot be
-  // loaded today: build-index.ts admits exactly one private entry, and only
+  // loaded today: build-index.ts admits a private entry only
   // with `lifecycle: active`. That constraint is what keeps the archived state
   // of a private repository out of the CI blind spot (the default token cannot
   // see it). The refusal is asserted first, so lifting the constraint turns this

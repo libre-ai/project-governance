@@ -188,12 +188,6 @@
       "gates": []
     },
     {
-      "invariant": "I-31",
-      "etat": "en vigueur",
-      "application": "sans gate",
-      "gates": []
-    },
-    {
       "invariant": "I-32",
       "etat": "en vigueur",
       "application": "sans gate",

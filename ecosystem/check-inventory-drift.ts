@@ -25,13 +25,12 @@
  * entry is reconciled like any other. A declared `private` entry that IS
  * observable as public is a real leak and fails whatever the token.
  *
- * The coupling that keeps that blind spot bounded: build-index.ts admits
- * exactly one private entry (`libre-ai/product-research`), and only with
- * `lifecycle: active`. Nothing here can therefore claim, from CI, that a
- * private repository is archived. If that doctrine constraint is ever lifted,
- * the branch below still fails an archived claim that cannot be read (it is
- * checked before the private case), so CI would turn red rather than green on
- * every such entry until an owner-scoped token is provided.
+ * The coupling that keeps that blind spot bounded: build-index.ts admits a
+ * private entry only with `lifecycle: active`. Nothing here can therefore
+ * claim, from CI, that a private repository is archived. If that constraint is
+ * ever lifted, the branch below still fails an archived claim that cannot be
+ * read (it is checked before the private case), so CI would turn red rather
+ * than green on every such entry until an owner-scoped token is provided.
  *
  * Lifecycle (ADR-0042 §7, act 3): `lifecycle` is compared with GitHub's
  * archived state in both directions. Before this, an inventory could declare a

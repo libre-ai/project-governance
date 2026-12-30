@@ -94,7 +94,6 @@ describe("buildIndex", () => {
     const invalidEntries = [
       exact.replace("administrative-private", "unknown-role"),
       exact.replace("administrative-private", "satellite"),
-      exact.replace("libre-ai/product-research", "libre-ai/other-private"),
       exact.replace("visibility: private", "visibility: public"),
       exact.replace("layer: transverse", "layer: couche-1"),
       exact.replace("lifecycle: active", "lifecycle: archived"),

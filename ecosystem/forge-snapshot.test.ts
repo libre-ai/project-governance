@@ -502,19 +502,6 @@ describe("forge-snapshot as a process", () => {
     expect(await runProcess([out, "not-an-org/not-a-repo"])).toEqual({ code: 3, marker: false });
   });
 
-  test("a private inventory repository exits 3 and calls no forge", async () => {
-    const inventory = buildIndex(
-      await readFile(join(import.meta.dir, "repositories.v1.yaml"), "utf8"),
-    );
-    const privateEntry = inventory.repositories.find((entry) => entry.visibility === "private");
-    expect(privateEntry).toBeDefined();
-    const out = await scratch();
-    expect(await runProcess([out, String(privateEntry?.repository)])).toEqual({
-      code: 3,
-      marker: false,
-    });
-  });
-
   test("a forge failure on an inventory repository exits 1", async () => {
     const inventory = buildIndex(
       await readFile(join(import.meta.dir, "repositories.v1.yaml"), "utf8"),

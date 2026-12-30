@@ -45,7 +45,6 @@ compte 19 entrées.
 | `issue-reporting`                | `reserved-product-home`       | couche 1   | absent de `portfolio.v1.json` ; nom public signé au §12.1 : Libre AI Signalement ; dépôt renommé au §16 |
 | `pipeau`                         | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (§17)                                         |
 | `.github`                        | `org-profile`                 | transverse | Libre AI                                                                    |
-| `product-research`               | `administrative-private`      | transverse | absent de `portfolio.v1.json` (dépôt privé hors portfolio, §13)             |
 
 Pour six entrées (`project-governance`, `project-website`, `.github`,
 `application-development-toolkit`, `artifact-verification`,
