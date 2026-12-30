@@ -31,7 +31,7 @@
       "raison": "le commit corrigé n'a jamais atterri sur la branche servie (fusion par squash)"
     },
     {
-      "ref": "libre-ai/pi-harness-challenger@a0e862378be0b42ec5ebc51619ce53eb7fc63b29",
+      "ref": "constantin-jais/pi-harness-challenger@a0e862378be0b42ec5ebc51619ce53eb7fc63b29",
       "raison": "le défaut vient du commit racine du dépôt, un import sans diff relisable"
     },
     {

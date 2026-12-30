@@ -14,6 +14,7 @@
       "!ecosystem/fixtures/repository-index/expected.json",
       "!ecosystem/projections/public.v1.json",
       "!docs/reviews/**/evidence",
+      "!distribution/evidence/pi-harness-challenger/evals",
       "!docs/transformation/inputs",
       "!crates/ecosystem-engine/vendored",
       "!crates/ecosystem-engine/target"

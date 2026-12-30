@@ -2,7 +2,7 @@
 
 ## Contexte
 
-ADR-0045 ferme l'injection de prompt indirecte par construction (D66) : une politique déterministe juge chaque argument d'appel d'outil et refuse fermé (I-32). La détection n'y compte pour aucune des propriétés d'I-32 : elle reste une défense en profondeur. `docs/security/TOOL-CALL-RISK-CLASSIFICATION.md` classe les appels en quatre niveaux, de R0 à R3, et tient l'inconnu pour risqué. `pi-harness-challenger` en porte une réalisation.
+ADR-0045 ferme l'injection de prompt indirecte par construction (D66) : une politique déterministe juge chaque argument d'appel d'outil et refuse fermé (I-32). La détection n'y compte pour aucune des propriétés d'I-32 : elle reste une défense en profondeur. `docs/security/TOOL-CALL-RISK-CLASSIFICATION.md` classe les appels en quatre niveaux, de R0 à R3, et tient l'inconnu pour risqué. Le dépôt `pi-harness-challenger`, transféré vers le compte personnel du propriétaire, en porte une réalisation.
 
 ## Ce que la brique ferme
 
@@ -18,7 +18,7 @@ ADR-0045 ferme l'injection de prompt indirecte par construction (D66) : une poli
 
 ## Mesure
 
-Preuves citées : le module de politique de `pi-harness-challenger` et son test. Ils montrent un classement déterministe des appels, où un outil sans capacité déclarée demande confirmation. Le refus des opérations interdites ne vaut qu'en mode d'application ; le mode par défaut observe sans bloquer. Ils ne montrent ni la politique d'argument d'I-32, ni un juge par modèle.
+Aucune preuve n'est tenue par la carte. Réalisation citée, hors de l'organisation : le module de politique et son test, `constantin-jais/pi-harness-challenger@f66ead87dc0324f2c6758597d3c72f9f920ba68f:extensions/policy-gate/policy.mjs` et `:test/policy-gate.test.mjs` au même commit. Le gate n'admet en preuve qu'un dépôt de l'organisation, et ce code ne vient pas ici. Ils montrent un classement déterministe des appels, où un outil sans capacité déclarée demande confirmation. Le refus des opérations interdites ne vaut qu'en mode d'application ; le mode par défaut observe sans bloquer. Ils ne montrent ni la politique d'argument d'I-32, ni un juge par modèle.
 
 La doctrine ne demande pas de taux de faux positifs pour un tel juge : cette exigence du rôle est une proposition de l'agent, non arbitrée.
 

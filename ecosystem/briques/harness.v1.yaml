@@ -60,7 +60,7 @@ briques:
       type: inspection
       source: vision externe en briques inspectée le 2026-11-09 (analyse hors dépôt) ; forme reprise, contenu réécrit depuis la doctrine Libre AI
     autonomie: discover
-    # Preuves retirées le 2026-12-29 : elles citaient du code de dépôts supprimés.
+    # Preuves retirées le 2026-12-29 : leur dépôt a quitté l'organisation (transféré, non supprimé).
     preuve: []
   - id: HAR-05
     nom: Surfaces de pilotage

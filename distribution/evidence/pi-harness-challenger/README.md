@@ -1,0 +1,32 @@
+# Corpus et rapports de `pi-harness-challenger` — copie de preuve
+
+Copie, à l'octet, du corpus de cas et des rapports d'exécution du dépôt `pi-harness-challenger`. La brique `EXP-10` les cite comme preuve. Le dépôt d'origine est archivé sur décision du propriétaire du 2026-12-30 (D8) : la preuve est tenue ici pour ne plus dépendre de lui.
+
+Comme le reste de `distribution/evidence/`, ce dossier prouve, il ne décide pas.
+
+## Provenance
+
+- Dépôt : `constantin-jais/pi-harness-challenger`, public. Il a porté le nom `libre-ai/pi-harness-challenger` jusqu'à son transfert vers le compte personnel du propriétaire (LEXICON §17).
+- Commit : `f66ead87dc0324f2c6758597d3c72f9f920ba68f`, tête de sa branche par défaut au 2026-12-30. Le dernier commit qui touche ces fichiers est `30bcc96f1a590df61a7f9ddf1ed60faae2cfdb00` (2026-07-21).
+- Licence : Apache-2.0, celle du dépôt d'origine (`LICENSES/Apache-2.0.txt`, déclarée dans `REUSE.toml`). Le dépôt d'origine ne porte ni fichier `NOTICE` ni mention de droit d'auteur.
+- Copié : `evals/cases/phase-a.json` (31 cas) et les 15 fichiers de `evals/reports/`, sous les mêmes chemins, pour que le champ `evidence` de chaque cas résolve depuis ce dossier.
+- Transformation : aucune. Le formateur du dépôt ne passe pas sur ce dossier (`biome.json`).
+- Données : le corpus déclare que « toutes les données sont factices » ; quatre rapports déclarent ne garder aucune sortie brute de fournisseur de modèle (`rawProviderOutputsRetained`), les autres n'en disent rien. Ces deux déclarations sont celles de la source, elles n'ont pas été contre-vérifiées ici.
+- Collecte : exécution manuelle par le propriétaire, les 2026-07-20 et 2026-07-21 (champ `execution` du corpus, dates des rapports).
+
+## Vérifier la copie
+
+Les identifiants de blob git sont ceux du commit d'origine. Dans un clone du dépôt d'origine, puis ici :
+
+```bash
+git ls-tree -r f66ead87dc0324f2c6758597d3c72f9f920ba68f evals/cases evals/reports
+git ls-files -s distribution/evidence/pi-harness-challenger/evals
+```
+
+Les seize paires (identifiant, chemin sous `evals/`) sont les mêmes.
+
+## Ce que ce dossier ne porte pas
+
+- Le code de la garde d'appels d'outil et celui de la passation : ils ne viennent pas dans ce dépôt.
+- Les scripts, documents et jeux d'essai que les rapports nomment (`scripts/`, `docs/`, `experiments/`, `evals/fixtures/`) : ils se lisent au commit d'origine.
+- Un rejeu : aucun cas n'a été réexécuté pour cette copie, et aucun second harnais ne s'y est mesuré.

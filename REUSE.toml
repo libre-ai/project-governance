@@ -20,10 +20,8 @@ path = [
   "deny.toml",
   "distribution/**",
   "ecosystem/**",
-  "infrastructure/**",
   "package.json",
   "packages/**",
-  "prompts/**",
   "rust-toolchain.toml",
   "tsconfig.json",
   "verification/**",
@@ -61,9 +59,9 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Libre AI contributors"
 SPDX-License-Identifier = "Apache-2.0"
 
-# Executable runtime policies and operational prompts remain reciprocal.
+# Executable runtime policies remain reciprocal.
 [[annotations]]
-path = ["contracts/authz/**", "contracts/data/**", "prompts/**"]
+path = ["contracts/authz/**", "contracts/data/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Libre AI contributors"
 SPDX-License-Identifier = "EUPL-1.2"
@@ -160,3 +158,12 @@ path = ["tools/quality/identifier-confusables.v1.json"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2026 Libre AI contributors", "2026 Unicode, Inc."]
 SPDX-License-Identifier = "Apache-2.0 AND Unicode-3.0"
+
+# Case corpus and run reports copied byte for byte from the public repository
+# pi-harness-challenger (provenance in the README of the directory): they keep
+# the licence they carry upstream, which declares no copyright holder.
+[[annotations]]
+path = ["distribution/evidence/pi-harness-challenger/evals/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 pi-harness-challenger contributors"
+SPDX-License-Identifier = "Apache-2.0"

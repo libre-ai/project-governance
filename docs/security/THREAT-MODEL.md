@@ -161,7 +161,7 @@ this repository, which the earlier model did not place.
 
 ## Repositories of the index, and where each stands
 
-**State of 2026-12-29.** Sixteen repositories of this table were retired that day and left the index; seven entries remain in it. The table and the citations of this document are kept as written and read the index at commit `bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d`, the last one that carried those entries: a line number cited here is a line of that commit, not of the current file. The threat rows of a retired repository describe code that no longer runs anywhere; they are not re-examined.
+**State of 2026-12-29.** Sixteen repositories of this table were retired that day and left the index; seven entries remain in it. Fifteen were deleted; `pi-harness-challenger` was transferred to the owner's personal account, and its case corpus and reports are copied under `distribution/evidence/pi-harness-challenger/`. The table and the citations of this document are kept as written and read the index at commit `bb4e38dd32ab88c1fde92c4f47bf9b7cbe23bb1d`, the last one that carried those entries: a line number cited here is a line of that commit, not of the current file. The threat rows of a retired repository describe code that no longer runs anywhere; they are not re-examined.
 
 Every entry of `ecosystem/repositories.v1.yaml` is placed on a surface, or is
 written outside the model with the reason. "Outside the model" means that this
