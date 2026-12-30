@@ -7,7 +7,6 @@ import {
   findForbiddenCitations,
   findResurrections,
   findWildForgetting,
-  memoizeResolver,
   parseRegister,
   REGISTER_PATH,
 } from "./check-forgotten";
@@ -27,15 +26,6 @@ const REGISTER: ForgottenRegister = {
     },
   ],
   citation_allowlist: ["ecosystem/FORGOTTEN.yaml"],
-};
-
-const SHARED_ANCHOR: ForgottenRegister = {
-  entries: [
-    { id: "forgotten.one", evicted_paths: ["docs/dead/tree/"], recoverable_at: "cafebabe" },
-    { id: "forgotten.two", evicted_paths: ["prompts/done.md"], recoverable_at: "cafebabe" },
-    { id: "forgotten.three", evicted_paths: ["docs/dead/tree/"], recoverable_at: "cafebabe" },
-  ],
-  citation_allowlist: [],
 };
 
 describe("anti-resurrection", () => {
@@ -97,6 +87,15 @@ describe("anti-wild-forgetting", () => {
     const findings = findWildForgetting(REGISTER, () => ["README.md"]);
     expect(findings).toHaveLength(2);
     expect(findings[0]?.detail).toContain("does not carry");
+  });
+
+  test("does not judge an absent commit held in a declared external bundle", () => {
+    const external_bundle = { location: "backups/hub.bundle", sha256: "a".repeat(64) };
+    const register = {
+      ...REGISTER,
+      entries: REGISTER.entries.map((entry) => ({ ...entry, external_bundle })),
+    };
+    expect(findWildForgetting(register, () => null)).toHaveLength(0);
   });
 
   test("passes when the commit carries every evicted path", () => {
@@ -205,55 +204,6 @@ describe("the verdict counts what it covers", () => {
     expect(report.outcome).toBe("violations");
     expect(report.violations).toHaveLength(1);
     expect(report.violations[0]).toContain("absent from the register");
-  });
-});
-
-// Measured on the register of 2026-10-08: four entries, three sharing one
-// anchor, and the anchors live in the archived hub since ADR-0020 — so the
-// resolver issued three identical `gh api` calls to the same URL.
-describe("memoizeResolver", () => {
-  test("resolves each distinct commit once, however many entries share it", () => {
-    const asked: string[] = [];
-    const resolve = memoizeResolver((commit) => {
-      asked.push(commit);
-      return ["docs/dead/tree/DESIGN.md", "prompts/done.md"];
-    });
-
-    expect(findWildForgetting(SHARED_ANCHOR, resolve)).toHaveLength(0);
-    expect(asked).toEqual(["cafebabe"]);
-  });
-
-  test("an unresolvable commit is cached as unresolvable, not retried per entry", () => {
-    let calls = 0;
-    const resolve = memoizeResolver(() => {
-      calls += 1;
-      return null;
-    });
-
-    const findings = findWildForgetting(SHARED_ANCHOR, resolve);
-    expect(findings).toHaveLength(3);
-    expect(findings.every((finding) => finding.detail.includes("does not resolve"))).toBe(true);
-    expect(calls).toBe(1);
-  });
-
-  test("distinct commits are resolved distinctly — the key is the commit", () => {
-    const asked: string[] = [];
-    const register: ForgottenRegister = {
-      entries: [
-        { id: "forgotten.a", evicted_paths: ["a.md"], recoverable_at: "1111" },
-        { id: "forgotten.b", evicted_paths: ["b.md"], recoverable_at: "2222" },
-      ],
-      citation_allowlist: [],
-    };
-    const resolve = memoizeResolver((commit) => {
-      asked.push(commit);
-      return commit === "1111" ? ["a.md"] : ["README.md"];
-    });
-
-    const findings = findWildForgetting(register, resolve);
-    expect(asked).toEqual(["1111", "2222"]);
-    expect(findings).toHaveLength(1);
-    expect(findings[0]?.entry).toBe("forgotten.b");
   });
 });
 

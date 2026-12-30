@@ -34,15 +34,9 @@
  * the count is printed so that zero is visible as zero.
  */
 
-/**
- * Repositories excluded by name, with the reason. The hub was archived
- * read-only by the owner on 2026-07-30 (ADR-0020, gate-acceptance-log line
- * 3.8): its workflow still carries the pre-migration URL and CANNOT be
- * amended. Sweeping it would make this gate permanently red for a state that
- * no commit can fix. Its history is evidence, not a living source.
- */
-export const ARCHIVED_EXCLUSIONS: ReadonlyMap<string, string> = new Map([
-  ["libre-ai/libre-ai", "hub archived read-only on 2026-07-30 — workflow no longer amendable"],
+/** Repositories the canonical source may never point at again, with the reason. */
+export const RETIRED_SOURCES: ReadonlyMap<string, string> = new Map([
+  ["libre-ai/libre-ai", "hub monorepo retired"],
 ]);
 
 export interface DeclaredSource {
@@ -222,7 +216,7 @@ export function verifyCanonical(policy: CanonicalPolicy): string[] {
       failures.push(`toolchains/bun.json: ${field} is empty — the canonical source is undeclared`);
       continue;
     }
-    for (const [repository, reason] of ARCHIVED_EXCLUSIONS) {
+    for (const [repository, reason] of RETIRED_SOURCES) {
       if (!value.includes(`/${repository}/`)) continue;
       failures.push(
         `toolchains/bun.json: ${field} points at ${repository} (${reason}) — the canonical source must be a living repository`,
@@ -423,12 +417,13 @@ async function fetchWorkflowsForFleet(
 }
 
 export function selectToolchainTargets(
-  repositories: readonly Pick<InventoryEntry, "repository" | "visibility">[],
+  repositories: readonly Pick<InventoryEntry, "repository" | "visibility" | "lifecycle">[],
 ): string[] {
+  // An archived repository is read-only: its workflows run no more and cannot
+  // be amended, so a later toolchain move must not turn this gate red on them.
   return repositories
-    .filter(isPublicCrossRepositoryTarget)
-    .map((entry) => entry.repository)
-    .filter((repository) => !ARCHIVED_EXCLUSIONS.has(repository));
+    .filter((entry) => entry.lifecycle === "active" && isPublicCrossRepositoryTarget(entry))
+    .map((entry) => entry.repository);
 }
 
 if (import.meta.main) {
@@ -508,9 +503,6 @@ if (import.meta.main) {
       ? { asserted: 0, failures: [] as string[] }
       : verifySources(sources, canonical);
   const cargoDenyVerdict = verifyCargoDenySources(cargoDenySources, cargoDeny);
-  const excluded = [...ARCHIVED_EXCLUSIONS]
-    .map(([repository, reason]) => `${repository} (${reason})`)
-    .join(", ");
   if (
     verdict.failures.length > 0 ||
     cargoDenyVerdict.failures.length > 0 ||
@@ -525,6 +517,6 @@ if (import.meta.main) {
     process.exit(1);
   }
   console.log(
-    `Toolchain source verified: ${verdict.asserted} workflow declarations across ${inspected} repositories match toolchains/bun.json; ${cargoDenyVerdict.asserted} cargo-deny workflow declarations match toolchains/cargo-deny.json (cargo-deny ${cargoDeny.version}, ${Object.keys(cargoDeny.platforms).length} platforms pinned) (${unreadable} without a readable workflow directory; excluded: ${excluded})`,
+    `Toolchain source verified: ${verdict.asserted} workflow declarations across ${inspected} repositories match toolchains/bun.json; ${cargoDenyVerdict.asserted} cargo-deny workflow declarations match toolchains/cargo-deny.json (cargo-deny ${cargoDeny.version}, ${Object.keys(cargoDeny.platforms).length} platforms pinned) (${unreadable} without a readable workflow directory)`,
   );
 }

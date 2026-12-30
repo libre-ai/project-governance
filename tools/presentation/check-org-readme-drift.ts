@@ -50,7 +50,7 @@ import {
   type BrandLanguage,
   renderOrgBrandIntro,
 } from "./render-org-brand-intro";
-import { renderOrgSection, summarizeMigration } from "./render-org-readme";
+import { renderOrgSection } from "./render-org-readme";
 
 function countOccurrences(haystack: string, needle: string): number {
   return haystack.split(needle).length - 1;
@@ -196,15 +196,13 @@ export async function readLiveState(): Promise<LiveState | LiveStateFailure> {
     cards.push(parseYaml(text));
   }
 
-  const migrationText = fetchFromGitHub("libre-ai/libre-ai", "ecosystem/migration-index.v1.yaml");
-  if (migrationText === null) unreadable.push("libre-ai/libre-ai: migration index unreadable");
   const readme = fetchFromGitHub("libre-ai/.github", PROFILE_README_PATHS.en);
   if (readme === null) unreadable.push(`libre-ai/.github: ${PROFILE_README_PATHS.en} unreadable`);
   const frenchReadme = fetchFromGitHub("libre-ai/.github", PROFILE_README_PATHS.fr);
   if (frenchReadme === null) {
     unreadable.push(`libre-ai/.github: ${PROFILE_README_PATHS.fr} unreadable`);
   }
-  if (migrationText === null || readme === null || frenchReadme === null || unreadable.length > 0) {
+  if (readme === null || frenchReadme === null || unreadable.length > 0) {
     return { unreadable };
   }
 
@@ -217,7 +215,7 @@ export async function readLiveState(): Promise<LiveState | LiveStateFailure> {
   ).json()) as PublicBrandProjection;
   return {
     readmes: { en: readme, fr: frenchReadme },
-    freshSection: renderOrgSection(liveStatus, summarizeMigration(migrationText)),
+    freshSection: renderOrgSection(liveStatus),
     freshIntros: {
       en: renderOrgBrandIntro(brandProjection, "en"),
       fr: renderOrgBrandIntro(brandProjection, "fr"),

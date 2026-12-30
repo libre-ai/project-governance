@@ -88,11 +88,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bun ecosystem/check-fleet-versions.ts
-      - name: Every hub path has a destination, replacement or eviction
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bun ecosystem/check-hub-orphans.ts
       # The toolchain source is a fleet value with a single live declaration
       # (toolchains/bun.json). Checking it per-repository is impossible: each
       # repository reads that declaration through its PINNED git-dep, so a

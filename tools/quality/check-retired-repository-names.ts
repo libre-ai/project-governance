@@ -98,9 +98,6 @@ export const RETIRED_REPOSITORY_NAMES = [
   "personal-knowledge-notebook",
 ] as const;
 
-// `libre-ai` itself is absent by design: the hub is archived read-only, not
-// retired, and `ecosystem/FORGOTTEN.yaml` anchors its recovery commits there. It
-// is also not a donor of the archive above, so the derivation never proposes it.
 //
 // `website` was held out on the ground ADR-0020 §2.4 records for the TOOLING
 // list — a name regularised rather than retired — and the exclusion does not

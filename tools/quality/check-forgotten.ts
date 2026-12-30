@@ -8,7 +8,9 @@
 //   2. anti-citation — a tracked file that names an evicted path, outside the
 //      register's own allow-list, which would resurrect it by reference;
 //   3. anti-wild-forgetting — an entry whose `recoverable_at` does not resolve, or
-//      resolves to a commit that does not actually carry the evicted paths.
+//      resolves to a commit that does not actually carry the evicted paths. An
+//      entry that declares an `external_bundle` is the exception: its commit is
+//      held outside this repository and this guard does not verify it.
 //
 // Rule 3 is why eviction is not destruction: every entry must prove where its content
 // still lives before the register is allowed to claim it forgotten.
@@ -20,6 +22,8 @@ export interface ForgottenEntry {
   id: string;
   evicted_paths: readonly string[];
   recoverable_at: string;
+  /** Git bundle outside the repository that holds `recoverable_at`; never read here. */
+  external_bundle?: { location: string; sha256: string };
   /** Files the eviction removed, declared by the register: the volume one entry stands for. */
   file_count?: number;
 }
@@ -27,8 +31,6 @@ export interface ForgottenEntry {
 export interface ForgottenRegister {
   entries: readonly ForgottenEntry[];
   citation_allowlist: readonly string[];
-  /** Repository whose history anchors recoverable_at commits (hub archive since ADR-0020). */
-  anchor_repository?: string;
 }
 
 export interface Finding {
@@ -92,18 +94,13 @@ export function findForbiddenCitations(
 /** Resolves a commit to the paths it carries, or null when the object is absent. */
 export type TreeResolver = (commit: string) => readonly string[] | null;
 
-/**
- * Sentinel tree a resolver may return when the declared anchor repository is
- * unreachable (offline): presence is UNVERIFIED, not absent — the carries
- * check is skipped, and CI (which always has the network) verifies for real.
- */
-export const OFFLINE_UNVERIFIED = "__offline_unverified__";
-
 export function findWildForgetting(register: ForgottenRegister, resolve: TreeResolver): Finding[] {
   const findings: Finding[] = [];
   for (const entry of register.entries) {
     const tree = resolve(entry.recoverable_at);
     if (tree === null) {
+      const bundle = entry.external_bundle;
+      if (bundle?.location && /^[0-9a-f]{64}$/.test(bundle.sha256)) continue;
       findings.push({
         rule: "wild-forgetting",
         entry: entry.id,
@@ -111,7 +108,6 @@ export function findWildForgetting(register: ForgottenRegister, resolve: TreeRes
       });
       continue;
     }
-    if (tree.includes(OFFLINE_UNVERIFIED)) continue;
     for (const evicted of entry.evicted_paths) {
       const prefix = evicted.endsWith("/") ? evicted : `${evicted}/`;
       const carried = tree.some((path) => path === needle(evicted) || path.startsWith(prefix));
@@ -125,28 +121,6 @@ export function findWildForgetting(register: ForgottenRegister, resolve: TreeRes
     }
   }
   return findings;
-}
-
-/**
- * Wraps a resolver so each commit is resolved once.
- *
- * Measured on the register of 2026-10-08: four entries, three of them anchored
- * on the same commit, and the anchor repository is remote since the governance
- * split — so the gate issued three identical `gh api` calls to one URL. The key
- * is the commit and nothing else: a key that also carried the repository, or
- * the entry, would let one entry's tree answer for another entry's anchor and
- * hide an anchor that has become irresolvable.
- */
-export function memoizeResolver(resolve: TreeResolver): TreeResolver {
-  const seen = new Map<string, readonly string[] | null>();
-  return (commit) => {
-    const cached = seen.get(commit);
-    if (cached !== undefined) return cached;
-    if (seen.has(commit)) return null;
-    const resolved = resolve(commit);
-    seen.set(commit, resolved);
-    return resolved;
-  };
 }
 
 export const REGISTER_PATH = "ecosystem/FORGOTTEN.yaml";
@@ -203,7 +177,9 @@ export function buildReport(register: ForgottenRegister, findings: readonly Find
         entry.id,
         true,
         `${entry.evicted_paths.length} evicted path(s)${files} stay out of the tree, uncited, and ` +
-          `recoverable at ${entry.recoverable_at.slice(0, 8)}`,
+          (entry.external_bundle === undefined
+            ? `recoverable at ${entry.recoverable_at.slice(0, 8)}`
+            : `held outside the repository at ${entry.recoverable_at.slice(0, 8)} (not verified here)`),
       );
       continue;
     }
@@ -267,7 +243,6 @@ export function parseRegister(source: string): ForgottenRegister {
   return {
     entries: parsed.entries,
     citation_allowlist: parsed.citation_allowlist ?? [],
-    anchor_repository: parsed.anchor_repository,
   };
 }
 
@@ -285,43 +260,19 @@ if (import.meta.main) {
     readable.map(async (path) => ({ path, text: await Bun.file(path).text() })),
   );
 
-  // Local history first; since the governance split (ADR-0020) the anchors
-  // may live in the hub archive — resolve them through the GitHub API when
-  // `anchor_repository` is declared. Offline (or without `gh`), remote
-  // verification is skipped with an explicit warning: CI has the network
-  // and always verifies for real.
-  const resolveOnce: TreeResolver = (commit) => {
+  const resolveCommit: TreeResolver = (commit) => {
     const probe = Bun.spawnSync(["git", "cat-file", "-e", `${commit}^{commit}`]);
-    if (probe.exitCode === 0) {
-      return new TextDecoder()
-        .decode(Bun.spawnSync(["git", "ls-tree", "-r", "--name-only", commit]).stdout)
-        .split("\n")
-        .filter(Boolean);
-    }
-    const anchor = register.anchor_repository;
-    if (anchor === undefined) return null;
-    const remote = Bun.spawnSync([
-      "gh",
-      "api",
-      `repos/${anchor}/git/trees/${commit}?recursive=1`,
-      "--jq",
-      ".tree[].path",
-    ]);
-    if (remote.exitCode === 0) {
-      return new TextDecoder().decode(remote.stdout).split("\n").filter(Boolean);
-    }
-    const stderr = new TextDecoder().decode(remote.stderr);
-    if (/HTTP 4\d\d/.test(stderr)) return null;
-    console.warn(
-      `WARN: recoverable_at ${commit} not resolvable offline (anchor ${anchor} unreachable) — CI verifies with the network.`,
-    );
-    return [OFFLINE_UNVERIFIED];
+    if (probe.exitCode !== 0) return null;
+    return new TextDecoder()
+      .decode(Bun.spawnSync(["git", "ls-tree", "-r", "--name-only", commit]).stdout)
+      .split("\n")
+      .filter(Boolean);
   };
 
   const findings = [
     ...findResurrections(register, tracked),
     ...findForbiddenCitations(register, files),
-    ...findWildForgetting(register, memoizeResolver(resolveOnce)),
+    ...findWildForgetting(register, resolveCommit),
   ];
 
   const report = buildReport(register, findings);

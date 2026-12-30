@@ -10,9 +10,8 @@
  * `check-dependabot-conformance.ts` imported four of them from
  * `check-context-conformance.ts`, making one gate depend on another gate.
  *
- * Why these four and not the REST wrapper: `ghWithRetry` exists in three
- * genuinely different forms across the gates (`Bun.spawnSync` in
- * `check-hub-orphans.ts`, inline `Bun.spawn` in `check-toolchain-source.ts`,
+ * Why these four and not the REST wrapper: `ghWithRetry` exists in
+ * genuinely different forms across the gates (inline `Bun.spawn` in `check-toolchain-source.ts`,
  * an extracted async `ghRaw` in `check-context-conformance.ts`, with two
  * different argument types and two different 404 tests). Collapsing them
  * would be a behaviour change, not an extraction, so each keeps its own

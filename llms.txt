@@ -1,6 +1,6 @@
 # Libre AI
 
-> Libre AI is an open-source, sovereignty-focused software lab whose portfolio is built by AI agents under a governed, evidence-first method; no product is released yet, every claim maps to a verifiable artifact, and the method itself is the first product. Since the general activation of 2026-07-28 (ADR-0020) the constellation has two authorities — `libre-ai/project-governance` for doctrine, invariants, the ecosystem index and evidence, `libre-ai/schemas-and-contracts` for the canonical contracts (both admitted under their long names by the consolidation of 2026-10-07, ADR-0041, which retired the short-name generation) — while the former hub `libre-ai/libre-ai` has been a read-only archive since 2026-07-30 and is never a living source.
+> Libre AI is an open-source, sovereignty-focused software lab whose portfolio is built by AI agents under a governed, evidence-first method; no product is released yet, every claim maps to a verifiable artifact, and the method itself is the first product. Since the general activation of 2026-07-28 (ADR-0020) the constellation has two authorities — `libre-ai/project-governance` for doctrine, invariants, the ecosystem index and evidence, `libre-ai/schemas-and-contracts` for the canonical contracts (both admitted under their long names by the consolidation of 2026-10-07, ADR-0041, which retired the short-name generation) — and the former hub monorepo is retired.
 
 Working language of the repositories is French; agent-facing surfaces are in English. Documentation is CC-BY-4.0, software is EUPL-1.2 or Apache-2.0 by surface.
 
@@ -52,13 +52,6 @@ A repository's own state is never declared centrally: it lives in the `project.v
 - [The method](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/docs/positioning/method.md): the governed cycle, the closed human-touch surface, numbered autonomy ceilings, in-service versus specified-pending
 - [The evidence](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/docs/positioning/evidence.md): claim-type to artifact to verification-command table, unfavourable numbers included
 - [Non-goals](https://raw.githubusercontent.com/libre-ai/project-governance/HEAD/docs/positioning/non-goals.md): what Libre AI is not, and factual one-line distinctions from neighbouring organizations
-
-## Archive
-
-- [libre-ai/libre-ai](https://github.com/libre-ai/libre-ai): the dismantled hub, read-only since 2026-07-30. It holds its own history and the two registers below, and is never citable as a living source
-- [Archive agent rules](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/AGENTS.md): what the archive still owns and the rules for touching it — no resurrection of a migrated path, no history rewrite
-- [Migration index](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/ecosystem/migration-index.v1.yaml): destination, first carrying commit and last verified-green commit for every path that lived in the hub — the map from a dead path to its living owner
-- [Forgetting register](https://raw.githubusercontent.com/libre-ai/libre-ai/HEAD/ecosystem/FORGOTTEN.yaml): evicted content, recoverable at the recorded commits and never citable as a living source
 
 ## Optional
 

@@ -98,14 +98,6 @@ repositories:
     lifecycle: active
     owns:
       - sanitized non-authoritative product research
-  - repository: libre-ai/libre-ai
-    card: ecosystem/cards/libre-ai.project.v1.yaml
-    role: hub
-    layer: moyeu
-    visibility: public
-    lifecycle: archived # acte proprietaire du 2026-07-30
-    owns:
-      - its own history only; never a living source
 notes:
   - The short-name generation (38 repositories) is preserved as verified
     archive bundles with a real-clone restore proof; retiring its references

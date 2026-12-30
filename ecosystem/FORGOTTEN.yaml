@@ -14,13 +14,6 @@
 
 version: 1
 
-# Where `recoverable_at` commits resolve. Since the governance split
-# (ADR-0020), this repository's history is a filtered rewrite: the anchors
-# live in the hub archive, and the guard resolves them there (GitHub API)
-# when they are absent locally. Offline, that verification is explicitly
-# skipped with a warning — CI always has the network and always verifies.
-anchor_repository: libre-ai/libre-ai
-
 entries:
   - id: forgotten.website-cdc-bmad
     evicted_paths:
@@ -37,6 +30,9 @@ entries:
     decided_on: 2026-07-28
     adr: ADR-0019
     recoverable_at: 67571bf00593073d3bb121a7a08536f83b7c76b2
+    external_bundle:
+      location: sauvegardes-depots/libre-ai__libre-ai-2026-12-30.bundle
+      sha256: e60d688c60f5a074cbb79748855ea838ed0799226bf82d2317786aa187530834
     external_capture:
       location: archives/pre-purge-2026-07-28/website-inputs-subtree.tar.gz
       sha256: fc75c51565441fcd335ca7f9c64165c47360e3d7c58e4f8cbb2a60dc86facf40
@@ -61,6 +57,9 @@ entries:
     decided_on: 2026-07-28
     adr: ADR-0019
     recoverable_at: 67571bf00593073d3bb121a7a08536f83b7c76b2
+    external_bundle:
+      location: sauvegardes-depots/libre-ai__libre-ai-2026-12-30.bundle
+      sha256: e60d688c60f5a074cbb79748855ea838ed0799226bf82d2317786aa187530834
 
   - id: forgotten.legacy-reference-parity
     evicted_paths:
@@ -76,6 +75,9 @@ entries:
     decided_on: 2026-07-28
     adr: ADR-0019
     recoverable_at: 67571bf00593073d3bb121a7a08536f83b7c76b2
+    external_bundle:
+      location: sauvegardes-depots/libre-ai__libre-ai-2026-12-30.bundle
+      sha256: e60d688c60f5a074cbb79748855ea838ed0799226bf82d2317786aa187530834
 
   - id: forgotten.migration-drift-gate
     evicted_paths:
@@ -101,7 +103,6 @@ entries:
     adr: ADR-0041
     recoverable_at: 2cbf6e58e0f1e8e080354c302c523eb5206c9049
     survives_as:
-      - ecosystem/check-hub-orphans.ts
       - ecosystem/migration-index.v1.yaml
 
   - id: forgotten.bun-snapshot-verifier

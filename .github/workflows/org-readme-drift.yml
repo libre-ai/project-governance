@@ -40,7 +40,7 @@ jobs:
           echo "$RUNNER_TEMP/bun-linux-x64" >> "$GITHUB_PATH"
       - name: Verify exact CI Bun revision
         run: test "$(bun --revision)" = "1.4.0-canary.1+57f349f63"
-      # Reads every declared card, the hub's migration index and the live
+      # Reads every declared card and the live
       # .github README over `gh api` — no `bun install` needed.
       - name: Compare a fresh render against the published org README
         run: bun tools/presentation/check-org-readme-drift.ts

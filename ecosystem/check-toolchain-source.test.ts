@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
 
 import {
-  ARCHIVED_EXCLUSIONS,
   buildWorkflowsTreeQuery,
   CARGO_DENY_KEYS,
   type CanonicalToolchain,
   extractDeclaredSources,
   parseWorkflowsTreeBatchResponse,
   parseWorkflowsTreeNode,
+  RETIRED_SOURCES,
   readCanonical,
   readCanonicalCargoDeny,
   selectToolchainTargets,
@@ -16,11 +16,12 @@ import {
   verifySources,
 } from "./check-toolchain-source";
 
-test("selectToolchainTargets excludes private repositories before remote fetch", () => {
+test("selectToolchainTargets excludes private and archived repositories before remote fetch", () => {
   expect(
     selectToolchainTargets([
-      { repository: "libre-ai/public", visibility: "public" },
-      { repository: "libre-ai/product-research", visibility: "private" },
+      { repository: "libre-ai/public", visibility: "public", lifecycle: "active" },
+      { repository: "libre-ai/hidden", visibility: "private", lifecycle: "active" },
+      { repository: "libre-ai/frozen", visibility: "public", lifecycle: "archived" },
     ]),
   ).toEqual(["libre-ai/public"]);
 });
@@ -193,13 +194,9 @@ describe("verifyCanonical", () => {
   });
 });
 
-describe("ARCHIVED_EXCLUSIONS", () => {
-  test("the archived hub is excluded by name and carries its reason", () => {
-    expect(ARCHIVED_EXCLUSIONS.get("libre-ai/libre-ai")).toContain("archived");
-  });
-
-  test("nothing else is excluded — every living repository is swept", () => {
-    expect([...ARCHIVED_EXCLUSIONS.keys()]).toEqual(["libre-ai/libre-ai"]);
+describe("RETIRED_SOURCES", () => {
+  test("the retired hub is named with its reason", () => {
+    expect(RETIRED_SOURCES.get("libre-ai/libre-ai")).toContain("retired");
   });
 });
 

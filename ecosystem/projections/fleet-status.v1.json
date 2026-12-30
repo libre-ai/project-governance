@@ -49,18 +49,6 @@
       "confidence": "medium",
       "exposure": "usable-verifiable",
       "last_verified_on": "2026-07-30"
-    },
-    {
-      "repository": "libre-ai/libre-ai",
-      "project": "libre-ai",
-      "kind": "authority",
-      "layer": "moyeu",
-      "summary": "L'archive du hub — histoire intégrale, index de migration et registre d'oubli (jalon γ complet, ADR-0020).",
-      "display": "100 % du périmètre actuellement déclaré",
-      "maturity": "usable",
-      "confidence": "high",
-      "exposure": "usable-verifiable",
-      "last_verified_on": "2026-07-30"
     }
   ]
 }

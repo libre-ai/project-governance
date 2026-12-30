@@ -46,7 +46,6 @@ compte 19 entrées.
 | `pipeau`                         | `standalone-tool`             | transverse | absent de `portfolio.v1.json` (§17)                                         |
 | `.github`                        | `org-profile`                 | transverse | Libre AI                                                                    |
 | `product-research`               | `administrative-private`      | transverse | absent de `portfolio.v1.json` (dépôt privé hors portfolio, §13)             |
-| `libre-ai`                       | `hub` (`lifecycle: archived`) | moyeu      | absent de `portfolio.v1.json` (archive en lecture seule)                    |
 
 Pour six entrées (`project-governance`, `project-website`, `.github`,
 `application-development-toolkit`, `artifact-verification`,

@@ -22,15 +22,6 @@
       "card": "project.v1.yaml"
     },
     {
-      "repository": "libre-ai/libre-ai",
-      "name": "libre-ai",
-      "layer": "moyeu",
-      "role": "hub",
-      "visibility": "public",
-      "lifecycle": "archived",
-      "card": "ecosystem/cards/libre-ai.project.v1.yaml"
-    },
-    {
       "repository": "libre-ai/pipeau",
       "name": "pipeau",
       "layer": "transverse",

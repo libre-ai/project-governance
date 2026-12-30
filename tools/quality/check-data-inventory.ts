@@ -54,8 +54,7 @@ import { readGit } from "./git-diff";
  *
  *    It reads top-level bindings of TypeScript and Python only. The bindings
  *    indented in a function body, read one by one on 2026-10-26, were locals
- *    built from a data file, a flag or a count. On 2026-10-26 the command gives
- *    40 hits in 24 files. 13 of them are not allowlists (paths without a
+ *    built from a data file, a flag or a count. On 2026-10-26, 13 of its hits are not allowlists (paths without a
  *    directory are under tools/quality/):
  *    - they name a data file: ALLOWLIST_PATH of
  *      ecosystem/check-web-headers.ts, EXEMPTIONS_PATH of check-refusals.ts,
@@ -68,10 +67,9 @@ import { readGit } from "./git-diff";
  *      EXEMPT_VALUE of check-work-package-link.ts, ALLOWANCE_MARKER of
  *      check-resolved-refs.ts, LINE_EXEMPTION_MARKER of check-secret-scan.ts;
  *    - it matches by accident: SHALLOW_REFUSAL of work-package-ports.ts.
- *    The other 27, in 16 files, are the allowlists:
+ *    The others are the allowlists:
  *    - ecosystem/check-context-conformance.ts: ORG_PROFILE_EXEMPTION;
- *    - ecosystem/check-hub-orphans.ts: ARCHIVE_RESIDUALS, RESIDUAL_PREFIXES;
- *    - ecosystem/check-toolchain-source.ts: ARCHIVED_EXCLUSIONS;
+ *    - ecosystem/check-toolchain-source.ts: RETIRED_SOURCES;
  *    - ecosystem/check-truth-drift.ts: PRIVATE_SKIP (empty today);
  *    - ecosystem/check-web-headers.ts: IGNORED_SEGMENT;
  *    - check-empty-allowances.ts: DECLARED_ALLOWANCES, SUBJECT_NOT_CALLER;
