@@ -1,3 +1,0 @@
-[patch.crates-io]
-aes = { path = "third_party/aes" }
-other = { git = "https://github.com/someone-else/other", branch = "main" }
