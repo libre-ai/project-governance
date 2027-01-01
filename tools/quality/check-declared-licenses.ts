@@ -4,18 +4,17 @@
  * A publishable package states its licence twice: once to consumers, in the
  * manifest `license` field, and once to the repository, through the REUSE
  * annotations that `reuse spdx` resolves per file. Nothing compared the two.
- * `packages/ui` declared `"license": "Apache-2.0"` to npm consumers while REUSE
- * attributed it `EUPL-1.2` — a reciprocity mismatch, not a cosmetic one — and
- * every required check stayed green for the whole time it was published that
- * way. `reuse lint` cannot see it: it verifies that each file *has* an
+ * A package once declared `"license": "Apache-2.0"` to npm consumers while
+ * REUSE attributed it `EUPL-1.2` — a reciprocity mismatch, not a cosmetic one —
+ * and every required check stayed green for the whole time it was published
+ * that way. `reuse lint` cannot see it: it verifies that each file *has* an
  * unambiguous licence, never that a manifest restates the same one.
  *
- * Authority is not symmetric between the two statements. LICENSING.md
- * ("Machine-readable precedence") gives it to the SPDX notice, then to the
- * closest `REUSE.toml` annotation, then to the first-party `EUPL-1.2` default.
- * The manifest field appears nowhere in that order: it restates a grant, it
- * cannot make one. A mismatch is therefore always a defect in the manifest's
- * claim, and this gate treats the REUSE resolution as the reference.
+ * Authority is not symmetric between the two statements. REUSE gives it to
+ * the SPDX notice of a file, then to the closest `REUSE.toml` annotation. The
+ * manifest field appears nowhere in that order: it restates a grant, it cannot
+ * make one. A mismatch is therefore always a defect in the manifest's claim,
+ * and this gate treats the REUSE resolution as the reference.
  *
  * A package that intentionally carries several file-level grants uses npm's
  * `SEE LICENSE IN <file>` form. The referenced tracked regular file must list
@@ -37,12 +36,11 @@
  * renamed directory or a broken scan turns it red instead of passing on an
  * empty set — the failure mode that let the original defect through.
  *
- * Editorial prose is deliberately not compared. LICENSING.md ("Documentation
- * and executable examples") licenses editorial documentation `CC-BY-4.0`
- * repository-wide, so a Markdown file resolved to `CC-BY-4.0` is doctrine
- * conformant and says nothing about the licence of the software the manifest
- * describes; comparing it would make almost every package look mixed and the
- * gate would be trained away. The skipped count is printed per package, never
+ * Editorial prose is deliberately not compared. The repositories license
+ * their documentation `CC-BY-4.0`, so a Markdown file resolved to `CC-BY-4.0`
+ * says nothing about the licence of the software the manifest describes;
+ * comparing it would make almost every package look mixed and the gate would
+ * be trained away. The skipped count is printed per package, never
  * hidden. This is a rule about a licence class, not about a package: any other
  * file — a source under a documentation licence, a Markdown file under a third
  * licence — is compared like the rest, and no package is ever exempted.
@@ -208,7 +206,7 @@ function licenseDocumentPath(target: PublishableTarget, relativePath: string): s
   return target.directory === "." ? relativePath : posix.join(target.directory, relativePath);
 }
 
-/** Doctrine-conformant editorial prose: Markdown resolved to the documentation licence. */
+/** Editorial prose: Markdown resolved to the documentation licence. */
 export function isEditorialProse(path: string, licenses: readonly string[]): boolean {
   return path.endsWith(".md") && licenses.length === 1 && licenses[0] === EDITORIAL_LICENSE;
 }
@@ -256,8 +254,8 @@ export interface CargoManifest {
 /**
  * A crate engages consumers unless it opts out with `publish = false` or an
  * empty registry list, the two forms cargo honours. Vendored third-party trees
- * are out of scope: LICENSING.md ("Third-party material") keeps their upstream
- * licence, and Libre AI does not publish them.
+ * are out of scope: they keep their upstream licence, and Libre AI does not
+ * publish them.
  */
 export function classifyCargoManifest(
   manifestPath: string,
@@ -311,11 +309,9 @@ export function filesOwnedBy(
   const nested = manifestDirectories
     .filter((candidate) => candidate !== directory && `${candidate}/`.startsWith(prefix))
     .map((candidate) => `${candidate}/`);
-  // Vendored third-party trees are out of scope for FILES exactly as they
-  // are for manifests (LICENSING.md keeps their upstream licence and the
-  // published tarball never embarks them): since the repository split, a
-  // publishable package can BE the repository root and carry a
-  // third_party/ tree beside its sources.
+  // Vendored third-party trees are out of scope for files exactly as they
+  // are for manifests: a publishable package can be the repository root and
+  // carry a third_party/ tree beside its sources.
   const thirdParty = `${prefix}third_party/`;
   return attributions.filter(
     (file) =>
@@ -511,7 +507,7 @@ if (import.meta.main) {
     console.error("Declared-vs-effective licence gate: CANNOT SEARCH");
     console.error(`  \`reuse spdx\` could not be run: ${(error as Error).message}`);
     console.error(
-      "  install the pinned toolchain: pip install -r tools/licensing/requirements.txt",
+      "  install the pinned toolchain: uv pip install --requirement tools/licensing/requirements.txt",
     );
     process.exit(1);
   }
@@ -568,8 +564,8 @@ if (import.meta.main) {
   const failures: string[] = [];
   // Zero manifests discovered means the gate lost its inputs (wrong cwd, broken
   // scan) and cannot prove anything. Zero PUBLISHABLE packages while private
-  // manifests were discovered and classified is the legitimate state of an
-  // authority repository (ADR-0020): there is simply nothing to prove here.
+  // manifests were discovered and classified is a legitimate state, the one
+  // of this repository: there is nothing to prove.
   if (targets.length === 0 && bunManifests.length === 0 && cargoManifests.length === 0) {
     failures.push(
       "examined 0 publishable packages — the gate lost its inputs and cannot prove anything",
@@ -589,22 +585,15 @@ if (import.meta.main) {
     }
   }
 
-  const { concludeGate, GateReport } = await import("./gate-report");
-  const report = new GateReport();
-  for (const failure of failures) {
-    const colon = failure.indexOf(":");
-    report.check(colon > 0 ? failure.slice(0, colon) : failure, false, failure);
-  }
-  if (failures.length === 0) {
-    report.check(
-      "publishable manifests",
-      true,
-      `${targets.length} publishable target(s) restate the licence REUSE resolves (${bunManifests.length + cargoManifests.length} manifests classified, ${excluded.length} excluded)`,
-    );
-  } else {
+  if (failures.length > 0) {
+    for (const failure of failures) console.error(`Declared licences: ${failure}`);
     console.error(
-      "REUSE is authoritative (LICENSING.md, machine-readable precedence): correct the manifest, or change the grant in REUSE.toml if the permissive claim is the intended one.",
+      "REUSE is authoritative: correct the manifest, or change the grant in REUSE.toml if the manifest states the intended licence.",
     );
+    console.error(`Declared licences failed: ${failures.length} finding(s).`);
+    process.exit(1);
   }
-  concludeGate("Declared licences", report);
+  console.log(
+    `Declared licences verified: ${targets.length} publishable target(s) restate the licence REUSE resolves (${bunManifests.length + cargoManifests.length} manifest(s) classified, ${excluded.length} excluded).`,
+  );
 }
