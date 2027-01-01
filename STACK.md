@@ -14,11 +14,11 @@ Avec quoi on construit ici. Une brique entre parce qu'une application en a besoi
 | Besoin | Choix | Statut | Écarté, et pourquoi |
 | --- | --- | --- | --- |
 | Langage | TypeScript strict | Obligatoire | Rust partout : voir plus bas |
-| Exécution, paquets, essais, assemblage | Bun, version épinglée | Obligatoire | Node, npm et un assembleur : trois outils pour un |
+| Exécution, paquets, essais, assemblage | Bun, même version dans `packageManager` et dans l'image | Obligatoire | Node, npm et un assembleur : trois outils pour un |
 | Format et lint | Biome | Obligatoire | oxlint et oxfmt seuls : ils ne contrôlent ni le HTML ni le CSS |
-| Promesse oubliée, dans un produit | oxlint avec les types, deux règles : `no-floating-promises`, `no-misused-promises` | À confirmer | Biome seul : il manque les promesses rendues par une bibliothèque |
-| Format publié ou échangé | JSON Schema, validateur généré à la construction par Ajv | Obligatoire | Ajv à l'exécution : plus gros, et il génère du code, ce qu'une extension interdit |
-| Donnée qui entre, usage interne | Valibot | À confirmer | Zod : plusieurs fois plus gros dans un navigateur ; gardé seulement là où le SDK MCP l'impose |
+| Promesse oubliée, dans un produit | oxlint avec les types, deux règles : `no-floating-promises`, `no-misused-promises` | Obligatoire | Biome seul : il manque les promesses rendues par une bibliothèque |
+| Format que d'autres programmes lisent, décrit par un document publié | JSON Schema, validateur généré à la construction par Ajv | Obligatoire | Ajv à l'exécution : plus gros, et il génère du code, ce qu'une extension interdit |
+| Donnée qui entre, corps d'une requête compris | Valibot | Par défaut | Zod : plusieurs fois plus gros dans un navigateur ; gardé seulement là où le SDK MCP l'impose |
 
 Une application n'a qu'une bibliothèque de validation interne : si le SDK MCP y impose Zod, elle emploie Zod partout.
 
@@ -30,14 +30,14 @@ Une application n'a qu'une bibliothèque de validation interne : si le SDK MCP y
 | Page sans état | HTML servi tel quel, TypeScript pour le nécessaire | Par défaut | un cadre d'interface |
 | Écran à forte édition | React, rendu dans le navigateur ou par le serveur | À confirmer | un second moteur de gabarits |
 | Styles | CSS, couleurs et espacements en variables | Par défaut | Tailwind : une étape et un vocabulaire de plus, sans besoin constaté |
-| Données, une machine | SQLite par `Bun.SQL` | À confirmer | un serveur de base pour une personne |
+| Données, une machine | SQLite par `Bun.SQL` | Par défaut | un serveur de base pour une personne |
 | Données, plusieurs personnes | PostgreSQL par `Bun.SQL`, migrations en fichiers SQL numérotés | À confirmer | Drizzle : le SQL reste à connaître, et la même interface sert les deux bases |
 | Recherche | plein texte de SQLite ou de PostgreSQL | À confirmer | un moteur de recherche à exploiter |
-| Session | identifiant aléatoire de 128 bits au moins ; cookie `Secure`, `HttpOnly`, `SameSite` ; en base, seulement son empreinte et son expiration ; renouvelé à la connexion, révocable | À confirmer | un jeton signé pour une seule application |
+| Session | identifiant aléatoire de 128 bits au moins ; cookie `Secure`, `HttpOnly`, `SameSite` ; en base, seulement son empreinte et son expiration ; renouvelé à la connexion, révocable par une déconnexion. Jeton porteur seulement si un contrat l'impose : gardé dans la mémoire de la page | À confirmer | un jeton signé pour une seule application |
 | Droits vérifiés par un second service | Biscuit | Rien | rouvrir quand ce second service existe |
-| Essais de bout en bout | Playwright sur Chromium, Firefox et WebKit | Par défaut | `Bun.WebView` : demande Chrome sous Linux, ne couvre pas les trois moteurs |
+| Essais de bout en bout | Playwright sur Chromium, Firefox et WebKit, dans son image Podman de même version : il ne tourne pas sous Bun | Par défaut | `Bun.WebView` : demande Chrome sous Linux, ne couvre pas les trois moteurs |
 
-Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, attributs des cookies, droits d'accès, contrôle CSRF sur chaque écriture (jeton lié à la session, secret fixé par la configuration), réponse 405, arrêt propre. La compression revient au frontal.
+Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, attributs des cookies, droits d'accès, contrôle CSRF sur chaque écriture (jeton lié à la session, secret fixé par la configuration), limite des essais de mot de passe, réponse 405, en-têtes sur sa propre réponse 413, arrêt propre. La compression revient au frontal.
 
 **Dépendance à Bun.** Plus on utilise ce qu'il fournit, plus il est difficile à quitter. Les appels à la base, aux fichiers et au réseau passent donc par un seul dossier ; le métier n'appelle jamais `Bun` directement.
 
@@ -50,9 +50,10 @@ Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes 
 | Sujet | Règle | Statut |
 | --- | --- | --- |
 | Moteur | Podman, sans privilèges d'administrateur, sans démon | Obligatoire |
-| Recette | fichier `Dockerfile`, image de base épinglée par empreinte ; construction en deux étapes pour une image d'application | Obligatoire |
-| Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et processus bornés | À confirmer |
-| Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | À confirmer |
+| Recette | fichier `Dockerfile` ; images de base épinglées par l'empreinte qui couvre toutes les architectures ; deux étapes pour une application : l'image complète de Bun construit et rejoue les contrôles, sa variante `distroless` exécute | Obligatoire |
+| Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et processus bornés au double environ de ce qui est mesuré sous charge | Par défaut |
+| Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | Par défaut |
+| Secrets | secret Podman monté en fichier ; une variable d'environnement seulement pour un essai | À confirmer |
 | Services de développement | `podman-compose`, ports ouverts sur `127.0.0.1` seulement | Par défaut |
 | Code ou modèle non fiable | conteneur sans réseau si possible, dépôt en lecture seule, aucun identifiant | Par défaut |
 | Installation chez soi | unité systemd par Quadlet | À confirmer |
@@ -129,6 +130,6 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 3. Lire la licence, dépendances comprises ; écarter ce qui ne tourne pas sans l'éditeur.
 4. Essayer trois candidats au plus dans l'application, avec « sans brique » parmi les options.
 5. Mesurer la taille et les dépendances ajoutées, le résultat sur les données de l'application, les lignes à changer pour la retirer.
-6. Modifier cette page et l'application dans le même mouvement.
+6. Modifier cette page et l'application dans le même mouvement. Une brique propre à une seule application suit les mêmes étapes, mais s'écrit dans son README.
 
 Une brique que plus aucun dépôt n'utilise sort de la page.
