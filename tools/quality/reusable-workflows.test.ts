@@ -119,8 +119,10 @@ describe("machine-local paths", () => {
   const script = workflowStep(
     "reusable-context-hygiene.yml",
     "context-hygiene",
-    "Machine-local paths and absolute symbolic links",
+    "Machine-local paths and symbolic links",
   ).then((step) => step.run as string);
+
+  const passed = "OK: no machine-local path, no symbolic link out of the repository.";
 
   interface Tree {
     readonly files?: Record<string, string | Uint8Array>;
@@ -134,6 +136,7 @@ describe("machine-local paths", () => {
       writeFileSync(join(directory, path), content);
     }
     for (const [path, target] of Object.entries(tree.links ?? {})) {
+      mkdirSync(dirname(join(directory, path)), { recursive: true });
       symlinkSync(target, join(directory, path));
     }
     git(directory, ["add", "--all"]);
@@ -150,10 +153,15 @@ describe("machine-local paths", () => {
     ["a Linux personal folder", "cd /home/alice/project"], // allow-local-path (fixture)
     ["a Linux personal folder in quotes", 'cwd: "/home/alice"'], // allow-local-path (fixture)
     ["a Linux personal folder in a list of paths", "PATH=/usr/bin:/home/alice/bin"], // allow-local-path (fixture)
+    ["an account name that starts with an accented letter", "cd /home/élise/project"], // allow-local-path (fixture)
     ["a macOS personal folder", "open /Users/alice/Documents/notes.md"], // allow-local-path (fixture)
     ["a file URL", "see file:///home/alice/report.html"], // allow-local-path (fixture)
+    ["a file URL that names localhost", "see file://localhost/home/alice/report.html"], // allow-local-path (fixture)
     ["the folder of root", "cache = /root/.cache/tool"], // allow-local-path (fixture)
+    ["the folder of root without a trailing slash", "cd /root"], // allow-local-path (fixture)
+    ["the folder of root in quotes", 'home: "/root"'], // allow-local-path (fixture)
     ["a Windows personal folder", "cd C:\\Users\\alice\\project"], // allow-local-path (fixture)
+    ["a Windows personal folder in capitals", "cd C:\\USERS\\alice"], // allow-local-path (fixture)
     ["a Windows personal folder escaped as in JSON", '"C:\\\\Users\\\\alice"'], // allow-local-path (fixture)
     ["a Windows personal folder with forward slashes", "D:/Users/alice/project"], // allow-local-path (fixture)
   ];
@@ -161,10 +169,10 @@ describe("machine-local paths", () => {
   for (const [label, line] of faultyLines) {
     test(`fails on ${label}`, async () => {
       const outcome = await check("faulty", { files: { "README.md": "clean\n", "notes.txt": `${line}\n` } });
+      expect(outcome.exitCode).toBe(1);
       expect(outcome.output).toContain(`notes.txt:1:${line}`);
       expect(outcome.output).toContain("::error::1 line(s) carry a machine-local path.");
       expect(outcome.output).not.toContain("OK:");
-      expect(outcome.exitCode).toBe(1);
     });
   }
 
@@ -174,11 +182,13 @@ describe("machine-local paths", () => {
     ["a URL whose path goes through Users", "https://example.org/Users/alice"],
     ["a URL whose path goes through root", "https://example.org/root/index.html"],
     ["a relative path through a folder named home", "src/home/index.ts"],
+    ["a relative path whose parent folder ends with an accented letter", "aré/home/alice and café/root"],
     ["a relative path from the current folder", "./home/alice/file"],
     ["an import alias", 'import Page from "@/home/Page";'],
     ["a path under a variable", "${workspace}/home/alice and $(pwd)/root/file"],
     ["a placeholder instead of an account name", "/home/<name> and /Users/$USER and C:\\Users\\<name>"],
     ["a closing XML tag", "<root><item/></root>"],
+    ["a folder whose name only starts like root", "/rootfs/etc and /root-cause and /root_dir"],
     ["a Windows folder that belongs to no account", "C:\\Program Files\\tool"],
     ["a lower-case route", "GET /users/42"],
   ];
@@ -186,8 +196,8 @@ describe("machine-local paths", () => {
   for (const [label, line] of soundLines) {
     test(`passes on ${label}`, async () => {
       const outcome = await check("sound", { files: { "notes.txt": `${line}\n` } });
-      expect(outcome.output).toContain("OK: no machine-local path, no absolute symbolic link.");
       expect(outcome.exitCode).toBe(0);
+      expect(outcome.output).toContain(passed);
     });
   }
 
@@ -208,28 +218,121 @@ describe("machine-local paths", () => {
     expect(outcome.exitCode).toBe(1);
   });
 
-  for (const [label, target] of [
-    ["a POSIX absolute target", "/etc/hostname"],
-    ["a Windows absolute target", "C:\\Windows\\notepad.exe"],
-  ] as const) {
-    test(`fails on a symbolic link with ${label}`, async () => {
-      const outcome = await check("absolute-link", {
-        files: { "README.md": "clean\n" },
-        links: { shortcut: target },
-      });
-      expect(outcome.output).toContain(`shortcut -> ${target}`);
-      expect(outcome.output).toContain("::error::1 symbolic link(s) have an absolute target.");
+  // The marker is read in the content of the line, never in the name of the file.
+  for (const name of ["allow-local-path.txt", "odd:allow-local-path:name.txt"]) {
+    test(`a file named ${name} exempts nothing`, async () => {
+      const line = "cd /home/alice/project"; // allow-local-path (fixture)
+      const outcome = await check("marker-in-name", { files: { "README.md": "clean\n", [name]: `${line}\n` } });
       expect(outcome.exitCode).toBe(1);
+      expect(outcome.output).toContain(`${name}:1:${line}`);
+      expect(outcome.output).toContain("0 line(s) exempted by allow-local-path.");
     });
   }
 
-  test("passes on a relative symbolic link", async () => {
-    const outcome = await check("relative-link", {
-      files: { "docs/README.md": "clean\n" },
-      links: { "README.md": "docs/README.md" },
+  test("the marker in the content exempts the line of a file whose name holds a colon", async () => {
+    const outcome = await check("marker-after-colon", {
+      files: { "odd:name.txt": "cd /home/alice/project # allow-local-path\n" },
     });
-    expect(outcome.output).toContain("1 symbolic link(s) checked");
     expect(outcome.exitCode).toBe(0);
+    expect(outcome.output).toContain("1 line(s) exempted by allow-local-path.");
+  });
+
+  // An attribute of the repository decides how git shows a file, not whether this check reads it.
+  for (const attribute of ["binary", "-diff"]) {
+    test(`reads a text file that .gitattributes marks ${attribute}`, async () => {
+      const line = "cd /home/alice/project"; // allow-local-path (fixture)
+      const outcome = await check("attribute", {
+        files: { ".gitattributes": `notes.txt ${attribute}\n`, "notes.txt": `${line}\n` },
+      });
+      expect(outcome.exitCode).toBe(1);
+      expect(outcome.output).toContain(`notes.txt:1:${line}`);
+    });
+  }
+
+  test("refuses a UTF-16 text file, which it cannot read", async () => {
+    const outcome = await check("utf-16", {
+      files: {
+        "README.md": "clean\n",
+        "notes.txt": new Uint8Array(Buffer.from("\ufeffcd /home/alice/project\n", "utf16le")), // allow-local-path (fixture)
+      },
+    });
+    expect(outcome.exitCode).toBe(1);
+    expect(outcome.output).toContain("not read: notes.txt (UTF-16 text)");
+    expect(outcome.output).toContain("::error::1 file(s) are UTF-16 text, which this check does not read: store them as UTF-8.");
+  });
+
+  test("names a file it does not read, and passes on a real binary", async () => {
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d]);
+    const pdf = new Uint8Array([...Buffer.from("%PDF-1.7\n"), 0x00, 0xff, 0xfe, 0x00]);
+    const outcome = await check("binary", {
+      files: { "README.md": "clean\n", "image.png": png, "paper.pdf": pdf },
+    });
+    expect(outcome.exitCode).toBe(0);
+    expect(outcome.output).toContain("not read: image.png (binary content)");
+    expect(outcome.output).toContain("not read: paper.pdf (binary content)");
+  });
+
+  test("names a UTF-16 file without a byte order mark: the gap is printed, not closed", async () => {
+    const outcome = await check("utf-16-no-mark", {
+      files: {
+        "README.md": "clean\n",
+        "notes.txt": new Uint8Array(Buffer.from("cd /home/alice/project\n", "utf16le")), // allow-local-path (fixture)
+      },
+    });
+    expect(outcome.exitCode).toBe(0);
+    expect(outcome.output).toContain("not read: notes.txt (binary content)");
+  });
+
+  const refusedLinks: readonly (readonly [string, string, string, string])[] = [
+    ["a POSIX absolute target", "shortcut", "/etc/hostname", "absolute target"],
+    ["a Windows absolute target", "shortcut", "C:\\Windows\\notepad.exe", "absolute target"],
+    ["a relative target that leaves the repository", "shortcut", "../../Users/alice", "leaves the repository"],
+    ["a relative target one folder too high", "docs/shortcut", "../../notes", "leaves the repository"],
+    ["a target that goes back up after a folder name", "docs/shortcut", "deep/../README.md", "goes back up after a folder name"],
+  ];
+
+  for (const [label, path, target, reason] of refusedLinks) {
+    test(`fails on a symbolic link with ${label}`, async () => {
+      const outcome = await check("refused-link", {
+        files: { "README.md": "clean\n", "docs/README.md": "clean\n" },
+        links: { [path]: target },
+      });
+      expect(outcome.exitCode).toBe(1);
+      expect(outcome.output).toContain(`${path} -> ${target} (${reason})`);
+      expect(outcome.output).toContain("::error::1 symbolic link(s) do not stay inside the repository.");
+    });
+  }
+
+  for (const [label, path, target] of [
+    ["a sibling", "README.md", "docs/README.md"],
+    ["a file two folders up, from two folders down", "docs/deep/shortcut", "../../README.md"],
+  ] as const) {
+    test(`passes on a symbolic link to ${label}`, async () => {
+      const outcome = await check("internal-link", {
+        files: { "docs/README.md": "clean\n", "notes.txt": "clean\n" },
+        links: { [path]: target },
+      });
+      expect(outcome.exitCode).toBe(0);
+      expect(outcome.output).toContain("1 symbolic link(s) checked");
+    });
+  }
+
+  test("names a submodule, which it does not read", async () => {
+    const directory = repositoryWith("submodule", { files: { "README.md": "clean\n" } });
+    git(directory, ["update-index", "--add", "--cacheinfo", `160000,${"1".repeat(40)},vendor/module`]);
+    const outcome = runStep(await script, directory);
+    expect(outcome.output).toContain("not read: vendor/module (submodule)");
+    expect(outcome.output).toContain("Examined 2 tracked entries: 1 text file(s) scanned (1 line(s)), 0 symbolic link(s) checked, 0 empty file(s), 1 not read.");
+    expect(outcome.exitCode).toBe(0);
+  });
+
+  test("reads what the index holds, not what the checkout shows", async () => {
+    const line = "cd /home/alice/project"; // allow-local-path (fixture)
+    const directory = repositoryWith("index", { files: { "notes.txt": `${line}\n` } });
+    writeFileSync(join(directory, "notes.txt"), "clean\n");
+    const outcome = runStep(await script, directory);
+    expect(outcome.exitCode).toBe(1);
+    expect(outcome.output).toContain(`notes.txt:1:${line}`);
   });
 
   test("prints a volume whose counters add up to the tracked entries", async () => {
@@ -242,7 +345,7 @@ describe("machine-local paths", () => {
       links: { alias: "three-lines.txt" },
     });
     expect(outcome.output).toContain(
-      "Examined 4 tracked entries: 1 text file(s) scanned (3 line(s)), 1 symbolic link(s) checked, 2 not scanned (binary, empty or submodule).",
+      "Examined 4 tracked entries: 1 text file(s) scanned (3 line(s)), 1 symbolic link(s) checked, 1 empty file(s), 1 not read.",
     );
     expect(outcome.exitCode).toBe(0);
   });
@@ -254,11 +357,12 @@ describe("machine-local paths", () => {
   });
 
   // A git that fails to read is not a git that found nothing. The stand-in
-  // fails `grep` only when its arguments hold the given flag, so each of the
-  // two readings is proven on its own.
-  for (const [label, flag, message] of [
-    ["the search", "-n", "the tree was not read"],
-    ["the volume count", "-c", "the scanned volume is unknown"],
+  // answers `grep` with the given status only when its arguments hold the
+  // given flag, so each reading is proven on its own.
+  for (const [label, flag, status, message] of [
+    ["the search", "-n", 2, "::error::git grep exited 2: the tree was not read"],
+    ["the volume count", "-c", 2, "::error::git grep exited 2: the scanned volume is unknown"],
+    ["accented letters", "--no-index", 1, "::error::git grep does not read accented letters as letters"],
   ] as const) {
     test(`fails when git cannot read for ${label}`, async () => {
       const standIn = scratchPath("bin");
@@ -267,11 +371,13 @@ describe("machine-local paths", () => {
         join(standIn, "git"),
         [
           "#!/bin/sh",
-          'if [ "$1" = grep ]; then',
-          '  for argument in "$@"; do',
-          `    if [ "$argument" = "${flag}" ]; then exit 2; fi`,
-          "  done",
-          "fi",
+          "grep=0",
+          "flag=0",
+          'for argument in "$@"; do',
+          '  if [ "$argument" = grep ]; then grep=1; fi',
+          `  if [ "$argument" = "${flag}" ]; then flag=1; fi`,
+          "done",
+          `if [ "$grep" = 1 ] && [ "$flag" = 1 ]; then exit ${status}; fi`,
           `exec "${realGit}" "$@"`,
           "",
         ].join("\n"),
@@ -282,7 +388,7 @@ describe("machine-local paths", () => {
         { files: { "README.md": "clean\n" } },
         { PATH: `${standIn}:${cleanEnvironment.PATH}` },
       );
-      expect(outcome.output).toContain(`::error::git grep exited 2: ${message}`);
+      expect(outcome.output).toContain(message);
       expect(outcome.output).not.toContain("OK:");
       expect(outcome.exitCode).toBe(1);
     });
@@ -298,7 +404,7 @@ describe("machine-local paths", () => {
 
   test("passes on this repository", async () => {
     const outcome = runStep(await script, repositoryRoot);
-    expect(outcome.output).toContain("OK: no machine-local path, no absolute symbolic link.");
+    expect(outcome.output).toContain(passed);
     expect(outcome.exitCode).toBe(0);
   });
 });

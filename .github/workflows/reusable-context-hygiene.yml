@@ -17,91 +17,171 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Machine-local paths and absolute symbolic links
+      - name: Machine-local paths and symbolic links
         run: |
           set -euo pipefail
 
+          # Accented letters are letters, whatever the locale of the runner.
+          export LC_ALL=C.UTF-8
+
+          scratch="$(mktemp -d)"
+          trap 'rm -rf "$scratch"' EXIT
+
+          printf 'é\n' > "$scratch/probe"
+          if ! git -C "$scratch" grep --no-index -q -E -e '^[[:alnum:]]$' -- probe; then
+            echo "::error::git grep does not read accented letters as letters here: the patterns below would misread them."
+            exit 1
+          fi
+
           # A personal folder exists only on the machine of whoever wrote the
-          # line, and it names an account. A line carrying the marker
-          # allow-local-path is exempt, and counted.
+          # line, and it names an account. A line whose content carries the
+          # marker allow-local-path is exempt, and counted.
           #
           # The character before the leading slash must not continue a path, a
           # host name or a variable: https://example.org/home/page,
           # src/home/index.ts, @/home/Page and ${base}/home/page are not local
-          # paths. A file:// URL is one.
-          start='(^|[^A-Za-z0-9._~%/@#*})-]|file://)'
-          name='[A-Za-z0-9._-]+'
-          unix_home="${start}/(home|Users)/${name}"
-          root_home="${start}/root/"
-          windows_home='(^|[^A-Za-z0-9])[A-Za-z]:[\/]+[Uu]sers[\/]+'"${name}"
+          # paths. A file:// URL is one. The folder of root counts with or
+          # without a trailing slash, but not as the closing tag </root>.
+          before='[:alnum:]._~%/@#*})'
+          name='[[:alnum:]._-]+'
+          unix_home="(^|[^${before}-]|file://(localhost)?)/(home|Users)/${name}"
+          root_home="(^|[^${before}<-]|file://(localhost)?)/root(\$|[^[:alnum:]_-])"
+          windows_home='(^|[^[:alnum:]])[A-Za-z]:[\/]+[Uu][Ss][Ee][Rr][Ss][\/]+'"${name}"
 
-          # One reading of the index gives the universe and the symbolic links.
-          # A link target is read from its blob, so the verdict does not depend
-          # on how the checkout materialised it.
-          tab="$(printf '\t')"
-          index="$(git ls-files -s)"
-          tracked=0
-          links=0
-          absolute_links=0
-          while IFS= read -r entry; do
-            [ -n "$entry" ] || continue
-            tracked=$((tracked + 1))
-            case "$entry" in
-              120000\ *) ;;
-              *) continue ;;
-            esac
-            links=$((links + 1))
-            object="${entry%%"$tab"*}"
-            object="${object#* }"
-            object="${object%% *}"
-            target="$(git cat-file blob "$object")"
-            case "$target" in
-              /* | [A-Za-z]:[\\/]* | \\\\*)
-                printf '%s -> %s\n' "${entry#*"$tab"}" "$target"
-                absolute_links=$((absolute_links + 1))
-                ;;
-            esac
-          done <<< "$index"
+          # The index is what is read, not the checkout: the verdict does not
+          # depend on how a file or a link was materialised. Attributes come
+          # from an empty tree, so that a .gitattributes cannot declare a text
+          # file binary and take it out of the scan.
+          no_attributes="--attr-source=$(git hash-object -t tree /dev/null)"
+          empty_blob="$(git hash-object -t blob /dev/null)"
 
           # git grep exits 0 on a match, 1 on none, and above 1 when it could
           # not read: the third case is a failure, never an empty result.
+          # With -z a record is: name, NUL, line number, NUL, content, newline.
+          # The marker is sought in the content only.
           status=0
-          found="$(git grep -I -n -E -e "$unix_home" -e "$root_home" -e "$windows_home" -- .)" || status=$?
+          git "$no_attributes" grep --cached -I -n -z -E -e "$unix_home" -e "$root_home" -e "$windows_home" > "$scratch/found" || status=$?
           if [ "$status" -gt 1 ]; then
             echo "::error::git grep exited $status: the tree was not read, nothing is proven."
             exit 1
           fi
           hits=0
           exempted=0
-          while IFS= read -r line; do
-            [ -n "$line" ] || continue
-            case "$line" in
+          while IFS= read -r -d '' path && IFS= read -r -d '' number && IFS= read -r content; do
+            case "$content" in
               *allow-local-path*) exempted=$((exempted + 1)) ;;
               *)
-                printf '%s\n' "$line"
+                printf '%s:%s:%s\n' "$path" "$number" "$content"
                 hits=$((hits + 1))
                 ;;
             esac
-          done <<< "$found"
+          done < "$scratch/found"
 
-          # What the scan above really read: -I skips binary content, and a
-          # verdict without its volume is compatible with reading nothing.
+          # What the scan above really read: -I skips content that holds a NUL
+          # byte, and a verdict without its volume is compatible with reading
+          # nothing.
           status=0
-          counts="$(git grep -I -c -e '' -- .)" || status=$?
+          git "$no_attributes" grep --cached -I -c -z -e '' > "$scratch/counts" || status=$?
           if [ "$status" -gt 1 ]; then
             echo "::error::git grep exited $status: the scanned volume is unknown, nothing is proven."
             exit 1
           fi
+          declare -A scanned=()
           files=0
           lines=0
-          while IFS= read -r entry; do
-            [ -n "$entry" ] || continue
+          while IFS= read -r -d '' path && IFS= read -r count; do
+            scanned["$path"]=1
             files=$((files + 1))
-            lines=$((lines + ${entry##*:}))
-          done <<< "$counts"
+            lines=$((lines + count))
+          done < "$scratch/counts"
 
-          echo "Examined $tracked tracked entries: $files text file(s) scanned ($lines line(s)), $links symbolic link(s) checked, $((tracked - files - links)) not scanned (binary, empty or submodule)."
+          # Every tracked entry is either scanned, checked as a link, empty, or
+          # named as not read.
+          git ls-files -s -z > "$scratch/index"
+          tab="$(printf '\t')"
+          tracked=0
+          links=0
+          refused_links=0
+          empty=0
+          not_read=0
+          encoded=0
+          while IFS= read -r -d '' entry; do
+            tracked=$((tracked + 1))
+            path="${entry#*"$tab"}"
+            mode="${entry%% *}"
+            object="${entry#* }"
+            object="${object%% *}"
+            case "$mode" in
+              120000)
+                links=$((links + 1))
+                target="$(git cat-file blob "$object")"
+                reason=""
+                case "$target" in
+                  /* | [A-Za-z]:[\\/]* | \\\\*) reason="absolute target" ;;
+                  *)
+                    # Leading ../ are counted against the folders above the
+                    # link. A ../ after a folder name is refused: that folder
+                    # may itself be a link, and the text would no longer say
+                    # where the target is.
+                    folders="${path//[^\/]/}"
+                    above="${#folders}"
+                    named=0
+                    rest="$target/"
+                    while [ -n "$rest" ]; do
+                      part="${rest%%/*}"
+                      rest="${rest#*/}"
+                      case "$part" in
+                        '' | .) ;;
+                        ..)
+                          if [ "$named" -eq 1 ]; then
+                            reason="goes back up after a folder name"
+                          elif [ "$above" -eq 0 ]; then
+                            reason="leaves the repository"
+                          else
+                            above=$((above - 1))
+                          fi
+                          ;;
+                        *) named=1 ;;
+                      esac
+                    done
+                    ;;
+                esac
+                if [ -n "$reason" ]; then
+                  printf '%s -> %s (%s)\n' "$path" "$target" "$reason"
+                  refused_links=$((refused_links + 1))
+                fi
+                ;;
+              160000)
+                not_read=$((not_read + 1))
+                printf 'not read: %s (submodule)\n' "$path"
+                ;;
+              *)
+                if [ -n "${scanned["$path"]:-}" ]; then
+                  continue
+                fi
+                if [ "$object" = "$empty_blob" ]; then
+                  empty=$((empty + 1))
+                  continue
+                fi
+                not_read=$((not_read + 1))
+                # UTF-16 text opens with a byte order mark and holds NUL
+                # bytes, so the scan skipped it. No image or PDF format opens
+                # with these two bytes.
+                case "$(od -An -tx1 -N2 < <(git cat-file blob "$object"))" in
+                  *"ff fe"* | *"fe ff"*)
+                    encoded=$((encoded + 1))
+                    printf 'not read: %s (UTF-16 text)\n' "$path"
+                    ;;
+                  *) printf 'not read: %s (binary content)\n' "$path" ;;
+                esac
+                ;;
+            esac
+          done < "$scratch/index"
+
+          echo "Examined $tracked tracked entries: $files text file(s) scanned ($lines line(s)), $links symbolic link(s) checked, $empty empty file(s), $not_read not read."
           echo "$exempted line(s) exempted by allow-local-path."
 
           fail=0
@@ -113,11 +193,15 @@ jobs:
             echo "::error::$hits line(s) carry a machine-local path."
             fail=1
           fi
-          if [ "$absolute_links" -gt 0 ]; then
-            echo "::error::$absolute_links symbolic link(s) have an absolute target."
+          if [ "$refused_links" -gt 0 ]; then
+            echo "::error::$refused_links symbolic link(s) do not stay inside the repository."
+            fail=1
+          fi
+          if [ "$encoded" -gt 0 ]; then
+            echo "::error::$encoded file(s) are UTF-16 text, which this check does not read: store them as UTF-8."
             fail=1
           fi
           if [ "$fail" -ne 0 ]; then
             exit 1
           fi
-          echo "OK: no machine-local path, no absolute symbolic link."
+          echo "OK: no machine-local path, no symbolic link out of the repository."

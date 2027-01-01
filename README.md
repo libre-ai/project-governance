@@ -19,11 +19,14 @@ jobs:
 
 ## Chemins propres à une machine
 
-Le second contrôle lit les fichiers texte suivis et refuse un dossier personnel : `/home/<nom>`, `/Users/<nom>`, le dossier de `root`, `C:\Users\<nom>`. Il refuse aussi un lien symbolique dont la cible est absolue. Le même texte dans une URL, un chemin relatif ou derrière une variable n'est pas refusé.
+Le second contrôle lit les fichiers texte de l'index et refuse un dossier personnel : `/home/<nom>`, `/Users/<nom>`, le dossier de `root`, `C:\Users\<nom>`. Le même texte dans une URL, un chemin relatif ou derrière une variable n'est pas refusé.
 
-- Une ligne qui porte `allow-local-path` est exemptée et comptée. Un lien symbolique n'a pas d'exemption.
-- Il imprime ce qu'il a lu : entrées suivies, fichiers texte et lignes, liens, entrées non lues (binaires, vides, sous-modules).
-- Il échoue s'il n'a rien lu ou si `git` n'a pas pu lire.
+- Une ligne dont le contenu porte `allow-local-path` est exemptée et comptée. Le nom du fichier n'exempte rien.
+- Un lien symbolique est refusé si sa cible est absolue, si elle sort du dépôt, ou si elle remonte (`..`) après un nom de dossier. Un lien n'a pas d'exemption.
+- Un `.gitattributes` ne retire aucun fichier de la lecture.
+- Un fichier qui contient un octet nul n'est pas lu ; il est nommé dans la sortie (`not read: …`). S'il commence par une marque d'ordre d'octets UTF-16, il est refusé. Un fichier UTF-16 sans cette marque est nommé, pas refusé : c'est un trou connu.
+- Il imprime ce qu'il a lu : entrées suivies, fichiers texte et lignes, liens, fichiers vides, entrées non lues. Ces compteurs somment.
+- Il échoue s'il n'a lu aucun fichier texte ou si `git` n'a pas pu lire.
 
 Sa tâche s'appelle `No private identifiers or machine-local paths` : ce nom est un contrôle obligatoire dans les dépôts appelants et ne change pas. Les identifiants privés ne sont pas vérifiés ici : leur liste ne peut pas figurer dans un dépôt public.
 
