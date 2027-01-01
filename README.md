@@ -30,6 +30,10 @@ Le second contrôle lit les fichiers texte de l'index et refuse un dossier perso
 
 Sa tâche s'appelle `No private identifiers or machine-local paths` : ce nom est un contrôle obligatoire dans les dépôts appelants et ne change pas. Les identifiants privés ne sont pas vérifiés ici : leur liste ne peut pas figurer dans un dépôt public.
 
+## Signature des commits
+
+Le contrôle lit la ligne `Signed-off-by` du message : c'est une déclaration de l'auteur, pas une authentification. Il ne prouve ni l'identité de l'auteur ni celle du committer.
+
 ## Essais
 
 ```sh
