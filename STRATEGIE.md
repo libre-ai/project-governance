@@ -15,7 +15,7 @@ Réduire l'écart entre ce qu'une personne peut imaginer et ce qu'elle a les moy
 
 ## Cinq choix
 
-1. **Publier avant d'ouvrir.** Deux applications ouvertes au plus, privées comprises ; la fabrique n'en est pas une. Une troisième attend qu'une des deux ait une version publiée, ou soit fermée.
+1. **Publier avant d'ouvrir.** Deux applications en chantier au plus, libres ou privées ; la fabrique n'en est pas une. Une troisième attend qu'une des deux serve une personne extérieure dans une version livrée, ou soit arrêtée.
 2. **Les applications tirent la stack.** [`STACK.md`](STACK.md) enregistre ce qui sert. Aucune brique ne se construit pour plus tard.
 3. **Les idées passent par un laboratoire.** Un prototype à la fois, une seule hypothèse, du code jetable. Il devient un produit si une personne extérieure s'en est servie pour une vraie tâche et si le propriétaire le décide.
 4. **Contribuer plutôt que refaire.** Dans l'ordre : utiliser, signaler, corriger en amont, écrire une extension, diverger. Seulement pour une brique réellement utilisée ici.
