@@ -18,26 +18,26 @@ Avec quoi on construit ici. Une brique entre parce qu'une application en a besoi
 | Format et lint | Biome | Obligatoire | oxlint et oxfmt seuls : ils ne contrôlent ni le HTML ni le CSS |
 | Promesse oubliée, dans un produit | oxlint avec les types, deux règles : `no-floating-promises`, `no-misused-promises` | À confirmer | Biome seul : il manque les promesses rendues par une bibliothèque |
 | Format publié ou échangé | JSON Schema, validateur généré à la construction par Ajv | Obligatoire | Ajv à l'exécution : plus gros, et il génère du code, ce qu'une extension interdit |
-| Donnée qui entre, usage interne | Valibot | À confirmer | Zod : douze fois plus gros dans un navigateur ; gardé seulement là où le SDK MCP l'impose |
+| Donnée qui entre, usage interne | Valibot | À confirmer | Zod : plusieurs fois plus gros dans un navigateur ; gardé seulement là où le SDK MCP l'impose |
 
-Une application n'a qu'une bibliothèque de validation interne.
+Une application n'a qu'une bibliothèque de validation interne : si le SDK MCP y impose Zod, elle emploie Zod partout.
 
 ## Application web
 
 | Besoin | Choix | Statut | Écarté, et pourquoi |
 | --- | --- | --- | --- |
-| Serveur et routes | `Bun.serve` | Par défaut | Hono : en doublon ; routes, paramètres, cookies, CSRF, taille maximale et page d'erreur sont fournis par Bun |
+| Serveur et routes | `Bun.serve` | Par défaut | Hono : en doublon ; Bun fournit routes, paramètres, cookies, taille maximale, page d'erreur, et de quoi créer et vérifier un jeton CSRF |
 | Page sans état | HTML servi tel quel, TypeScript pour le nécessaire | Par défaut | un cadre d'interface |
 | Écran à forte édition | React, rendu dans le navigateur ou par le serveur | À confirmer | un second moteur de gabarits |
 | Styles | CSS, couleurs et espacements en variables | Par défaut | Tailwind : une étape et un vocabulaire de plus, sans besoin constaté |
 | Données, une machine | SQLite par `Bun.SQL` | À confirmer | un serveur de base pour une personne |
 | Données, plusieurs personnes | PostgreSQL par `Bun.SQL`, migrations en fichiers SQL numérotés | À confirmer | Drizzle : le SQL reste à connaître, et la même interface sert les deux bases |
 | Recherche | plein texte de SQLite ou de PostgreSQL | À confirmer | un moteur de recherche à exploiter |
-| Session | identifiant aléatoire en cookie, état en base, révocable | À confirmer | un jeton signé pour une seule application |
+| Session | identifiant aléatoire de 128 bits au moins ; cookie `Secure`, `HttpOnly`, `SameSite` ; en base, seulement son empreinte et son expiration ; renouvelé à la connexion, révocable | À confirmer | un jeton signé pour une seule application |
 | Droits vérifiés par un second service | Biscuit | Rien | rouvrir quand ce second service existe |
 | Essais de bout en bout | Playwright sur Chromium, Firefox et WebKit | Par défaut | `Bun.WebView` : demande Chrome sous Linux, ne couvre pas les trois moteurs |
 
-Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, droits d'accès, réponse 405, arrêt propre. La compression revient au frontal.
+Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, attributs des cookies, droits d'accès, contrôle CSRF sur chaque écriture (jeton lié à la session, secret fixé par la configuration), réponse 405, arrêt propre. La compression revient au frontal.
 
 **Dépendance à Bun.** Plus on utilise ce qu'il fournit, plus il est difficile à quitter. Les appels à la base, aux fichiers et au réseau passent donc par un seul dossier ; le métier n'appelle jamais `Bun` directement.
 
@@ -50,7 +50,7 @@ Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes 
 | Sujet | Règle | Statut |
 | --- | --- | --- |
 | Moteur | Podman, sans privilèges d'administrateur, sans démon | Obligatoire |
-| Recette | fichier `Dockerfile`, image de base épinglée par empreinte, construction en deux étapes | Obligatoire |
+| Recette | fichier `Dockerfile`, image de base épinglée par empreinte ; construction en deux étapes pour une image d'application | Obligatoire |
 | Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et processus bornés | À confirmer |
 | Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | À confirmer |
 | Services de développement | `podman-compose`, ports ouverts sur `127.0.0.1` seulement | Par défaut |
@@ -71,14 +71,14 @@ Statut : **À confirmer**. Un gabarit construit six cibles en intégration conti
 | Version | branche 2, version exacte épinglée, 2.11.6 au minimum (avis `GHSA-w28w-mhc8-qvjv`) ; pas la version 3, encore en alpha |
 | Interface | la même que sur le web ; elle fonctionne sans Tauri, sauf les accès au système |
 | Coquille | aucune règle métier : fenêtres, fichiers, notifications, mises à jour |
-| Droits | aucun au départ ; chaque commande est déclarée, puis permise par fenêtre et par système |
+| Droits | Tauri permet par défaut toute commande enregistrée à toutes les fenêtres : les commandes sont donc listées dans `AppManifest::commands` (`build.rs`), puis permises une à une, par fenêtre et par système |
 | Commande | un verbe précis avec des arguments validés en Rust ; jamais « lire ce chemin » ni « lancer ce programme » |
-| Contenu | uniquement les fichiers livrés ; politique `default-src 'self'`, aucune page distante, aucun contenu externe dans une fenêtre qui a des droits |
+| Contenu | uniquement les fichiers livrés ; politique `default-src 'self'; connect-src ipc: http://ipc.localhost` et rien de plus sans raison écrite ; aucune page distante, aucun contenu externe dans une fenêtre qui a des droits |
 | Isolation | motif d'isolation de Tauri activé dès la première commande |
 | Programme embarqué | aucun : un Bun embarqué alourdit l'application et ne couvre pas le mobile |
 | Données | SQLite tenu par la coquille, dans le dossier de données de l'application |
 | Moteurs | l'affichage dépend du système : WebKitGTK, WKWebView, WebView2, WebView Android ; un essai par moteur avant d'annoncer une cible |
-| Mises à jour | signées ; la clé est gardée hors du dépôt avec une copie, car la perdre coupe les mises à jour |
+| Mises à jour | bureau : module de mise à jour de Tauri, signé ; mobile : par les magasins seulement. Chaque clé est gardée hors du dépôt avec une copie, car la perdre coupe les mises à jour |
 | Identifiant | fixé avant la première publication, il ne change plus |
 | Ordre | Linux, Windows, macOS, puis Android et iPhone ; une cible sans certificat ni appareil réel reste « non qualifiée » |
 
@@ -115,7 +115,7 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 | --- | --- | --- |
 | Hébergement | l'image Podman ; Clever Cloud à Paris en premier candidat | premier service ouvert |
 | Journaux | JSON sur la sortie standard, sans donnée personnelle | premier service |
-| Sauvegarde | export chiffré de la base hors de l'hébergeur, **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
+| Sauvegarde | export chiffré de la base et des fichiers, hors de l'hébergeur ; clé gardée ailleurs que la sauvegarde ; **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
 | Tâches planifiées et files | une table de la base, lue par le même programme | rouvrir quand elle ne suffit plus, mesure à l'appui |
 | Fichiers | le disque ; `Bun.S3Client` ensuite | deuxième machine, ou fichiers trop gros |
 | Traces et métriques | rien ; OpenTelemetry sera le format | deuxième service qui en appelle un autre |

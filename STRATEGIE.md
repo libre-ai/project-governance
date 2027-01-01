@@ -31,7 +31,7 @@ Réduire l'écart entre ce qu'une personne peut imaginer et ce qu'elle a les moy
 | --- | --- | --- |
 | Le produit sert-il ? | une personne extérieure termine une vraie tâche sans aide | trois versions publiées sans aucune : il est fermé |
 | La stack aide-t-elle ? | une nouvelle application part de ces choix sans en rouvrir la moitié | une brique contournée deux fois est remplacée ou retirée |
-| Peut-on nous quitter ? | une autre personne reconstruit le produit et récupère ses données depuis le dépôt seul | une version qui échoue à cet essai n'est pas publiée |
+| Peut-on nous quitter ? | une autre personne reconstruit le produit depuis le dépôt seul, et récupère ses données depuis leur export | une version qui échoue à cet essai n'est pas publiée |
 
 ## Ce que nous ne faisons pas
 
