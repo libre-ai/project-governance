@@ -1,80 +1,132 @@
 # Stack
 
-Avec quoi on construit ici. Une brique entre parce qu'une application en a besoin, pas parce qu'elle est populaire.
+Avec quoi on construit ici. Une brique entre parce qu'une application en a besoin. Ce que la plateforme fournit ne se remplace pas par une dépendance.
 
 | Statut | Sens |
 | --- | --- |
-| **Obligatoire** | brique utilisée par au moins deux dépôts, ou règle de sécurité et de confiance ; s'en écarter demande une raison écrite dans le dépôt |
-| **Par défaut** | premier choix d'un nouveau besoin ; une autre brique est permise si un essai la montre meilleure |
-| **Rien** | aucun besoin constaté ; le déclencheur dit quand rouvrir la question |
+| **Obligatoire** | utilisé par au moins deux dépôts, ou règle de sécurité et de confiance ; s'en écarter demande une raison écrite dans le dépôt |
+| **Par défaut** | utilisé par un dépôt ; premier choix pour le suivant |
+| **À confirmer** | choix fait, aucune application ne l'a encore éprouvé ; la première qui s'en sert le confirme ou le change |
+| **Rien** | aucun besoin constaté ; le déclencheur dit quand rouvrir |
 
-## Applications
+## Socle
 
-| Besoin | Choix | Statut | Pour en sortir |
+| Besoin | Choix | Statut | Écarté, et pourquoi |
 | --- | --- | --- | --- |
-| Langage | TypeScript strict | Obligatoire | — |
-| Exécution, paquets, essais | Bun, version épinglée | Obligatoire | les appels propres à Bun restent dans peu de fichiers ; Node exécute le reste |
-| Format et lint | Biome | Obligatoire | règles standard, aucune extension maison |
-| Données qui entrent | Zod dans le code ; JSON Schema et Ajv pour un format publié | Obligatoire | le schéma JSON est le contrat, pas la bibliothèque |
-| Serveur web | Hono, pages rendues par le serveur | Par défaut | interfaces web standard `Request` et `Response` |
-| Écran à forte édition | React | Par défaut | réservé à ces écrans ; les autres restent en HTML |
-| Styles | Tailwind, couleurs en variables CSS ; CSS seul dans une extension | Par défaut | les variables survivent au changement |
-| Données, une machine | SQLite fourni par Bun | Par défaut | fichier lisible par tout client SQLite |
-| Données, plusieurs personnes | PostgreSQL et Drizzle | Par défaut | migrations SQL suivies dans le dépôt |
-| Recherche | celle de SQLite ou de PostgreSQL | Par défaut | reconstruite depuis les données |
-| Fichiers | le disque | Par défaut | une interface de lecture et d'écriture par clé |
-| Identité et droits | Biscuit | Par défaut | vérification en un seul module |
-| Essais dans un navigateur | Playwright | Par défaut | — |
-| Bureau et mobile | Tauri 2 autour de la même interface web | Par défaut | l'interface reste une application web |
-| Hébergement | Clever Cloud, région de Paris | Par défaut | une commande de démarrage, PostgreSQL standard, rien de propre à l'hébergeur dans le code |
+| Langage | TypeScript strict | Obligatoire | Rust partout : voir plus bas |
+| Exécution, paquets, essais, assemblage | Bun, version épinglée | Obligatoire | Node, npm et un assembleur : trois outils pour un |
+| Format et lint | Biome | Obligatoire | oxlint et oxfmt seuls : ils ne contrôlent ni le HTML ni le CSS |
+| Promesse oubliée, dans un produit | oxlint avec les types, deux règles : `no-floating-promises`, `no-misused-promises` | À confirmer | Biome seul : il manque les promesses rendues par une bibliothèque |
+| Format publié ou échangé | JSON Schema, validateur généré à la construction par Ajv | Obligatoire | Ajv à l'exécution : plus gros, et il génère du code, ce qu'une extension interdit |
+| Donnée qui entre, usage interne | Valibot | À confirmer | Zod : douze fois plus gros dans un navigateur ; gardé seulement là où le SDK MCP l'impose |
 
-**Rust** s'emploie dans deux cas : un même traitement doit tourner dans le navigateur et en natif, ou une mesure montre que TypeScript ne tient pas le besoin. Cette règle remplace « Rust partout où du contenu est traité ».
+Une application n'a qu'une bibliothèque de validation interne.
 
-**Python** ne sert pas de serveur. Un outil Python utile tourne dans un processus séparé, avec une entrée et une sortie en fichiers.
+## Application web
+
+| Besoin | Choix | Statut | Écarté, et pourquoi |
+| --- | --- | --- | --- |
+| Serveur et routes | `Bun.serve` | Par défaut | Hono : en doublon ; routes, paramètres, cookies, CSRF, taille maximale et page d'erreur sont fournis par Bun |
+| Page sans état | HTML servi tel quel, TypeScript pour le nécessaire | Par défaut | un cadre d'interface |
+| Écran à forte édition | React, rendu dans le navigateur ou par le serveur | À confirmer | un second moteur de gabarits |
+| Styles | CSS, couleurs et espacements en variables | Par défaut | Tailwind : une étape et un vocabulaire de plus, sans besoin constaté |
+| Données, une machine | SQLite par `Bun.SQL` | À confirmer | un serveur de base pour une personne |
+| Données, plusieurs personnes | PostgreSQL par `Bun.SQL`, migrations en fichiers SQL numérotés | À confirmer | Drizzle : le SQL reste à connaître, et la même interface sert les deux bases |
+| Recherche | plein texte de SQLite ou de PostgreSQL | À confirmer | un moteur de recherche à exploiter |
+| Session | identifiant aléatoire en cookie, état en base, révocable | À confirmer | un jeton signé pour une seule application |
+| Droits vérifiés par un second service | Biscuit | Rien | rouvrir quand ce second service existe |
+| Essais de bout en bout | Playwright sur Chromium, Firefox et WebKit | Par défaut | `Bun.WebView` : demande Chrome sous Linux, ne couvre pas les trois moteurs |
+
+Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, droits d'accès, réponse 405, arrêt propre. La compression revient au frontal.
+
+**Dépendance à Bun.** Plus on utilise ce qu'il fournit, plus il est difficile à quitter. Les appels à la base, aux fichiers et au réseau passent donc par un seul dossier ; le métier n'appelle jamais `Bun` directement.
+
+**Rust** s'emploie dans trois cas : la coquille Tauri et ses accès au système ; un même traitement partagé entre navigateur et natif ; une mesure qui montre que TypeScript ne tient pas le besoin. Cette règle remplace « Rust partout où du contenu est traité ».
+
+**Python** ne sert pas de serveur. Un outil Python tourne dans un conteneur, avec une entrée et une sortie en fichiers.
+
+## Conteneurs : Podman
+
+| Sujet | Règle | Statut |
+| --- | --- | --- |
+| Moteur | Podman, sans privilèges d'administrateur, sans démon | Obligatoire |
+| Recette | fichier `Dockerfile`, image de base épinglée par empreinte, construction en deux étapes | Obligatoire |
+| Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et processus bornés | À confirmer |
+| Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | À confirmer |
+| Services de développement | `podman-compose`, ports ouverts sur `127.0.0.1` seulement | Par défaut |
+| Code ou modèle non fiable | conteneur sans réseau si possible, dépôt en lecture seule, aucun identifiant | Par défaut |
+| Installation chez soi | unité systemd par Quadlet | À confirmer |
+| Intégration continue | le Docker fourni par GitHub convient pour extraire un binaire ; les images se construisent avec Podman | Par défaut |
+
+L'image est le contrat de déploiement : elle tourne à l'identique sur un poste, chez un hébergeur ou chez la personne. Pas de Kubernetes.
+
+## Bureau et mobile : Tauri
+
+Statut : **À confirmer**. Un gabarit construit six cibles en intégration continue ; aucune n'est qualifiée sur un appareil réel.
+
+**Quand.** D'abord une application web installable. Tauri seulement si l'application doit lire des dossiers de la personne, tourner en arrière-plan, réagir à un raccourci global, ou exige un magasin d'applications.
+
+| Sujet | Règle |
+| --- | --- |
+| Version | branche 2, version exacte épinglée, 2.11.6 au minimum (avis `GHSA-w28w-mhc8-qvjv`) ; pas la version 3, encore en alpha |
+| Interface | la même que sur le web ; elle fonctionne sans Tauri, sauf les accès au système |
+| Coquille | aucune règle métier : fenêtres, fichiers, notifications, mises à jour |
+| Droits | aucun au départ ; chaque commande est déclarée, puis permise par fenêtre et par système |
+| Commande | un verbe précis avec des arguments validés en Rust ; jamais « lire ce chemin » ni « lancer ce programme » |
+| Contenu | uniquement les fichiers livrés ; politique `default-src 'self'`, aucune page distante, aucun contenu externe dans une fenêtre qui a des droits |
+| Isolation | motif d'isolation de Tauri activé dès la première commande |
+| Programme embarqué | aucun : un Bun embarqué alourdit l'application et ne couvre pas le mobile |
+| Données | SQLite tenu par la coquille, dans le dossier de données de l'application |
+| Moteurs | l'affichage dépend du système : WebKitGTK, WKWebView, WebView2, WebView Android ; un essai par moteur avant d'annoncer une cible |
+| Mises à jour | signées ; la clé est gardée hors du dépôt avec une copie, car la perdre coupe les mises à jour |
+| Identifiant | fixé avant la première publication, il ne change plus |
+| Ordre | Linux, Windows, macOS, puis Android et iPhone ; une cible sans certificat ni appareil réel reste « non qualifiée » |
+
+Electron est écarté : il embarque un navigateur complet et ne couvre pas le mobile. On le rouvre si les écarts entre moteurs bloquent un produit.
 
 ## Modèles d'IA
 
 | Besoin | Choix | Statut |
 | --- | --- | --- |
-| Appeler un modèle | une petite interface écrite dans l'application, au format compatible OpenAI, une adresse par fournisseur | Par défaut |
+| Appeler un modèle | une petite interface écrite dans l'application, au format compatible OpenAI, une adresse par fournisseur | À confirmer |
 | Changer de fournisseur | par la personne, jamais en silence ; une panne s'affiche | Obligatoire |
 | Sortie d'un modèle | validée par un schéma ; un chiffre ou une citation est contrôlé par le code | Obligatoire |
-| Essais | réponses enregistrées, sans réseau ni clé | Par défaut |
+| Essais | réponses enregistrées, sans réseau ni clé | À confirmer |
 | Texte des documents | extraction dans le processus (PDF, DOCX, PPTX) | Par défaut |
 | Cadre d'agents, mémoire, base vectorielle | — | Rien : rouvrir quand une application échoue sans, essai à l'appui |
-| Reconnaissance de texte (OCR) | — | Rien : rouvrir à la première page scannée nécessaire ; comparer Indra, Xberg et Docling |
+| Reconnaissance de texte (OCR) | — | Rien : rouvrir à la première page scannée nécessaire ; comparer Indra, Xberg et Docling, en conteneur |
 
 ## Fabrique
 
 | Besoin | Choix | Statut |
 | --- | --- | --- |
-| Agents de développement | Pi, Claude Code ou Codex ; consignes dans `AGENTS.md` | Par défaut |
-| Spécification | un brief court, avec des critères et leur preuve ; une décision durable a sa page | Par défaut |
+| Agents de développement | Pi, Claude Code ou Codex ; consignes dans `AGENTS.md` | Obligatoire |
+| Spécification | un brief court, avec des critères et leur preuve | Par défaut |
 | Relecture d'un produit | un modèle d'un autre fournisseur que l'auteur | Obligatoire |
-| Code ou modèle non fiable | bac à sable sans identifiants ni autre dépôt (`bubblewrap` sous Linux, conteneur ailleurs) | Par défaut |
 | Intégration continue | GitHub Actions épinglées par commit, contrôles partagés de ce dépôt | Obligatoire |
 | Dépendances | fichier de verrouillage, Dependabot, délai de trois jours | Obligatoire |
 | Secrets | jamais dans Git ; détection et blocage à l'envoi activés sur les dépôts publics | Obligatoire |
 | Licences | EUPL-1.2 pour une application, Apache-2.0 pour un outil ou une bibliothèque, CC-BY-4.0 pour les textes | Par défaut |
-| Distribution | versions GitHub reproductibles avec empreintes, puis magasins | Par défaut |
+| Distribution | versions GitHub reproductibles avec empreintes, puis magasins | À confirmer |
 
 ## Exploitation
 
 | Besoin | Choix | Déclencheur |
 | --- | --- | --- |
-| Journaux | JSON sur la sortie standard, sans donnée personnelle | dès le premier service |
-| Sauvegarde | export PostgreSQL chiffré hors de l'hébergeur, **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
+| Hébergement | l'image Podman ; Clever Cloud à Paris en premier candidat | premier service ouvert |
+| Journaux | JSON sur la sortie standard, sans donnée personnelle | premier service |
+| Sauvegarde | export chiffré de la base hors de l'hébergeur, **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
+| Tâches planifiées et files | une table de la base, lue par le même programme | rouvrir quand elle ne suffit plus, mesure à l'appui |
+| Fichiers | le disque ; `Bun.S3Client` ensuite | deuxième machine, ou fichiers trop gros |
 | Traces et métriques | rien ; OpenTelemetry sera le format | deuxième service qui en appelle un autre |
-| Tâches durables et files | une table PostgreSQL | rouvrir quand elle ne suffit plus, mesure à l'appui |
-| Stockage objet | rien ; l'interface S3 sera le contrat | deuxième machine, ou fichiers trop gros pour le disque |
-| Conteneurs, Kubernetes, fédération | rien | un client exige d'installer chez lui |
 
 ## Changer cette page
 
 1. Citer le besoin : dépôt, fichier, critère non satisfait.
-2. Lire la licence, dépendances comprises ; écarter ce qui ne tourne pas sans l'éditeur.
-3. Essayer trois candidats au plus dans l'application, avec « sans brique » parmi les options.
-4. Mesurer les dépendances et la taille ajoutées, le résultat sur les données de l'application, les lignes à changer pour la retirer.
-5. Modifier cette page et l'application dans le même mouvement.
+2. Vérifier que Bun, le navigateur, la base ou une dépendance présente ne le couvre pas déjà.
+3. Lire la licence, dépendances comprises ; écarter ce qui ne tourne pas sans l'éditeur.
+4. Essayer trois candidats au plus dans l'application, avec « sans brique » parmi les options.
+5. Mesurer la taille et les dépendances ajoutées, le résultat sur les données de l'application, les lignes à changer pour la retirer.
+6. Modifier cette page et l'application dans le même mouvement.
 
 Une brique que plus aucun dépôt n'utilise sort de la page.
