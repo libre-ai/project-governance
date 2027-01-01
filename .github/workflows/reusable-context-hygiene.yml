@@ -1,5 +1,5 @@
 name: reusable-context-hygiene
-# Fleet gate template (design §5.3): consumed as
+# Reusable check, called by commit:
 #   uses: libre-ai/project-governance/.github/workflows/reusable-context-hygiene.yml@<sha>
 on:
   workflow_call: {}
@@ -9,52 +9,115 @@ permissions:
 
 jobs:
   context-hygiene:
+    # The name is a required status check in the calling repositories, so it
+    # stays. The job checks machine-local paths only: a list of private
+    # identifiers cannot sit in a public file, so that check runs outside this
+    # repository.
     name: No private identifiers or machine-local paths
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Banned private identifiers (hard fail)
+      - name: Machine-local paths and absolute symbolic links
         run: |
           set -euo pipefail
-          banned="$(printf '%s' 'W2Rdb3hhbGxpYQ==' | base64 -d)"
-          if git grep -I -n -i -E -e "$banned" -- .; then
-            echo "::error::Banned private identifier found in tracked files."
-            exit 1
-          fi
-          echo "OK: no banned identifier in tracked files."
 
-      - name: Machine-local identifiers and paths (hard fail)
-        run: |
-          set -euo pipefail
-          generic='/Users/[A-Za-z0-9._-]+' # allow-local-path (pattern definition)
-          user_pat="$(printf '%s' 'W2ldZmk2NTY3' | base64 -d)"
-          hits="$(git grep -I -n -E -e "$generic" -e "$user_pat" -- . \
-            | grep -v 'allow-local-path' || true)"
-          if [ -n "$hits" ]; then
-            printf '%s\n' "$hits"
-            echo "::error::Machine-local identifier or path found in tracked files."
-            exit 1
-          fi
-          echo "OK: no machine-local identifier or path in tracked files."
+          # A personal folder exists only on the machine of whoever wrote the
+          # line, and it names an account. A line carrying the marker
+          # allow-local-path is exempt, and counted.
+          #
+          # The character before the leading slash must not continue a path, a
+          # host name or a variable: https://example.org/home/page,
+          # src/home/index.ts, @/home/Page and ${base}/home/page are not local
+          # paths. A file:// URL is one.
+          start='(^|[^A-Za-z0-9._~%/@#*})-]|file://)'
+          name='[A-Za-z0-9._-]+'
+          unix_home="${start}/(home|Users)/${name}"
+          root_home="${start}/root/"
+          windows_home='(^|[^A-Za-z0-9])[A-Za-z]:[\/]+[Uu]sers[\/]+'"${name}"
 
-      - name: Symlink targets (hard fail)
-        run: |
-          set -euo pipefail
-          banned="$(printf '%s' 'W2Rdb3hhbGxpYQ==' | base64 -d)"
-          user_pat="$(printf '%s' 'W2ldZmk2NTY3' | base64 -d)"
-          hits=""
-          while IFS= read -r f; do
-            [ -n "$f" ] || continue
-            t="$(readlink "$f" || true)"
-            if printf '%s' "$t" | grep -qiE -e "$banned" -e "$user_pat" -e '/Users/'; then
-              hits="${hits}${f} -> ${t}
-          "
-            fi
-          done < <(git ls-files -s | awk -F'\t' '$1 ~ /^120000/ {print $2}')
-          if [ -n "$hits" ]; then
-            printf '%s' "$hits"
-            echo "::error::Symlink target carries a machine-local or private identifier."
+          # One reading of the index gives the universe and the symbolic links.
+          # A link target is read from its blob, so the verdict does not depend
+          # on how the checkout materialised it.
+          tab="$(printf '\t')"
+          index="$(git ls-files -s)"
+          tracked=0
+          links=0
+          absolute_links=0
+          while IFS= read -r entry; do
+            [ -n "$entry" ] || continue
+            tracked=$((tracked + 1))
+            case "$entry" in
+              120000\ *) ;;
+              *) continue ;;
+            esac
+            links=$((links + 1))
+            object="${entry%%"$tab"*}"
+            object="${object#* }"
+            object="${object%% *}"
+            target="$(git cat-file blob "$object")"
+            case "$target" in
+              /* | [A-Za-z]:[\\/]* | \\\\*)
+                printf '%s -> %s\n' "${entry#*"$tab"}" "$target"
+                absolute_links=$((absolute_links + 1))
+                ;;
+            esac
+          done <<< "$index"
+
+          # git grep exits 0 on a match, 1 on none, and above 1 when it could
+          # not read: the third case is a failure, never an empty result.
+          status=0
+          found="$(git grep -I -n -E -e "$unix_home" -e "$root_home" -e "$windows_home" -- .)" || status=$?
+          if [ "$status" -gt 1 ]; then
+            echo "::error::git grep exited $status: the tree was not read, nothing is proven."
             exit 1
           fi
-          echo "OK: no offending symlink target."
+          hits=0
+          exempted=0
+          while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            case "$line" in
+              *allow-local-path*) exempted=$((exempted + 1)) ;;
+              *)
+                printf '%s\n' "$line"
+                hits=$((hits + 1))
+                ;;
+            esac
+          done <<< "$found"
+
+          # What the scan above really read: -I skips binary content, and a
+          # verdict without its volume is compatible with reading nothing.
+          status=0
+          counts="$(git grep -I -c -e '' -- .)" || status=$?
+          if [ "$status" -gt 1 ]; then
+            echo "::error::git grep exited $status: the scanned volume is unknown, nothing is proven."
+            exit 1
+          fi
+          files=0
+          lines=0
+          while IFS= read -r entry; do
+            [ -n "$entry" ] || continue
+            files=$((files + 1))
+            lines=$((lines + ${entry##*:}))
+          done <<< "$counts"
+
+          echo "Examined $tracked tracked entries: $files text file(s) scanned ($lines line(s)), $links symbolic link(s) checked, $((tracked - files - links)) not scanned (binary, empty or submodule)."
+          echo "$exempted line(s) exempted by allow-local-path."
+
+          fail=0
+          if [ "$files" -eq 0 ]; then
+            echo "::error::No text file was scanned: the check examined nothing."
+            fail=1
+          fi
+          if [ "$hits" -gt 0 ]; then
+            echo "::error::$hits line(s) carry a machine-local path."
+            fail=1
+          fi
+          if [ "$absolute_links" -gt 0 ]; then
+            echo "::error::$absolute_links symbolic link(s) have an absolute target."
+            fail=1
+          fi
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "OK: no machine-local path, no absolute symbolic link."
