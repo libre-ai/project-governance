@@ -106,7 +106,7 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 | Intégration continue | GitHub Actions épinglées par commit, contrôles partagés de ce dépôt | Obligatoire |
 | Dépendances | fichier de verrouillage, Dependabot, délai de trois jours | Obligatoire |
 | Secrets | jamais dans Git ; détection et blocage à l'envoi activés sur les dépôts publics | Obligatoire |
-| Licences | EUPL-1.2 pour une application, Apache-2.0 pour un outil ou une bibliothèque, CC-BY-4.0 pour les textes | Par défaut |
+| Licences | Apache-2.0 pour la fabrique, un outil ou une bibliothèque ; EUPL-1.2 pour une application libre ; CC-BY-4.0 pour les textes ; une application privée l'écrit dans son dépôt | Par défaut |
 | Distribution | versions GitHub reproductibles avec empreintes, puis magasins | À confirmer |
 
 ## Exploitation
