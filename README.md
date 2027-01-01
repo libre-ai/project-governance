@@ -1,6 +1,6 @@
 # project-governance
 
-Deux contrôles d'intégration continue réutilisables pour les dépôts Libre AI, et leurs règles communes : [`RULES.md`](RULES.md).
+Deux contrôles d'intégration continue réutilisables pour les dépôts Libre AI, et leurs règles communes : [`RULES.md`](RULES.md). La stack est dans [`STACK.md`](STACK.md), la stratégie dans [`STRATEGIE.md`](STRATEGIE.md).
 
 | Fourni | Ce que cela vérifie |
 | --- | --- |

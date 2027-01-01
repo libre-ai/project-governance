@@ -19,7 +19,8 @@
 
 ## Produits
 
-- Un produit s'ouvre par décision du propriétaire, sans ordre imposé.
+- Un produit s'ouvre par décision du propriétaire, dans les limites de [`STRATEGIE.md`](STRATEGIE.md).
+- Un nouveau projet part des choix de [`STACK.md`](STACK.md) ; un écart à un choix obligatoire s'écrit dans son dépôt.
 
 ## Commits
 
