@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [migrate/recover-code]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -13,3 +13,22 @@ jobs:
       tooling_ref: ${{ github.event.pull_request.head.sha || github.sha }}
   context-hygiene:
     uses: ./.github/workflows/reusable-context-hygiene.yml
+  tests:
+    name: Tests of the reusable checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Bun from the official image
+        run: |
+          set -euo pipefail
+          image="$(sed -n 's/^FROM //p' toolchains/bun/Dockerfile)"
+          container="$(docker create "$image")"
+          mkdir "$RUNNER_TEMP/bun"
+          docker cp "$container:/usr/local/bin/bun" "$RUNNER_TEMP/bun/bun"
+          docker rm "$container" >/dev/null
+          echo "$RUNNER_TEMP/bun" >> "$GITHUB_PATH"
+      - name: Run the tests
+        run: timeout 300 bun test

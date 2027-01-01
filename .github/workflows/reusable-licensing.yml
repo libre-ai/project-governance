@@ -1,8 +1,8 @@
 name: reusable-licensing
-# Fleet gate template (design §5.3): consumed as
+# Reusable check, called by commit:
 #   uses: libre-ai/project-governance/.github/workflows/reusable-licensing.yml@<sha>
-# with tooling_ref pinned to the SAME sha — a gate evolution is a sha bump
-# in the consuming repository, in the culture of the pin (K4 AUTH-01).
+# with tooling_ref set to the same sha: a change to this check reaches a
+# repository only when that repository moves its pin.
 on:
   workflow_call:
     inputs:
@@ -10,15 +10,6 @@ on:
         description: governance ref providing tools/licensing and tools/quality
         required: true
         type: string
-      dco_boundary:
-        description: >-
-          Graft DCO bound (design §5.1): commits reachable from this sha are
-          carried history — already reviewed where it was written — and are
-          exempt from the push-range DCO check; everything after the bound
-          stays verified. Leave empty for repositories without a graft.
-        required: false
-        type: string
-        default: 
 
 permissions:
   contents: read
@@ -31,109 +22,97 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Verify DCO sign-offs
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          PULL_REQUEST_BASE: ${{ github.event.pull_request.base.sha }}
+          PULL_REQUEST_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
         run: |
-          # Trailers are read with --no-divider in both steps: Dependabot ends
-          # its messages with a `---` metadata block, and by default
-          # git-interpret-trailers stops reading at that divider — the
-          # Signed-off-by placed below it vanished from the check entirely.
-          missing=0
-          while read -r commit; do
-            committer="$(git show --no-patch --format='%cn <%ce>' "$commit")"
-            parent_words="$(git rev-list --parents -n 1 "$commit" | wc -w)"
-            author_email="$(git show --no-patch --format='%ae' "$commit")"
-            trailers="$(git show --no-patch --format=%B "$commit" | git interpret-trailers --parse --no-divider)"
-            # A forge-authored commit — Dependabot, a web-UI edit, a branch
-            # update — is committed by GitHub and authored by a
-            # @users.noreply.github.com address (or is a merge commit). It can
-            # never carry an author-matching trailer: Dependabot signs off as
-            # support@github.com while GitHub authors it as
-            # 49699333+dependabot[bot]@users.noreply.github.com. Accept any
-            # valid Signed-off-by for those commits — the push step below
-            # already applies this exact rule to everything that reaches main,
-            # so the review surface merely stops being stricter than the
-            # integration surface it guards.
-            if [ "$committer" = "GitHub <noreply@github.com>" ] && \
-               { [ "$parent_words" -gt 2 ] || \
-                 printf '%s' "$author_email" | grep -Eq '@users\.noreply\.github\.com$'; }; then
-              if ! printf '%s\n' "$trailers" | grep -Eq '^Signed-off-by: .+ <.+@.+>$'; then
-                echo "::error::Forge-generated commit $commit lacks a valid Signed-off-by trailer in its message"
-                missing=1
+          # One rule, two ranges. A pull request is checked from its base to its
+          # head. A push is checked again from the previous tip to the new one:
+          # the commit the forge creates when it merges or squashes does not
+          # exist yet at review time.
+          case "$EVENT_NAME" in
+            pull_request)
+              base="$PULL_REQUEST_BASE"
+              head="$PULL_REQUEST_HEAD"
+              ;;
+            push)
+              base="$PUSH_BEFORE"
+              head="$PUSH_AFTER"
+              # A new branch has no previous tip, and accepted history is not
+              # examined again.
+              if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+                echo "::warning::Push base $base is not reachable; skipping range verification"
+                exit 0
               fi
-            else
-              expected="Signed-off-by: $(git show --no-patch --format='%an <%ae>' "$commit")"
-              if ! printf '%s\n' "$trailers" | grep -Fqx "$expected"; then
-                echo "::error::Missing author-matching Signed-off-by trailer on $commit"
-                missing=1
-              fi
-            fi
-          done < <(git rev-list "$BASE_SHA..$HEAD_SHA")
-          exit "$missing"
-      - name: Verify DCO sign-offs on pushed commits
-        if: github.event_name == 'push'
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.event.after }}
-          DCO_EXCLUDE: ${{ inputs.dco_boundary != '' && format('^{0}', inputs.dco_boundary) || '' }}
-        run: |
-          # Anticipatory WP-G2-Q01 change: the pull_request step above cannot
-          # see the forge-generated integration commit because it does not
-          # exist yet at review time. This step closes that gap on push
-          # without re-examining accepted history: only the commits introduced
-          # by this push are verified. A forge-generated integration commit —
-          # a merge commit, or a squashed pull request — cannot carry an
-          # author-matching trailer (its author is the forge account), so it
-          # must carry a valid maintainer Signed-off-by trailer in its message
-          # instead.
-          if ! git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
-            echo "::warning::Push base $BEFORE_SHA is not reachable; skipping range verification"
-            exit 0
+              ;;
+            *)
+              echo "::error::No commit range is defined for the event $EVENT_NAME"
+              exit 1
+              ;;
+          esac
+          # The range is read before it is judged: a range git cannot read is
+          # a failure, not zero commits.
+          if ! commits="$(git rev-list "$base..$head")"; then
+            echo "::error::The commit range $base..$head could not be read"
+            exit 1
           fi
           missing=0
+          examined=0
           while read -r commit; do
+            [ -n "$commit" ] || continue
+            examined=$((examined + 1))
             committer="$(git show --no-patch --format='%cn <%ce>' "$commit")"
             parent_words="$(git rev-list --parents -n 1 "$commit" | wc -w)"
             author_email="$(git show --no-patch --format='%ae' "$commit")"
+            # --no-divider: Dependabot ends its messages with a `---` metadata
+            # block, and by default git-interpret-trailers stops reading at
+            # that divider, so a Signed-off-by placed below it would vanish
+            # from the check.
             trailers="$(git show --no-patch --format=%B "$commit" | git interpret-trailers --parse --no-divider)"
-            # A forge-generated integration commit is committed by GitHub and
-            # authored by the forge account (a @users.noreply.github.com
-            # address) — true of both merge commits (2+ parents) and squashed
-            # pull requests (1 parent). Neither can carry an author-matching
-            # contributor trailer, so accept any valid maintainer Signed-off-by
-            # for them; ordinary contributor commits still require an exact
-            # author match.
+            # A commit made by the forge (Dependabot, a web edit, a branch
+            # update, a merge or a squashed pull request) is committed by
+            # GitHub and is either a merge or authored under a
+            # @users.noreply.github.com address. It cannot carry a trailer
+            # matching its author: Dependabot signs off as support@github.com
+            # while GitHub authors it under a noreply address. Any valid
+            # Signed-off-by is accepted for those commits; every other commit
+            # needs the exact trailer of its author.
             if [ "$committer" = "GitHub <noreply@github.com>" ] && \
                { [ "$parent_words" -gt 2 ] || \
-                 printf '%s' "$author_email" | grep -Eq '@users\.noreply\.github\.com$'; }; then
-              if ! printf '%s\n' "$trailers" | grep -Eq '^Signed-off-by: .+ <.+@.+>$'; then
+                 grep -Eq '@users\.noreply\.github\.com$' <<< "$author_email"; }; then
+              if ! grep -Eq '^Signed-off-by: .+ <.+@.+>$' <<< "$trailers"; then
                 echo "::error::Forge-generated commit $commit lacks a valid Signed-off-by trailer in its message"
                 missing=1
               fi
             else
               expected="Signed-off-by: $(git show --no-patch --format='%an <%ae>' "$commit")"
-              if ! printf '%s\n' "$trailers" | grep -Fqx "$expected"; then
+              if ! grep -Fqx "$expected" <<< "$trailers"; then
                 echo "::error::Missing author-matching Signed-off-by trailer on $commit"
                 missing=1
               fi
             fi
-          done < <(git rev-list "$BEFORE_SHA..$AFTER_SHA" $DCO_EXCLUDE)
+          done <<< "$commits"
+          echo "Examined $examined commit(s) in $base..$head."
           exit "$missing"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: libre-ai/project-governance
           ref: ${{ inputs.tooling_ref }}
           path: .governance-tooling
+          persist-credentials: false
       - name: Exclude the tooling checkout from VCS-aware scanners
         # reuse lint is git-aware: the pinned governance checkout carries its
         # own licence set and must not be linted as caller content.
         run: echo ".governance-tooling/" >> .git/info/exclude
-      # uv, not pip (python-tooling rule): an isolated environment from the
-      # pinned requirements, put on PATH because check-declared-licenses.ts
-      # below runs the `reuse` binary itself.
+      # uv builds an isolated environment from the pinned requirements; it goes
+      # on PATH because check-declared-licenses.ts below runs the `reuse`
+      # binary itself.
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
       - name: Install pinned REUSE toolchain
         run: |
@@ -144,7 +123,7 @@ jobs:
         run: reuse lint
       # `reuse lint` proves every file has an unambiguous licence; it never
       # compares that licence to what a package manifest promises consumers.
-      # That gap let packages/ui ship "license": "Apache-2.0" to npm while REUSE
+      # That gap once let a package promise Apache-2.0 to npm while REUSE
       # attributed it EUPL-1.2, with this required check green throughout. The
       # comparison is wired here rather than in a new workflow because a check
       # that is not required is mergeable red, and here `reuse` is already

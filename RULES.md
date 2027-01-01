@@ -4,6 +4,12 @@
 
 - Tout ajout a un appelant.
 
+## Chemins
+
+- Tout chemin de fichier écrit dans un dépôt est relatif : ni dossier personnel (`/home`, `/Users`, celui de `root`), ni `/tmp`, ni `~`.
+- Un lien vers un fichier du même dépôt est relatif.
+- Une URL absolue reste permise dans trois cas : un autre dépôt ; une page GitHub qui n'est pas un fichier (tickets, signalement privé, versions) ; un texte lu hors du dépôt (fiche de magasin, manifeste, métadonnées de paquet, notes de version, profil d'organisation).
+
 ## Plateformes
 
 - Ordre : web, puis bureau sur trois systèmes, puis mobile.

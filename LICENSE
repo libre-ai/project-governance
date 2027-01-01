@@ -2,9 +2,9 @@ Libre AI is a multi-licence project.
 
 The licence for each file is declared through SPDX metadata and REUSE.toml:
 
-- EUPL-1.2: workflows and package manifest;
+- EUPL-1.2: files under .github/ and toolchains/, and the package manifest;
 - Apache-2.0: tooling under tools/;
-- CC-BY-4.0: documentation and project records.
+- CC-BY-4.0: documentation, this file and REUSE.toml.
 
 Full licence texts are stored in LICENSES/.
 
