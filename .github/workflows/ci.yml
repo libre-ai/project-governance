@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [migrate/recover-code]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
