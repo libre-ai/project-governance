@@ -32,12 +32,12 @@ Une application n'a qu'une bibliothèque de validation interne : si le SDK MCP y
 | Styles | CSS, couleurs et espacements en variables | Par défaut | Tailwind : une étape et un vocabulaire de plus, sans besoin constaté |
 | Données, une machine | SQLite par `Bun.SQL` | Par défaut | un serveur de base pour une personne |
 | Données, plusieurs personnes | PostgreSQL par `Bun.SQL`, migrations en fichiers SQL numérotés | À confirmer | Drizzle : le SQL reste à connaître, et la même interface sert les deux bases |
-| Recherche | plein texte de SQLite ou de PostgreSQL | À confirmer | un moteur de recherche à exploiter |
+| Recherche | plein texte de SQLite (FTS5) ou de PostgreSQL ; SQLite ne traite pas le français : le code retire casse, accents et mots-outils, et le tri ne vaut rien sur quelques lignes | Par défaut | un moteur de recherche à exploiter |
 | Session | identifiant aléatoire de 128 bits au moins ; cookie `Secure`, `HttpOnly`, `SameSite` ; en base, seulement son empreinte et son expiration ; renouvelé à la connexion, révocable par une déconnexion. Jeton porteur seulement si un contrat l'impose : gardé dans la mémoire de la page | À confirmer | un jeton signé pour une seule application |
 | Droits vérifiés par un second service | Biscuit | Rien | rouvrir quand ce second service existe |
 | Essais de bout en bout | Playwright sur Chromium, Firefox et WebKit ; version 1.65 au minimum pour tourner sous Bun ; navigateurs de son image officielle, de même version, sous un utilisateur ordinaire | Par défaut | `Bun.WebView` : demande Chrome sous Linux, ne couvre pas les trois moteurs |
 
-Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, attributs des cookies, droits d'accès, contrôle CSRF sur chaque écriture (jeton lié à la session, secret fixé par la configuration), limite des essais de mot de passe, réponse 405, refus d'un corps trop gros, arrêt propre. La limite de Bun répond 413 sans passer par l'application, donc sans ses en-têtes : l'application contrôle d'abord la sienne, plus basse. La compression revient au frontal.
+Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes de sécurité, attributs des cookies, droits d'accès, contrôle CSRF sur chaque écriture (jeton lié à la session, secret fixé par la configuration), limite des essais de mot de passe, réponse 405, refus d'un corps trop gros, arrêt propre, et durée permise d'une réponse lente (`server.timeout` : Bun coupe une requête inactive après dix secondes). Un service local sans compte n'a pas de jeton CSRF : il contrôle l'hôte et l'origine de chaque écriture. La limite de Bun répond 413 sans passer par l'application, donc sans ses en-têtes : l'application contrôle d'abord la sienne, plus basse. La compression revient au frontal.
 
 **Dépendance à Bun.** Plus on utilise ce qu'il fournit, plus il est difficile à quitter. Les appels à la base, aux fichiers et au réseau passent donc par un seul dossier ; le métier n'appelle jamais `Bun` directement.
 
@@ -50,7 +50,7 @@ Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes 
 | Sujet | Règle | Statut |
 | --- | --- | --- |
 | Moteur | Podman, sans privilèges d'administrateur, sans démon | Obligatoire |
-| Recette | fichier `Dockerfile` ; images de base épinglées par l'empreinte qui couvre toutes les architectures ; deux étapes pour une application : `oven/bun:<version>` construit et rejoue les contrôles, `oven/bun:<version>-distroless` exécute, avec un `USER` numérique car elle est en administrateur par défaut | Obligatoire |
+| Recette | fichier `Dockerfile` ; images de base épinglées par l'empreinte qui couvre toutes les architectures ; deux étapes pour une application : `oven/bun:<version>` construit et rejoue les contrôles, `oven/bun:<version>-distroless` exécute, avec un `USER` numérique car elle est en administrateur par défaut ; dépendances installées par `bun install --production --omit=peer`, sinon les paires facultatives y entrent | Obligatoire |
 | Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et nombre de tâches bornés : environ deux fois le maximum relevé par `podman stats` pendant l'essai de charge de l'application, écrit dans son README | Par défaut |
 | Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | Par défaut |
 | Secrets | secret Podman monté en fichier, lisible par le seul utilisateur du programme (`uid`, `mode=0400`) ; une variable d'environnement seulement pour un essai | À confirmer |
@@ -89,11 +89,11 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 
 | Besoin | Choix | Statut |
 | --- | --- | --- |
-| Appeler un modèle | une petite interface écrite dans l'application, au format compatible OpenAI, une adresse par fournisseur | À confirmer |
+| Appeler un modèle | une petite interface écrite dans l'application, au format compatible OpenAI, une adresse par fournisseur ; la taille de contexte se règle côté serveur, et un serveur peut couper en silence une demande trop longue | Par défaut |
 | Changer de fournisseur | par la personne, jamais en silence ; une panne s'affiche | Obligatoire |
-| Sortie d'un modèle | validée par un schéma ; un chiffre ou une citation est contrôlé par le code | Obligatoire |
+| Sortie d'un modèle | validée par un schéma ; un chiffre ou une citation est contrôlé par le code. Ce contrôle prouve que la citation existe, pas qu'elle répond à la question : l'écran montre toujours le passage dans sa page | Obligatoire |
 | Essais | réponses enregistrées, sans réseau ni clé | À confirmer |
-| Texte des documents | extraction dans le processus (PDF, DOCX, PPTX) | Par défaut |
+| Texte des documents | extraction dans le programme, `unpdf` pour un PDF ; un document hostile se lit dans un fil à part, borné en durée et en mémoire, sans réseau | Par défaut |
 | Cadre d'agents, mémoire, base vectorielle | — | Rien : rouvrir quand une application échoue sans, essai à l'appui |
 | Reconnaissance de texte (OCR) | — | Rien : rouvrir à la première page scannée nécessaire ; comparer Indra, Xberg et Docling, en conteneur |
 
