@@ -119,7 +119,7 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 | Hébergement | l'image Podman ; Clever Cloud à Paris en premier candidat | premier service ouvert |
 | Journaux | JSON sur la sortie standard, sans donnée personnelle | premier service |
 | Sauvegarde | export chiffré de la base et des fichiers, hors de l'hébergeur ; clé gardée ailleurs que la sauvegarde ; **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
-| Tâches planifiées et files | des tables de la base, lues par le même programme. Un effet extérieur s'écrit en deux fois : l'intention sur le disque **avant** l'envoi, le constat après. Après une coupure, un effet sans constat est renvoyé avec la même clé si le service la reconnaît, sinon il attend qu'une personne tranche ; jamais renvoyé en silence | rouvrir quand elle ne suffit plus, mesure à l'appui |
+| Tâches planifiées et files | des tables de la base, lues par le même programme. Un effet extérieur s'écrit en deux fois : l'intention sur le disque **avant** l'envoi, le constat après. Après une coupure, un effet sans constat est renvoyé avec la même clé si le service la reconnaît, sinon il attend qu'une personne tranche ; jamais renvoyé en silence | rouvrir quand elles ne suffisent plus, mesure à l'appui |
 | Fichiers | le disque ; `Bun.S3Client` ensuite | deuxième machine, ou fichiers trop gros |
 | Traces et métriques | rien ; OpenTelemetry sera le format | deuxième service qui en appelle un autre |
 
