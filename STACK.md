@@ -51,7 +51,7 @@ Ce que `Bun.serve` ne fait pas, à écrire une fois par application : en-têtes 
 | --- | --- | --- |
 | Moteur | Podman, sans privilèges d'administrateur, sans démon | Obligatoire |
 | Recette | fichier `Dockerfile` ; images de base épinglées par l'empreinte qui couvre toutes les architectures ; deux étapes pour une application : `oven/bun:<version>` construit et rejoue les contrôles, `oven/bun:<version>-distroless` exécute, avec un `USER` numérique car elle est en administrateur par défaut ; dépendances installées par `bun install --production --omit=peer`, sinon un outil de développement qu'une dépendance cite en paire facultative y entre (TypeScript, par Valibot) | Obligatoire |
-| Exécution | utilisateur ordinaire, système de fichiers en lecture seule, aucune capacité, `no-new-privileges`, mémoire et nombre de tâches bornés : environ deux fois le maximum relevé par `podman stats` pendant l'essai de charge de l'application, écrit dans son README | Par défaut |
+| Exécution | utilisateur ordinaire, système de fichiers en lecture seule (`--read-only --read-only-tmpfs=false`, sinon `/tmp` reste inscriptible), aucune capacité, `no-new-privileges`, mémoire et nombre de tâches bornés : environ deux fois le maximum lu dans `memory.peak` et `pids.peak` après l'essai de charge de l'application (`podman stats` ne montre qu'un instant), écrit dans son README | Par défaut |
 | Arrêt | le programme traite `SIGTERM` : il ferme le serveur et la base, puis sort avec le code 0 | Par défaut |
 | Secrets | secret Podman monté en fichier, lisible par le seul utilisateur du programme (`uid`, `mode=0400`) ; une variable d'environnement seulement pour un essai | À confirmer |
 | Services de développement | `podman-compose`, ports ouverts sur `127.0.0.1` seulement | Par défaut |
@@ -119,7 +119,7 @@ Electron est écarté : il embarque un navigateur complet et ne couvre pas le mo
 | Hébergement | l'image Podman ; Clever Cloud à Paris en premier candidat | premier service ouvert |
 | Journaux | JSON sur la sortie standard, sans donnée personnelle | premier service |
 | Sauvegarde | export chiffré de la base et des fichiers, hors de l'hébergeur ; clé gardée ailleurs que la sauvegarde ; **restauré une fois avant d'ouvrir** | avant la première donnée d'une personne |
-| Tâches planifiées et files | une table de la base, lue par le même programme | rouvrir quand elle ne suffit plus, mesure à l'appui |
+| Tâches planifiées et files | des tables de la base, lues par le même programme. Un effet extérieur s'écrit en deux fois : l'intention sur le disque **avant** l'envoi, le constat après. Après une coupure, un effet sans constat est renvoyé avec la même clé si le service la reconnaît, sinon il attend qu'une personne tranche ; jamais renvoyé en silence | rouvrir quand elle ne suffit plus, mesure à l'appui |
 | Fichiers | le disque ; `Bun.S3Client` ensuite | deuxième machine, ou fichiers trop gros |
 | Traces et métriques | rien ; OpenTelemetry sera le format | deuxième service qui en appelle un autre |
 
